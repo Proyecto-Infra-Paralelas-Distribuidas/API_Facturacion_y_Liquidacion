@@ -22,10 +22,14 @@ public class OperacionController {
 
     private final LiquidacionRepository repositorio;
     private final String version;
+    private final String commit;
 
-    public OperacionController(LiquidacionRepository repositorio, @Value("${app.version}") String version) {
+    public OperacionController(LiquidacionRepository repositorio,
+                               @Value("${app.version}") String version,
+                               @Value("${app.commit:local}") String commit) {
         this.repositorio = repositorio;
         this.version = version;
+        this.commit = commit;
     }
 
     @GetMapping("/")
@@ -34,6 +38,7 @@ public class OperacionController {
         cuerpo.put("servicio", "facturacion-liquidacion");
         cuerpo.put("equipo", "equipo-7");
         cuerpo.put("version", version);
+        cuerpo.put("commit", commit);
         cuerpo.put("docs", "/docs");
         cuerpo.put("openapi", "/openapi.yaml");
         cuerpo.put("health", "/health");

@@ -17,4 +17,7 @@ USER app
 EXPOSE 8080
 # JAVA_OPTS limita el heap para que quepa en el mem_limit del contenedor
 ENV JAVA_OPTS="-Xms64m -Xmx200m -XX:+UseSerialGC"
+# El workflow de GitHub pasa el commit para poder verificar que EC2 corre la version nueva
+ARG GIT_SHA=local
+ENV GIT_SHA=${GIT_SHA}
 ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar /app/app.jar"]

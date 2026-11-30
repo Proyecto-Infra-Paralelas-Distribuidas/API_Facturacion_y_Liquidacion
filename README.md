@@ -124,3 +124,19 @@ Para la demostración: `kubectl scale deploy/liquidacion-api --replicas=3` y `ku
 - Una tarea por planta con pool de hilos fijo, modo secuencial/paralelo y benchmark.
 - Manejo de 502 `DEPENDENCIA_FALLIDA` cuando falle un servicio del que dependemos.
 - Pruebas automáticas.
+
+## 5. Despliegue automatico (GitHub Actions + Watchtower)
+
+Archivo: `.github/workflows/deploy.yml`.
+
+- **PR hacia `main`:** el workflow construye la imagen para comprobar que compila (no la publica).
+- **PR fusionado a `main`:** construye la imagen, la publica en GHCR como `:1.0.0` y `:sha-<commit>`, y espera hasta 10 minutos a que EC2 responda con ese commit en `GET /` (campo `commit`).
+- **EC2:** el contenedor `watchtower` (definido en `docker-compose.override.yml`, creado por el script de arranque) revisa GHCR cada 2 minutos y reinicia solo la API si la imagen cambio.
+- **Floci/Kubernetes:** no se actualiza solo (corre en un computador local). Se actualiza a mano con `kubectl rollout restart deploy/liquidacion-api`.
+
+Configuracion unica en GitHub:
+
+1. Paquete `facturacion-liquidacion` -> Package settings -> Manage Actions access -> agregar este repositorio con rol Write.
+2. Repositorio -> Settings -> Secrets and variables -> Actions -> Variables -> `EC2_URL` = `http://<IP de EC2>:8080`.
+
+Para volver a una version anterior: en el `.env` de EC2 usa `IMAGEN=...:sha-<commit anterior>` y `sudo docker compose up -d`.
