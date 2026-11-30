@@ -1,0 +1,81 @@
+# Construccion y despliegue automatico.
+#  - Al abrir o actualizar un PR hacia main: construye la imagen (no la publica).
+#  - Al fusionar el PR (push a main): construye, publica en GHCR y verifica que EC2 la este corriendo.
+# EC2 se actualiza sola: Watchtower (en la instancia) detecta la imagen nueva en GHCR y reinicia la API.
+name: Build y despliegue
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  IMAGEN: ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion
+
+jobs:
+  construir:
+    name: Construir y publicar imagen
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Descargar el codigo
+        uses: actions/checkout@v4
+
+      - name: Preparar Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Calcular el commit corto
+        id: sha
+        run: echo "corto=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - name: Iniciar sesion en GHCR
+        if: github.event_name == 'push'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Construir imagen (y publicarla si es push a main)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: ${{ github.event_name == 'push' }}
+          build-args: |
+            GIT_SHA=${{ github.sha }}
+          tags: |
+            ${{ env.IMAGEN }}:1.0.0
+            ${{ env.IMAGEN }}:sha-${{ steps.sha.outputs.corto }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  verificar:
+    name: Verificar que EC2 corre esta version
+    needs: construir
+    # Solo despues de fusionar a main y si existe la variable EC2_URL del repositorio
+    if: github.event_name == 'push' && vars.EC2_URL != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Esperar a que EC2 responda con este commit
+        env:
+          EC2_URL: ${{ vars.EC2_URL }}
+          SHA: ${{ github.sha }}
+        run: |
+          for i in $(seq 1 30); do
+            actual=$(curl -fsS --max-time 10 "$EC2_URL/" | grep -o '"commit":"[^"]*"' || true)
+            echo "Intento $i de 30: ${actual:-sin respuesta}"
+            if echo "$actual" | grep -q "$SHA"; then
+              echo "EC2 ya corre el commit $SHA"
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "EC2 no se actualizo a tiempo. Revisa Watchtower en la instancia: sudo docker logs watchtower"
+          exit 1
