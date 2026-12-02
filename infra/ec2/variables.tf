@@ -21,7 +21,7 @@ variable "ssh_cidr" {
 }
 
 variable "imagen" {
-  description = "Imagen de la API ya subida a un registro (por ejemplo ghcr.io/ORG/facturacion-liquidacion:1.0.0)."
+  description = "Imagen de la API ya subida a un registro (por ejemplo ghcr.io/ORG/facturacion-liquidacion:1.1.0)."
   type        = string
 }
 
@@ -35,4 +35,16 @@ variable "swap_gb" {
   description = "Tamaño del swap en GiB (la instancia tiene poca RAM)."
   type        = number
   default     = 1
+}
+
+variable "url_reportes" {
+  description = "URL base de Reportes de Generación (Equipo 4), sin / final. Está en la hoja Coordinacion_Voltrix."
+  type        = string
+  default     = ""
+}
+
+variable "url_mantenimiento" {
+  description = "URL base de Mantenimiento Predictivo (Equipo 6), sin / final. Está en la hoja Coordinacion_Voltrix."
+  type        = string
+  default     = ""
 }

@@ -1,4 +1,4 @@
-package co.edu.univalle.voltrix.liquidacion.web;
+package co.edu.univalle.voltrix.liquidacion.exception;
 
 import co.edu.univalle.voltrix.liquidacion.model.ApiError;
 import java.util.List;

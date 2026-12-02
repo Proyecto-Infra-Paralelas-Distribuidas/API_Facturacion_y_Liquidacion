@@ -1,12 +1,14 @@
-package co.edu.univalle.voltrix.liquidacion.data;
+package co.edu.univalle.voltrix.liquidacion.repository;
 
 import co.edu.univalle.voltrix.liquidacion.model.Liquidacion;
 import java.math.BigDecimal;
+import java.sql.Types;
 import java.time.OffsetDateTime;
 import java.util.List;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 public class LiquidacionRepository {
@@ -69,6 +71,54 @@ public class LiquidacionRepository {
                 "SELECT COALESCE(SUM(total), 0) FROM liquidacion WHERE periodo = ?",
                 BigDecimal.class, periodo);
         return suma == null ? BigDecimal.ZERO : suma;
+    }
+
+    private static final String UPSERT = """
+            INSERT INTO liquidacion (id, periodo, planta_id, cliente_id, energia_entregada_kwh, tarifa_por_kwh,
+                                     valor_energia, costo_mantenimiento, total, moneda, generado_en)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT (periodo, planta_id) DO UPDATE SET
+                cliente_id            = EXCLUDED.cliente_id,
+                energia_entregada_kwh = EXCLUDED.energia_entregada_kwh,
+                tarifa_por_kwh        = EXCLUDED.tarifa_por_kwh,
+                valor_energia         = EXCLUDED.valor_energia,
+                costo_mantenimiento   = EXCLUDED.costo_mantenimiento,
+                total                 = EXCLUDED.total,
+                moneda                = EXCLUDED.moneda,
+                generado_en           = EXCLUDED.generado_en
+            """;
+
+    /**
+     * Guarda las liquidaciones calculadas en una sola transacción.
+     * Si {@code reemplazarPeriodo} es verdadero (se liquidaron todas las plantas), antes se borran las del
+     * periodo, para que no queden plantas de una generación anterior. Si se pidieron plantas concretas,
+     * solo se reemplazan esas.
+     */
+    @Transactional
+    public void guardar(String periodo, List<Liquidacion> filas, boolean reemplazarPeriodo) {
+        if (reemplazarPeriodo) {
+            jdbc.update("DELETE FROM liquidacion WHERE periodo = ?", periodo);
+        }
+        if (filas.isEmpty()) {
+            return;
+        }
+        jdbc.batchUpdate(UPSERT, filas, filas.size(), (ps, l) -> {
+            ps.setString(1, l.id());
+            ps.setString(2, l.periodo());
+            ps.setString(3, l.plantaId());
+            if (l.clienteId() == null) {
+                ps.setNull(4, Types.VARCHAR);
+            } else {
+                ps.setString(4, l.clienteId());
+            }
+            ps.setBigDecimal(5, l.energiaEntregadaKwh());
+            ps.setBigDecimal(6, l.tarifaPorKwh());
+            ps.setBigDecimal(7, l.valorEnergia());
+            ps.setBigDecimal(8, l.costoMantenimiento());
+            ps.setBigDecimal(9, l.total());
+            ps.setString(10, l.moneda());
+            ps.setObject(11, l.generadoEn());
+        });
     }
 
     /** Comprobación de conectividad para /health. */

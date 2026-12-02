@@ -1,0 +1,66 @@
+# OPCIONAL: simulador de Reportes (Eq 4) y Mantenimiento (Eq 6) dentro del clúster de Floci.
+# Úsalo solo si los pods no pueden llegar a los EC2 de los otros equipos, para demostrar la generación
+# con 2 réplicas. NO es evidencia de consumo real (esa se hace en EC2).
+#
+# El código se monta desde un ConfigMap, así que no hace falta construir ni subir otra imagen:
+#   kubectl create configmap simulador-codigo --from-file=simulador/Simulador.java
+#   kubectl apply -f k8s/simulador.yaml
+#   En k8s/configmap.yaml cambia URL_REPORTES y URL_MANTENIMIENTO a "http://simulador:9090", y luego:
+#   kubectl apply -f k8s/configmap.yaml
+#   kubectl rollout restart deploy/liquidacion-api
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: simulador
+  labels:
+    app: simulador
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: simulador
+  template:
+    metadata:
+      labels:
+        app: simulador
+    spec:
+      containers:
+        - name: simulador
+          image: eclipse-temurin:21-jdk
+          command: ["java", "-Xmx128m", "/sim/Simulador.java", "--puerto", "9090",
+                    "--plantas", "40", "--latencia-ms", "40"]
+          ports:
+            - containerPort: 9090
+          volumeMounts:
+            - name: codigo
+              mountPath: /sim
+              readOnly: true
+          resources:
+            requests:
+              memory: 128Mi
+            limits:
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 9090
+            initialDelaySeconds: 10
+            periodSeconds: 5
+      volumes:
+        - name: codigo
+          configMap:
+            name: simulador-codigo
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: simulador
+  labels:
+    app: simulador
+spec:
+  type: ClusterIP
+  selector:
+    app: simulador
+  ports:
+    - port: 9090
+      targetPort: 9090

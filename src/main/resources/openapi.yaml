@@ -6,7 +6,7 @@
 openapi: 3.0.3
 info:
   title: Voltrix Energy · Facturación y Liquidación
-  version: 1.0.0
+  version: 1.1.0
   description: |
     Contrato HTTP del servicio **Facturación y Liquidación** (Equipo 7). Calcula la liquidación periódica de energía entregada por planta y devuelve el total consolidado. Es el único servicio terminal de la plataforma: ningún otro servicio lo consume.
 
@@ -18,13 +18,16 @@ info:
     |---|---|---|
     | Ninguno | Servicio terminal | No aplica |
 
-    **Cálculo de la liquidación (supuestos del equipo, por confirmar)**
+    **Cálculo de la liquidación (Avance 2, según los contratos de los equipos 4 y 6)**
 
-    - El periodo es mensual y se escribe `AAAA-MM`. Para consultar a otros servicios se convierte en un rango RFC 3339 en zona horaria `-05:00` (del primer instante del mes al último).
-    - Energía entregada: se obtiene de Reportes de Generación (`GET /reportes/generacion`), por planta.
-    - Costo de mantenimiento: es la suma de `costoEstimado` (COP) de las órdenes de la planta con estado `completada` dentro del periodo, obtenidas de Mantenimiento Predictivo (`GET /mantenimiento/ordenes`, recorriendo todas las páginas).
-    - Tarifa: un valor por kWh en COP, tomado de la configuración del servicio.
-    - `total = energiaEntregadaKwh × tarifaPorKwh − costoMantenimiento`. El `totalConsolidado` es la suma de los totales de todas las plantas del periodo.
+    - El periodo es mensual y se escribe `AAAA-MM`. Para consultar a otros servicios se convierte en un rango RFC 3339 en zona horaria `-05:00`.
+    - **S1 · Energía entregada:** `GET /reportes/generacion?plantaId=…&granularidad=mes&desde=…&hasta=…` (Equipo 4). `desde` es el día 1 a las `00:00:00-05:00` y `hasta` es **exclusivo**: el día 1 del mes siguiente a las `00:00:00-05:00`. Se suman los agregados de la planta (`activoId` nulo). Si el Equipo 4 no tiene agregados mensuales, se piden con `granularidad=dia` y se suman los días del mes.
+    - **S2 · Plantas a liquidar:** las de `plantaIds`; si se omite, las plantas que tienen agregados en Reportes de Generación para el periodo.
+    - **S3 · Planta sin agregados:** no se liquida y se informa en `advertencias` (no es un error).
+    - **S6 · Costo de mantenimiento:** `costoTotalEstimado` de `GET /mantenimiento/ordenes?plantaId=…&estado=completada&desde=…&hasta=…&limit=1` (Equipo 6), es decir, la suma de `costoEstimado` (COP) de las órdenes **completadas generadas en el periodo** (`desde/hasta` filtran por `generadoEn`; `hasta` es el último segundo del mes, `23:59:59-05:00`). `costoTotalEstimado` ya suma todas las órdenes del filtro, así que no se recorren páginas.
+    - Tarifa: un valor por kWh en COP, tomado de la configuración del servicio (`TARIFA_POR_KWH`).
+    - `total = energiaEntregadaKwh × tarifaPorKwh − costoMantenimiento`, con 2 decimales (redondeo HALF_EVEN). El `totalConsolidado` es la suma de los totales de todas las plantas liquidadas.
+    - Si Reportes o Mantenimiento fallan (error, tiempo de espera de 5 s o 429 después de 2 reintentos con `Retry-After`), la generación completa responde `502 DEPENDENCIA_FALLIDA` y no se guarda nada.
 
     **Convenciones comunes a todos los equipos**
 
@@ -70,7 +73,12 @@ paths:
         `modo=paralelo` se reparten entre `workers` hilos (descomposición de tareas). Al terminar se
         combinan los resultados en el total consolidado y se guardan.
 
-        Si el periodo ya tenía liquidaciones, se recalculan y reemplazan las anteriores.
+        Si el periodo ya tenía liquidaciones, se recalculan y reemplazan las anteriores (todas las del periodo
+        si se omite `plantaIds`; solo las plantas pedidas si se indica). Las plantas sin agregados en Reportes
+        aparecen en `advertencias`.
+
+        `metricas.duracionMs` mide el cálculo (descubrimiento de plantas, tareas por planta y combinación).
+        El guardado en la base de datos no se incluye porque es igual en los dos modos.
       parameters:
         - $ref: '#/components/parameters/EquipoConsumidor'
         - $ref: '#/components/parameters/Modo'
@@ -83,7 +91,7 @@ paths:
               $ref: '#/components/schemas/SolicitudLiquidacion'
             example:
               periodo: '2026-11'
-              plantaIds: [PL-001, PL-002]
+              plantaIds: [PL-001, PL-002, PL-003]
       responses:
         '200':
           description: Liquidaciones generadas.
@@ -101,9 +109,12 @@ paths:
                 moneda: COP
                 metricas:
                   modo: paralelo
-                  workers: 4
-                  elementos: 2
-                  duracionMs: 18
+                  workers: 2
+                  elementos: 3
+                  duracionMs: 184
+                advertencias:
+                  - plantaId: PL-003
+                    problema: Reportes de Generación no tiene agregados de la planta en el periodo; no se liquidó.
         '400':
           $ref: '#/components/responses/SolicitudInvalida'
         '429':
@@ -194,7 +205,7 @@ paths:
               example:
                 estado: disponible
                 baseDatos: ok
-                version: 1.0.0
+                version: 1.1.0
                 tiempoActivoSeg: 3600
         '503':
           description: El servicio no puede acceder a su base de datos.
@@ -205,7 +216,7 @@ paths:
               example:
                 estado: no_disponible
                 baseDatos: error
-                version: 1.0.0
+                version: 1.1.0
                 tiempoActivoSeg: 3600
 
   /openapi.yaml:
@@ -535,6 +546,20 @@ components:
           $ref: '#/components/schemas/Moneda'
         metricas:
           $ref: '#/components/schemas/MetricasProcesamiento'
+        advertencias:
+          type: array
+          description: Plantas que no se liquidaron (por ejemplo, sin agregados en Reportes). Se omite si no hay.
+          items:
+            $ref: '#/components/schemas/Advertencia'
+    Advertencia:
+      type: object
+      additionalProperties: false
+      required: [problema]
+      properties:
+        plantaId:
+          $ref: '#/components/schemas/Identificador'
+        problema:
+          type: string
     PaginaLiquidaciones:
       type: object
       additionalProperties: false

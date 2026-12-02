@@ -1,4 +1,4 @@
-package co.edu.univalle.voltrix.liquidacion.web;
+package co.edu.univalle.voltrix.liquidacion.filter;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
