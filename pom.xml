@@ -13,7 +13,7 @@
 
   <groupId>co.edu.univalle.voltrix</groupId>
   <artifactId>facturacion-liquidacion</artifactId>
-  <version>1.0.0</version>
+  <version>1.1.0</version>
   <name>Voltrix · Facturación y Liquidación (Equipo 7)</name>
 
   <properties>

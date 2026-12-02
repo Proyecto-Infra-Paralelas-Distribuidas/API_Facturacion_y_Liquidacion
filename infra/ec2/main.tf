@@ -64,6 +64,8 @@ resource "aws_instance" "api" {
     imagen      = var.imagen
     db_password = var.db_password
     swap_gb     = var.swap_gb
+    url_reportes      = var.url_reportes
+    url_mantenimiento = var.url_mantenimiento
   })
   user_data_replace_on_change = true
 

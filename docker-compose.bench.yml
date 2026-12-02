@@ -1,0 +1,45 @@
+# Entorno del BENCHMARK LOCAL (el curso exige medir en local, no en EC2).
+# Se suma al docker-compose.yml y agrega un simulador de Reportes (Eq 4) y Mantenimiento (Eq 6)
+# con datos deterministas y latencia fija, para que la medición sea reproducible por el docente.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.bench.yml up --build -d
+#   docker compose -f docker-compose.yml -f docker-compose.bench.yml run --rm benchmark
+#
+# Los parámetros del simulador se cambian con variables: SIM_PLANTAS, SIM_LATENCIA_MS.
+services:
+  api:
+    environment:
+      URL_REPORTES: http://simulador:9090
+      URL_MANTENIMIENTO: http://simulador:9090
+    depends_on:
+      simulador:
+        condition: service_started
+
+  simulador:
+    image: eclipse-temurin:21-jdk
+    restart: unless-stopped
+    mem_limit: 256m
+    working_dir: /sim
+    volumes:
+      - ./simulador:/sim:ro
+    command: ["java", "-Xmx128m", "Simulador.java", "--puerto", "9090",
+              "--plantas", "${SIM_PLANTAS:-80}", "--latencia-ms", "${SIM_LATENCIA_MS:-40}"]
+    # Expuesto solo en local, para poder llamarlo desde el PC si hace falta
+    ports:
+      - "9090:9090"
+
+  benchmark:
+    image: eclipse-temurin:21-jdk
+    profiles: ["benchmark"]
+    working_dir: /trabajo
+    volumes:
+      - ./benchmark:/trabajo/benchmark
+    command: ["java", "benchmark/Benchmark.java",
+              "--url", "http://api:8080", "--simulador", "http://simulador:9090",
+              "--workers", "${BENCH_WORKERS:-2,4,8,16}",
+              "--calentamiento", "${BENCH_CALENTAMIENTO:-3}",
+              "--repeticiones", "${BENCH_REPETICIONES:-10}",
+              "--salida", "benchmark/resultados"]
+    depends_on:
+      api:
+        condition: service_healthy
