@@ -1,5 +1,6 @@
-package co.edu.univalle.voltrix.liquidacion.web;
+package co.edu.univalle.voltrix.liquidacion.exception;
 
+import co.edu.univalle.voltrix.liquidacion.filter.TrazabilidadFilter;
 import co.edu.univalle.voltrix.liquidacion.model.ApiError;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
@@ -27,6 +28,15 @@ public class ManejadorErrores {
             respuesta.header("Retry-After", String.valueOf(e.reintentarEnSeg()));
         }
         return respuesta.body(new ApiError(e.codigo(), e.getMessage(), requestId(req), e.detalles()));
+    }
+
+    /** Un servicio de otro equipo (Eq 4 o Eq 6) falló: 502 DEPENDENCIA_FALLIDA, como dice el contrato. */
+    @ExceptionHandler(DependenciaException.class)
+    public ResponseEntity<ApiError> dependencia(DependenciaException e, HttpServletRequest req) {
+        LOG.warn("Dependencia fallida: {}", e.getMessage());
+        return ResponseEntity.status(HttpStatus.BAD_GATEWAY).body(new ApiError(
+                "DEPENDENCIA_FALLIDA", e.servicio() + " no respondió correctamente.", requestId(req),
+                List.of(new ApiError.Detalle(e.equipo(), e.problema()))));
     }
 
     @ExceptionHandler(DataAccessException.class)

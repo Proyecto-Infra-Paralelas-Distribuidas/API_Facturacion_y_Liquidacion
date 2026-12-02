@@ -25,14 +25,16 @@ mkdir -p /opt/liquidacion
 cd /opt/liquidacion
 
 cat > .env <<'ENV'
-IMAGEN=ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion:1.0.0
+IMAGEN=ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion:1.1.0
 DB_NAME=liquidacion
 DB_USER=liquidacion
 DB_PASSWORD=CAMBIA_ESTA_CLAVE
 TARIFA_POR_KWH=450
 MAX_CONCURRENT_JOBS=2
-URL_REPORTES=
-URL_MANTENIMIENTO=
+URL_REPORTES=http://18.222.190.108:8080
+URL_MANTENIMIENTO=http://54.196.217.78:8080
+WORKERS_POR_DEFECTO=4
+TIMEOUT_DEPENDENCIAS_MS=5000
 ENV
 chmod 600 .env
 
@@ -52,6 +54,8 @@ services:
       MAX_CONCURRENT_JOBS: ${MAX_CONCURRENT_JOBS}
       URL_REPORTES: ${URL_REPORTES}
       URL_MANTENIMIENTO: ${URL_MANTENIMIENTO}
+      WORKERS_POR_DEFECTO: ${WORKERS_POR_DEFECTO}
+      TIMEOUT_DEPENDENCIAS_MS: ${TIMEOUT_DEPENDENCIAS_MS}
     depends_on:
       db:
         condition: service_healthy

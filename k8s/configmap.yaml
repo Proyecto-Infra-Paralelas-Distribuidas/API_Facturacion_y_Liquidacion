@@ -9,5 +9,9 @@ data:
   DB_USER: liquidacion
   TARIFA_POR_KWH: "450"
   MAX_CONCURRENT_JOBS: "2"
-  URL_REPORTES: ""
-  URL_MANTENIMIENTO: ""
+  # Avance 2: servicios de otros equipos (hoja Coordinacion_Voltrix). Si los pods de Floci no tienen
+  # salida a internet, usar el simulador del clúster: http://simulador:9090 (ver k8s/simulador.yaml).
+  URL_REPORTES: "http://18.222.190.108:8080"
+  URL_MANTENIMIENTO: "http://54.196.217.78:8080"
+  WORKERS_POR_DEFECTO: "4"
+  TIMEOUT_DEPENDENCIAS_MS: "5000"
