@@ -10,7 +10,7 @@ set -euo pipefail
 
 DIR=/opt/liquidacion
 IMAGEN=${1:-ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion:1.1.0}
-URL_REPORTES=${2:-http://18.222.190.108:8080}
+URL_REPORTES=${2:-http://3.139.135.2:8080}
 URL_MANTENIMIENTO=${3:-http://54.196.217.78:8080}
 
 cd "$DIR"
