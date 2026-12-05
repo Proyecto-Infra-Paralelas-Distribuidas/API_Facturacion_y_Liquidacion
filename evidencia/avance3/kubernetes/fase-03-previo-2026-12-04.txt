@@ -1,0 +1,56 @@
+2026-12-05T03:27:41.635Z
+/mnt/c/Users/manue/Downloads/IPYD/API_Facturacion_y_Liquidacion
+avance-3-infraestructura
+2476dec
+ M .gitignore
+ M infra/floci-eks/.terraform.lock.hcl
+?? evidencia/
+ .gitignore                          | 3 +++
+ infra/floci-eks/.terraform.lock.hcl | 2 ++
+ 2 files changed, 5 insertions(+)
+000000000000	arn:aws:iam::000000000000:user/equipo7-kubectl
+Contexto=equipo7-floci
+NAME                               STATUS   ROLES           AGE   VERSION
+i-dc685454325134758.ec2.internal   Ready    control-plane   72m   v1.34.1+k3s1
+NAME                              READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                                                        SELECTOR
+deployment.apps/liquidacion-api   2/2     2            2           17m   api          ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion:1.1.0   app=liquidacion-api
+deployment.apps/liquidacion-db    1/1     1            1           42m   postgres     postgres:16-alpine                                                            app=liquidacion-db
+
+NAME                                  READY   STATUS    RESTARTS      AGE   IP          NODE                               NOMINATED NODE   READINESS GATES
+pod/liquidacion-api-dcd88dc88-5zkdt   1/1     Running   0             17m   10.42.0.5   i-dc685454325134758.ec2.internal   <none>           <none>
+pod/liquidacion-api-dcd88dc88-wglgz   1/1     Running   1 (17m ago)   17m   10.42.0.6   i-dc685454325134758.ec2.internal   <none>           <none>
+pod/liquidacion-db-77b8dc4f6b-msj7g   1/1     Running   0             42m   10.42.0.4   i-dc685454325134758.ec2.internal   <none>           <none>
+
+NAME                      TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/liquidacion-api   ClusterIP   10.100.39.255    <none>        8080/TCP   17m   app=liquidacion-api
+service/liquidacion-db    ClusterIP   10.100.211.210   <none>        5432/TCP   42m   app=liquidacion-db
+
+NAME                                                   ADDRESSTYPE   PORTS   ENDPOINTS             AGE
+endpointslice.discovery.k8s.io/liquidacion-api-8226t   IPv4          8080    10.42.0.5,10.42.0.6   17m
+endpointslice.discovery.k8s.io/liquidacion-db-n6l29    IPv4          5432    10.42.0.4             42m
+POD                               UID                                    START                  RESTARTS   LAST
+liquidacion-api-dcd88dc88-5zkdt   ed6cb9f1-87dc-4f4d-b4d0-9510bac4869e   2026-12-05T03:10:03Z   0          <none>
+liquidacion-api-dcd88dc88-wglgz   0e44e726-5e1f-43ea-98c0-ef2d0f6b916f   2026-12-05T03:10:04Z   1          Error
+liquidacion-db-77b8dc4f6b-msj7g   dbae5b31-8d1e-4519-86eb-d6fbe53aabbc   2026-12-05T02:45:09Z   0          <none>
+NAME                    PODS                                                              READY       SERVING     TERMINATING
+liquidacion-api-8226t   liquidacion-api-dcd88dc88-5zkdt,liquidacion-api-dcd88dc88-wglgz   true,true   true,true   false,false
+dbae5b31-8d1e-4519-86eb-d6fbe53aabbc
+URLs externas vacías
+pod/liquidacion-api-dcd88dc88-5zkdt
+{"estado":"disponible","baseDatos":"ok","version":"1.1.0","tiempoActivoSeg":1060} HTTP=200
+pod/liquidacion-api-dcd88dc88-wglgz
+{"estado":"disponible","baseDatos":"ok","version":"1.1.0","tiempoActivoSeg":1036} HTTP=200
+{"estado":"disponible","baseDatos":"ok","version":"1.1.0","tiempoActivoSeg":1040} HTTP=200
+POD                               NAME       CPU(cores)   MEMORY(bytes)
+liquidacion-api-dcd88dc88-5zkdt   api        5m           147Mi
+liquidacion-api-dcd88dc88-wglgz   api        4m           150Mi
+liquidacion-db-77b8dc4f6b-msj7g   postgres   8m           37Mi
+NAME                               CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+i-dc685454325134758.ec2.internal   143m         7%       975Mi           19%
+CONTAINER ID   NAME                                CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+8ba5cd2f2a89   floci                               0.57%     71.04MiB / 7.575GiB   0.92%     401kB / 320kB     0B / 49.2kB       81
+4b0a1cb33022   floci-aws-eks-equipo7-liquidacion   13.54%    985.9MiB / 6.06GiB    15.89%    320MB / 11.6MB    5.82MB / 1.32GB   289
+51e90424c999   floci-aws-ecr-registry              0.00%     5.695MiB / 7.575GiB   0.07%     2.59kB / 1.18kB   0B / 0B           9
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       1.9Gi       220Mi        31Mi       5.7Gi       5.7Gi
+Swap:          2.0Gi       3.0Mi       2.0Gi

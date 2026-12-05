@@ -1,0 +1,10 @@
+2026-12-05 01:55:08,358 INFO  [io.flo.aws.lif.EmulatorLifecycle] IAM:       policy enforcement disabled (set FLOCI_SERVICES_IAM_ENFORCEMENT_ENABLED=true to enforce)
+600 <usuario WSL> $HOME/.config/voltrix-floci/kubeconfig
+600 <usuario WSL> $HOME/.config/voltrix-floci/credenciales.json
+contexto: equipo7-floci namespace: voltrix-equipo7
+servidor: https://localhost:6500
+exec: aws token EKS: True
+kubeconfig define endpoint explícito en exec: False
+RBAC username: floci:aws-iam grupos: ['system:masters', 'system:authenticated']
+ACCESO_OK
+Nota de fase 8.10: se sustituyeron el usuario local y su ruta personal. El original se conservó en almacenamiento privado fuera de Git.

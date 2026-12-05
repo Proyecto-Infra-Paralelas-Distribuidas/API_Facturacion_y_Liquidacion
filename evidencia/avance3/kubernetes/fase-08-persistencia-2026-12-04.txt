@@ -1,0 +1,45 @@
+volume floci-aws-eks-equipo7-liquidacion /var/lib/rancher/k3s true
+volume 5b22f62e5748cddb3eb3147778547dbc95ae87b38e2c2a8019565de6b7a26635 /var/lib/kubelet true
+volume 7937b9ab304e0e7e7322faab2055bde102f3c52fb2e34b5554451b605c3e96fd /var/log true
+volume fe0d6bff8e0d9891a283bca93308698e1412754cb82ee3f6c5fd3c9d1ffcca4b /var/lib/cni true
+
+volume floci-aws-eks-equipo7-liquidacion /var/lib/rancher/k3s true
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sde       1007G   19G  937G   2% /var/lib/rancher/k3s
+drwx------ 2 70 70 4096 Dec  5 04:19 /var/lib/rancher/k3s/voltrix-fase8-postgres
+persistentvolume/voltrix-fase8-postgres created
+persistentvolumeclaim/voltrix-fase8-postgres created
+persistentvolumeclaim/voltrix-fase8-postgres condition met
+PV                       CLAIM_NS                     CLAIM                    RECLAIM   PHASE
+voltrix-fase8-postgres   voltrix-equipo7-validacion   voltrix-fase8-postgres   Retain    Bound
+NAME                     STATUS   VOLUME                   CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+voltrix-fase8-postgres   Bound    voltrix-fase8-postgres   2Gi        RWO                           <unset>                 9s
+deployment.apps/liquidacion-db patched
+Waiting for deployment "liquidacion-db" rollout to finish: 0 of 1 updated replicas are available...
+deployment "liquidacion-db" successfully rolled out
+CREATE TABLE
+INSERT 0 1
+802|dato ficticio
+Filesystem                Size      Used Available Use% Mounted on
+/dev/sde               1006.9G     18.9G    936.7G   2% /etc/hosts
+Antes: liquidacion-db-5bd85989c5-6mpsz d6002b1b-9f62-4397-a97e-38f9b795cb36
+pod "liquidacion-db-5bd85989c5-6mpsz" deleted from voltrix-equipo7-validacion namespace
+Waiting for deployment "liquidacion-db" rollout to finish: 0 of 1 updated replicas are available...
+deployment "liquidacion-db" successfully rolled out
+Después: liquidacion-db-5bd85989c5-srn94 f4ae7a25-266e-48db-ab00-acb9584ee41b
+Fila recuperada: 802|dato ficticio
+{"estado":"disponible","baseDatos":"ok","version":"1.1.0","tiempoActivoSeg":214}
+{"estado":"disponible","baseDatos":"ok","version":"1.1.0","tiempoActivoSeg":217}
+215; 1259 16385 TABLE public fase8_persistencia liquidacion
+3445; 0 16385 TABLE DATA public fase8_persistencia liquidacion
+3301; 2606 16391 CONSTRAINT public fase8_persistencia fase8_persistencia_pkey liquidacion
+fase8.dump: OK
+NAME                                   READY   STATUS             RESTARTS   AGE
+pod/liquidacion-api-7f97446f97-cqrlp   1/1     Running            0          3m17s
+pod/liquidacion-api-7f97446f97-vp2gw   1/1     Running            0          3m49s
+pod/liquidacion-db-5bd85989c5-srn94    1/1     Running            0          26s
+pod/simulador-7db4bff84b-bxtrk         0/1     ImagePullBackOff   0          85s
+
+NAME                                           STATUS   VOLUME                   CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/voltrix-fase8-postgres   Bound    voltrix-fase8-postgres   2Gi        RWO                           <unset>                 60s
+PERSISTENCIA8_OK

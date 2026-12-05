@@ -1,0 +1,2 @@
+CURRENT   NAME            CLUSTER                                                          AUTHINFO                                                         NAMESPACE
+*         equipo7-floci   arn:aws:eks:us-east-1:000000000000:cluster/equipo7-liquidacion   arn:aws:eks:us-east-1:000000000000:cluster/equipo7-liquidacion

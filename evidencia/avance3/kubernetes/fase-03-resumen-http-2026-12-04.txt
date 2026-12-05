@@ -1,0 +1,24 @@
+NÚMERO	HTTP	X-REQUEST-ID	POD
+1	200	0892e841-9e2b-4417-b26f-e80d0518f85e	pod/liquidacion-api-dcd88dc88-wglgz
+2	200	3e3cbc5a-e7a8-447d-91f3-9b2225c7ee43	pod/liquidacion-api-dcd88dc88-wglgz
+3	200	5b1e64a3-a1ac-4490-89e9-c27dc6f0e4ca	pod/liquidacion-api-dcd88dc88-5zkdt
+4	200	7a4157b9-061a-49ba-95ce-214b18d985da	pod/liquidacion-api-dcd88dc88-5zkdt
+5	200	e1c2883e-59b5-49f0-a563-da12fe0955d7	pod/liquidacion-api-dcd88dc88-5zkdt
+6	200	6778d19f-5d5b-436c-9bcf-281edb62867f	pod/liquidacion-api-dcd88dc88-wglgz
+7	200	b5162fe8-c09f-475a-b120-972dbe72e605	pod/liquidacion-api-dcd88dc88-5zkdt
+8	200	720873b6-e8f0-4f39-bdbc-05746d6288af	pod/liquidacion-api-dcd88dc88-5zkdt
+9	200	bf86a0a6-ddc2-41a8-9063-a1fd5395e715	pod/liquidacion-api-dcd88dc88-wglgz
+10	200	3a61cc4f-3d4a-48af-bf82-eb1656221b14	pod/liquidacion-api-dcd88dc88-5zkdt
+11	200	2cb8414d-8434-4668-9937-2569a82997a1	pod/liquidacion-api-dcd88dc88-wglgz
+12	200	9fd87e6c-8e8c-4a0c-9fab-fff551593df7	pod/liquidacion-api-dcd88dc88-wglgz
+13	200	b13d125d-afa6-47ec-950c-ed01fa9a1599	pod/liquidacion-api-dcd88dc88-wglgz
+14	200	359756be-e894-40a4-a5fd-35fd994314f7	pod/liquidacion-api-dcd88dc88-5zkdt
+15	200	d8c006f0-a2b4-4db1-9218-8d2623ec5db4	pod/liquidacion-api-dcd88dc88-5zkdt
+16	200	393bc65f-f892-4efe-98d6-56463bed1ac4	pod/liquidacion-api-dcd88dc88-5zkdt
+17	200	7950f0d7-24f7-4ab6-b900-0a5a34663f6f	pod/liquidacion-api-dcd88dc88-5zkdt
+18	200	12774935-c7dd-4f0d-83ed-d8fcfd64442b	pod/liquidacion-api-dcd88dc88-wglgz
+19	200	17f391ef-893f-4de4-871d-9524dc249cc4	pod/liquidacion-api-dcd88dc88-wglgz
+20	200	c69b5812-8a78-45d6-a2c1-cd0f2b0977e5	pod/liquidacion-api-dcd88dc88-5zkdt
+Distribución: {'pod/liquidacion-api-dcd88dc88-5zkdt': 11, 'pod/liquidacion-api-dcd88dc88-wglgz': 9}
+Recuperación: {'200': 55}
+Ventana de muestreo UTC: 2026-12-05T03:30:02Z 2026-12-05T03:30:59Z

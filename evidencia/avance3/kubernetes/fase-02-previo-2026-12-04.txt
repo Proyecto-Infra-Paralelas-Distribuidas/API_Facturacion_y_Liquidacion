@@ -1,0 +1,36 @@
+/mnt/c/Users/manue/Downloads/IPYD/API_Facturacion_y_Liquidacion
+avance-3-infraestructura
+ M .gitignore
+ M infra/floci-eks/.terraform.lock.hcl
+?? evidencia/
+ .gitignore                          | 3 +++
+ infra/floci-eks/.terraform.lock.hcl | 2 ++
+ 2 files changed, 5 insertions(+)
+Contexto: equipo7-floci
+000000000000	arn:aws:iam::000000000000:user/equipo7-kubectl
+ACTIVE	https://localhost:6500
+NAME                               STATUS   ROLES           AGE   VERSION
+i-dc685454325134758.ec2.internal   Ready    control-plane   53m   v1.34.1+k3s1
+NAME                             READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/liquidacion-db   1/1     1            1           24m
+
+NAME                                  READY   STATUS    RESTARTS   AGE
+pod/liquidacion-db-77b8dc4f6b-msj7g   1/1     Running   0          24m
+
+NAME                     TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
+service/liquidacion-db   ClusterIP   10.100.211.210   <none>        5432/TCP   24m
+
+NAME                                                  ADDRESSTYPE   PORTS   ENDPOINTS   AGE
+endpointslice.discovery.k8s.io/liquidacion-db-n6l29   IPv4          5432    10.42.0.4   24m
+{"DB_URL":"jdbc:postgresql://liquidacion-db:5432/liquidacion","DB_USER":"liquidacion","MAX_CONCURRENT_JOBS":"2","TARIFA_POR_KWH":"450","TIMEOUT_DEPENDENCIAS_MS":"5000","URL_MANTENIMIENTO":"","URL_REPORTES":"","WORKERS_POR_DEFECTO":"4"}
+DB_PASSWORD coincide con el archivo privado y carece de LF final.
+NAME                               CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+i-dc685454325134758.ec2.internal   171m         8%       580Mi           11%
+POD                               NAME       CPU(cores)   MEMORY(bytes)
+liquidacion-db-77b8dc4f6b-msj7g   postgres   5m           33Mi
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       1.5Gi       234Mi        30Mi       6.0Gi       6.0Gi
+Swap:          2.0Gi       2.8Mi       2.0Gi
+deployment.apps/liquidacion-api created (server dry run)
+service/liquidacion-api created (server dry run)
+PREVIO_OK

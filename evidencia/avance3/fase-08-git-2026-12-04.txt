@@ -1,0 +1,61 @@
+avance-3-infraestructura
+2476dec
+ M .dockerignore
+ M .env.example
+ M .github/workflows/deploy.yml
+ M .gitignore
+ M README.md
+ M infra/ec2/actualizar.sh
+ M infra/ec2/evidencia.sh
+ M infra/ec2/main.tf
+ M infra/ec2/terraform.tfvars.example
+ M infra/floci-eks/.terraform.lock.hcl
+ M k8s/configmap.yaml
+ D k8s/secret.yaml
+ M k8s/simulador.yaml
+?? evidencia/
+?? infra/ec2/README.md
+?? infra/ec2/comun.sh
+?? infra/ec2/preparar-secreto-nuevo.sh
+?? infra/ec2/respaldo.sh
+?? k8s/README.md
+?? k8s/namespace.yaml
+?? k8s/secret.yaml.example
+?? k8s/validacion/
+?? scripts/
+ .dockerignore                       |  12 +--
+ .env.example                        |   8 +-
+ .github/workflows/deploy.yml        | 164 ++++++++++++++++++++++--------------
+ .gitignore                          |  21 +++++
+ README.md                           |  84 +++++-------------
+ infra/ec2/actualizar.sh             | 123 ++++++++++++++++++---------
+ infra/ec2/evidencia.sh              | 107 +++++++++++------------
+ infra/ec2/main.tf                   |   6 +-
+ infra/ec2/terraform.tfvars.example  |  15 ++--
+ infra/floci-eks/.terraform.lock.hcl |   2 +
+ k8s/configmap.yaml                  |   4 +-
+ k8s/secret.yaml                     |  10 ---
+ k8s/simulador.yaml                  |   9 +-
+ 13 files changed, 301 insertions(+), 264 deletions(-)
+false
+.env
+.env.local
+.terraform/example
+terraform.tfstate
+terraform.tfstate.backup
+equipo.tfplan
+equipo.tfvars
+kubeconfig
+credenciales.json
+voltrix_equipo7_ec2
+777 scripts/desplegar-kubernetes.sh
+777 scripts/verificar-floci.sh
+777 infra/ec2/actualizar.sh
+777 infra/ec2/comun.sh
+777 infra/ec2/evidencia.sh
+777 infra/ec2/preparar-secreto-nuevo.sh
+777 infra/ec2/respaldo.sh
+777 infra/ec2/user_data_consola.sh
+k8s/validacion/persistencia.yaml.in: 2 documentos YAML
+k8s/validacion/rbac.yaml: 6 documentos YAML
+GIT8_OK

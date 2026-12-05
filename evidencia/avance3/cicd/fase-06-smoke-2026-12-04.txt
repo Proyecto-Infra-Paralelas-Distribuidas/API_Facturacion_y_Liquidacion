@@ -1,0 +1,35 @@
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       1.9Gi       464Mi        31Mi       5.4Gi       5.6Gi
+Swap:          2.0Gi       3.0Mi       2.0Gi
+Red interna exclusiva, ninguna publicación de puertos y DB con tmpfs desechable.
+127.0.0.1:5432 - no response
+127.0.0.1:5432 - no response
+127.0.0.1:5432 - accepting connections
+127.0.0.1:5432 - accepting connections
+Espera de health: 7 s
+HTTP/1.1 200
+X-Request-Id: 2ce60477-3485-487d-8201-065488a8eb35
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sat, 05 Dec 2026 03:59:49 GMT
+
+{"estado":"disponible","baseDatos":"ok","version":"1.1.0","tiempoActivoSeg":7}
+{'servicio': 'facturacion-liquidacion', 'equipo': 'equipo-7', 'version': '1.1.0', 'commit': '2476dec0b7b828ae4e52f02d3d864f97c2be1f13', 'docs': '/docs', 'openapi': '/openapi.yaml', 'health': '/health', 'hora': '2026-12-05T03:59:49.625403781Z'}
+openapi: 3.0.3
+  version: 1.1.0
+{"codigo":"NO_ENCONTRADO","mensaje":"No hay liquidaciones generadas para el periodo 2026-12.","requestId":"a03fcc66-f622-4f1c-b5a2-d5a3c8654536"} HTTP=404
+ schemaname |  tablename
+------------+-------------
+ public     | liquidacion
+(1 row)
+
+2026-12-05T03:59:47.664Z  INFO 1 --- [facturacion-liquidacion] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@4ee25d80
+2026-12-05T03:59:47.668Z  INFO 1 --- [facturacion-liquidacion] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-05T03:59:48.777Z  INFO 1 --- [facturacion-liquidacion] [           main] c.e.u.voltrix.liquidacion.Application    : Started Application in 5.234 seconds (process running for 6.5)
+/voltrix-equipo7-fase6-api OOMKilled=false RestartCount=0 memory=419430400
+/voltrix-equipo7-fase6-db OOMKilled=false RestartCount=0 memory=268435456
+CONTAINER ID   NAME                        CPU %     MEM USAGE / LIMIT   MEM %     NET I/O           BLOCK I/O        PIDS
+21c505eaf91a   voltrix-equipo7-fase6-api   0.24%     154.9MiB / 400MiB   38.74%    3.04kB / 3.29kB   13.2MB / 0B      33
+cbc692f7e4e2   voltrix-equipo7-fase6-db    0.03%     64.67MiB / 256MiB   25.26%    4.99kB / 2.25kB   668kB / 8.19kB   7
+SMOKE_OK
+RECURSOS_AISLADOS_LIMPIOS; SMOKE_EXIT=0

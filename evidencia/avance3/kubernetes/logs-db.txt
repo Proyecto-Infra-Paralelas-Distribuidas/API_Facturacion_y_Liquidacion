@@ -1,0 +1,1 @@
+Error from server (BadRequest): container "postgres" in pod "liquidacion-db-77b8dc4f6b-msj7g" is waiting to start: trying and failing to pull image

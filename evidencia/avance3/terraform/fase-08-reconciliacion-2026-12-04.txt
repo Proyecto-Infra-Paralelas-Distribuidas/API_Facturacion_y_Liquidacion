@@ -1,0 +1,12 @@
+Diagnóstico: Estado Terraform incompleto.
+Diagnóstico: Rol IAM ausente o consulta fallida.
+Diagnóstico: Floci no devuelve el clúster aunque Terraform lo tiene registrado.
+Diagnóstico: Estado EKS: CREATING
+Diagnóstico: Contexto Kubernetes incorrecto.
+Diagnóstico: Kubeconfig desactualizado o destino incorrecto.
+Estado, rol, clúster activo y kubeconfig concuerdan.
+Rol asociado: arn:aws:iam::000000000000:role/equipo7-liquidacion-role
+NAME                               STATUS   ROLES           AGE    VERSION
+i-dc685454325134758.ec2.internal   Ready    control-plane   123m   v1.34.1+k3s1
+node/i-dc685454325134758.ec2.internal condition met
+RECONCILIACION8_OK

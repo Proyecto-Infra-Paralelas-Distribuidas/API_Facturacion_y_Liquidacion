@@ -1,0 +1,74 @@
+aws_iam_role.cluster: Creating...
+aws_iam_role.cluster: Creation complete after 0s [id=equipo7-liquidacion-role]
+null_resource.cluster: Creating...
+null_resource.cluster: Provisioning with 'local-exec'...
+null_resource.cluster (local-exec): Executing: ["/bin/sh" "-c" "aws --endpoint-url http://localhost:4566 eks create-cluster --name equipo7-liquidacion --role-arn arn:aws:iam::000000000000:role/equipo7-liquidacion-role --resources-vpc-config file://vpc-config.json && aws --endpoint-url http://localhost:4566 eks wait cluster-active --name equipo7-liquidacion"]
+null_resource.cluster: Still creating... [00m10s elapsed]
+null_resource.cluster: Still creating... [00m20s elapsed]
+null_resource.cluster (local-exec): {
+null_resource.cluster (local-exec):     "cluster": {
+null_resource.cluster (local-exec):         "name": "equipo7-liquidacion",
+null_resource.cluster (local-exec):         "arn": "arn:aws:eks:us-east-1:000000000000:cluster/equipo7-liquidacion",
+null_resource.cluster (local-exec):         "createdAt": "2026-12-04T21:14:59.022187-05:00",
+null_resource.cluster (local-exec):         "version": "1.29",
+null_resource.cluster (local-exec):         "endpoint": "https://localhost:6500",
+null_resource.cluster (local-exec):         "roleArn": "arn:aws:iam::000000000000:role/equipo7-liquidacion-role",
+null_resource.cluster (local-exec):         "resourcesVpcConfig": {
+null_resource.cluster (local-exec):             "subnetIds": [],
+null_resource.cluster (local-exec):             "securityGroupIds": [],
+null_resource.cluster (local-exec):             "vpcId": "",
+null_resource.cluster (local-exec):             "endpointPublicAccess": true,
+null_resource.cluster (local-exec):             "endpointPrivateAccess": false,
+null_resource.cluster (local-exec):             "publicAccessCidrs": [
+null_resource.cluster (local-exec):                 "0.0.0.0/0"
+null_resource.cluster (local-exec):             ]
+null_resource.cluster (local-exec):         },
+null_resource.cluster (local-exec):         "kubernetesNetworkConfig": {
+null_resource.cluster (local-exec):             "serviceIpv4Cidr": "10.100.0.0/16",
+null_resource.cluster (local-exec):             "ipFamily": "ipv4"
+null_resource.cluster (local-exec):         },
+null_resource.cluster (local-exec):         "logging": {
+null_resource.cluster (local-exec):             "clusterLogging": [
+null_resource.cluster (local-exec):                 {
+null_resource.cluster (local-exec):                     "types": [
+null_resource.cluster (local-exec):                         "api",
+null_resource.cluster (local-exec):                         "audit",
+null_resource.cluster (local-exec):                         "authenticator",
+null_resource.cluster (local-exec):                         "controllerManager",
+null_resource.cluster (local-exec):                         "scheduler"
+null_resource.cluster (local-exec):                     ],
+null_resource.cluster (local-exec):                     "enabled": false
+null_resource.cluster (local-exec):                 }
+null_resource.cluster (local-exec):             ]
+null_resource.cluster (local-exec):         },
+null_resource.cluster (local-exec):         "identity": {
+null_resource.cluster (local-exec):             "oidc": {
+null_resource.cluster (local-exec):                 "issuer": "https://oidc.eks.us-east-1.amazonaws.com/id/11FF39A8C3F347B4B7C49A8767A336DC"
+null_resource.cluster (local-exec):             }
+null_resource.cluster (local-exec):         },
+null_resource.cluster (local-exec):         "status": "CREATING",
+null_resource.cluster (local-exec):         "certificateAuthority": {
+null_resource.cluster (local-exec):             "data": ""
+null_resource.cluster (local-exec):         },
+null_resource.cluster (local-exec):         "platformVersion": "eks.1",
+null_resource.cluster (local-exec):         "tags": {},
+null_resource.cluster (local-exec):         "accessConfig": {
+null_resource.cluster (local-exec):             "bootstrapClusterCreatorAdminPermissions": true,
+null_resource.cluster (local-exec):             "authenticationMode": "CONFIG_MAP"
+null_resource.cluster (local-exec):         },
+null_resource.cluster (local-exec):         "upgradePolicy": {
+null_resource.cluster (local-exec):             "supportType": "EXTENDED"
+null_resource.cluster (local-exec):         }
+null_resource.cluster (local-exec):     }
+null_resource.cluster (local-exec): }
+null_resource.cluster: Still creating... [00m30s elapsed]
+null_resource.cluster: Still creating... [00m40s elapsed]
+null_resource.cluster: Still creating... [00m50s elapsed]
+null_resource.cluster: Still creating... [01m00s elapsed]
+null_resource.cluster: Creation complete after 1m1s [id=6658909211433118693]
+
+Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+cluster = "equipo7-liquidacion"

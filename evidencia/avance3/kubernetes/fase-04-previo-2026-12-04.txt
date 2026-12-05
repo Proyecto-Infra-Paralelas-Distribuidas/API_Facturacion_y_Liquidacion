@@ -1,0 +1,62 @@
+avance-3-infraestructura
+2476dec
+ M .gitignore
+ M infra/floci-eks/.terraform.lock.hcl
+?? evidencia/
+000000000000	arn:aws:iam::000000000000:user/equipo7-kubectl
+NAME                               STATUS   ROLES           AGE   VERSION
+i-dc685454325134758.ec2.internal   Ready    control-plane   81m   v1.34.1+k3s1
+NAME              STATUS   AGE
+voltrix-equipo7   Active   53m
+NAME                              READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                                                        SELECTOR
+deployment.apps/liquidacion-api   2/2     2            2           27m   api          ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion:1.1.0   app=liquidacion-api
+deployment.apps/liquidacion-db    1/1     1            1           52m   postgres     postgres:16-alpine                                                            app=liquidacion-db
+
+NAME                                  READY   STATUS    RESTARTS      AGE    IP          NODE                               NOMINATED NODE   READINESS GATES
+pod/liquidacion-api-dcd88dc88-sdblt   1/1     Running   0             7m6s   10.42.0.7   i-dc685454325134758.ec2.internal   <none>           <none>
+pod/liquidacion-api-dcd88dc88-wglgz   1/1     Running   1 (26m ago)   27m    10.42.0.6   i-dc685454325134758.ec2.internal   <none>           <none>
+pod/liquidacion-db-77b8dc4f6b-msj7g   1/1     Running   0             52m    10.42.0.4   i-dc685454325134758.ec2.internal   <none>           <none>
+
+NAME                      TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/liquidacion-api   ClusterIP   10.100.39.255    <none>        8080/TCP   27m   app=liquidacion-api
+service/liquidacion-db    ClusterIP   10.100.211.210   <none>        5432/TCP   52m   app=liquidacion-db
+
+NAME                                                   ADDRESSTYPE   PORTS   ENDPOINTS             AGE
+endpointslice.discovery.k8s.io/liquidacion-api-8226t   IPv4          8080    10.42.0.6,10.42.0.7   27m
+endpointslice.discovery.k8s.io/liquidacion-db-n6l29    IPv4          5432    10.42.0.4             52m
+POD                               UID                                    START                  RESTARTS   LAST
+liquidacion-api-dcd88dc88-sdblt   0877496d-ab06-4ba4-aa9c-29642222e442   2026-12-05T03:30:05Z   0          <none>
+liquidacion-api-dcd88dc88-wglgz   0e44e726-5e1f-43ea-98c0-ef2d0f6b916f   2026-12-05T03:10:04Z   1          Error
+liquidacion-db-77b8dc4f6b-msj7g   dbae5b31-8d1e-4519-86eb-d6fbe53aabbc   2026-12-05T02:45:09Z   0          <none>
+NAME                    PODS                                                              READY       SERVING     TERMINATING
+liquidacion-api-8226t   liquidacion-api-dcd88dc88-wglgz,liquidacion-api-dcd88dc88-sdblt   true,true   true,true   false,false
+pod/liquidacion-api-dcd88dc88-sdblt
+{"estado":"disponible","baseDatos":"ok","version":"1.1.0","tiempoActivoSeg":405} HTTP=200
+pod/liquidacion-api-dcd88dc88-wglgz
+{"estado":"disponible","baseDatos":"ok","version":"1.1.0","tiempoActivoSeg":1557} HTTP=200
+POD                               NAME       CPU(cores)   MEMORY(bytes)
+liquidacion-api-dcd88dc88-sdblt   api        6m           143Mi
+liquidacion-api-dcd88dc88-wglgz   api        5m           153Mi
+liquidacion-db-77b8dc4f6b-msj7g   postgres   7m           37Mi
+NAME                               CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+i-dc685454325134758.ec2.internal   177m         9%       1027Mi          20%
+CONTAINER ID   NAME                                CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+8ba5cd2f2a89   floci                               0.36%     71.32MiB / 7.575GiB   0.92%     520kB / 399kB     0B / 49.2kB       83
+4b0a1cb33022   floci-aws-eks-equipo7-liquidacion   14.11%    1.005GiB / 6.06GiB    16.59%    321MB / 13.7MB    6.02MB / 1.34GB   288
+51e90424c999   floci-aws-ecr-registry              0.00%     5.707MiB / 7.575GiB   0.07%     2.59kB / 1.18kB   0B / 0B           9
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       1.9Gi       347Mi        31Mi       5.6Gi       5.7Gi
+Swap:          2.0Gi       3.0Mi       2.0Gi
+NAMESPACE         NAME              READY   UP-TO-DATE   AVAILABLE   AGE
+kube-system       coredns           1/1     1            1           81m
+kube-system       metrics-server    1/1     1            1           81m
+voltrix-equipo7   liquidacion-api   2/2     2            2           27m
+voltrix-equipo7   liquidacion-db    1/1     1            1           52m
+volume floci-aws-eks-equipo7-liquidacion /var/lib/rancher/k3s true
+volume 5b22f62e5748cddb3eb3147778547dbc95ae87b38e2c2a8019565de6b7a26635 /var/lib/kubelet true
+volume 7937b9ab304e0e7e7322faab2055bde102f3c52fb2e34b5554451b605c3e96fd /var/log true
+volume fe0d6bff8e0d9891a283bca93308698e1412754cb82ee3f6c5fd3c9d1ffcca4b /var/lib/cni true
+
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sde       1007G   19G  937G   2% /var/lib/rancher/k3s
+PREVIO_OK

@@ -1,0 +1,51 @@
+ Network voltrix-fase7-local_prueba  Creating
+ Network voltrix-fase7-local_prueba  Created
+ Container voltrix-fase7-local-db-1  Creating
+ Container voltrix-fase7-local-db-1  Created
+ Container voltrix-fase7-local-db-1  Starting
+ Container voltrix-fase7-local-db-1  Started
+CREATE TABLE
+INSERT 0 1
+base.dump: OK
+roles.sql: OK
+origen.txt: OK
+Respaldo y archivo de roles verificados en /tmp/tmp.k9fTUsNyA2/backups/voltrix-20261205T040718Z-4EfsMu
+modo=600 tamaño_bytes=1693 /tmp/tmp.k9fTUsNyA2/backups/voltrix-20261205T040718Z-4EfsMu/base.dump
+modo=600 tamaño_bytes=530 /tmp/tmp.k9fTUsNyA2/backups/voltrix-20261205T040718Z-4EfsMu/roles.sql
+ Container voltrix-fase7-local-restauracion-1  Creating
+ Container voltrix-fase7-local-restauracion-1  Created
+ Container voltrix-fase7-local-restauracion-1  Starting
+ Container voltrix-fase7-local-restauracion-1  Started
+Fila restaurada y comparada: 1|dato ficticio
+ Container voltrix-fase7-local-api-1  Creating
+ Container voltrix-fase7-local-api-1  Created
+ Container voltrix-fase7-local-api-1  Starting
+ Container voltrix-fase7-local-api-1  Started
+{"estado":"disponible","baseDatos":"ok","version":"1.1.0","tiempoActivoSeg":6}2026-12-04T23:07:32-05:00
+Fase=diagnostico proyecto=voltrix-fase7-local
+PRETTY_NAME="Ubuntu 24.04.3 LTS"
+x86_64
+CPU lógicas: 12
+               total        used        free      shared  buff/cache   available
+Mem:            7757        2248         177         153        5675        5509
+Swap:           2048           3        2044
+NAME     TYPE      SIZE USED PRIO
+/dev/sdc partition   2G   3M   -2
+df: /var/lib/docker: No such file or directory
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdf       1007G  2.8G  953G   1% /
+ Container voltrix-fase7-local-restauracion-1  Stopping
+ Container voltrix-fase7-local-db-1  Stopping
+ Container voltrix-fase7-local-api-1  Stopping
+ Container voltrix-fase7-local-restauracion-1  Stopped
+ Container voltrix-fase7-local-restauracion-1  Removing
+ Container voltrix-fase7-local-db-1  Stopped
+ Container voltrix-fase7-local-db-1  Removing
+ Container voltrix-fase7-local-restauracion-1  Removed
+ Container voltrix-fase7-local-db-1  Removed
+ Container voltrix-fase7-local-api-1  Stopped
+ Container voltrix-fase7-local-api-1  Removing
+ Container voltrix-fase7-local-api-1  Removed
+ Network voltrix-fase7-local_prueba  Removing
+ Network voltrix-fase7-local_prueba  Removed
+PRUEBA_LOCAL_EXIT=1

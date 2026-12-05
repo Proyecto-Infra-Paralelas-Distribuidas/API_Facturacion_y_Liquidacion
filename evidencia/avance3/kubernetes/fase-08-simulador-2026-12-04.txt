@@ -1,0 +1,60 @@
+/
+configmap/liquidacion-config patched
+deployment.apps/liquidacion-api restarted
+Waiting for deployment "liquidacion-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "liquidacion-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "liquidacion-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "liquidacion-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "liquidacion-api" rollout to finish: 1 old replicas are pending termination...
+deployment "liquidacion-api" successfully rolled out
+{"estado":"disponible","baseDatos":"ok","version":"1.1.0","tiempoActivoSeg":48}
+openapi: 3.0.3
+  version: 1.1.0
+HTTP/1.1 200
+X-Request-Id: 7b0e71ce-3cff-41dc-96e8-5210e59a7094
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sat, 05 Dec 2026 04:25:00 GMT
+
+HTTP/1.1 200
+X-Request-Id: c409c25d-823d-41c5-8a58-0504e49c2ebb
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sat, 05 Dec 2026 04:25:06 GMT
+
+Secuencial: {'periodo': '2098-08', 'generados': 2, 'totalConsolidado': Decimal('9880663.00'), 'moneda': 'COP', 'metricas': {'modo': 'secuencial', 'workers': 1, 'elementos': 2, 'duracionMs': 812}}
+Paralelo: {'periodo': '2098-08', 'generados': 2, 'totalConsolidado': Decimal('9880663.00'), 'moneda': 'COP', 'metricas': {'modo': 'paralelo', 'workers': 2, 'elementos': 2, 'duracionMs': 500}}
+Filas persistidas: [('PL-001', Decimal('5243554.00')), ('PL-002', Decimal('4637109.00'))] total COP: 9880663.00
+{"codigo":"SOLICITUD_INVALIDA","mensaje":"La solicitud no cumple el contrato.","requestId":"70714aee-a7df-4c44-b63b-10534f154e07","detalles":[{"campo":"modo","problema":"debe ser secuencial o paralelo"}]} HTTP=400
+2
+pod/liquidacion-api-df46c4bf5-746vc
+2026-12-05T04:25:06.094Z  INFO 1 --- [facturacion-liquidacion] [      liq-p1-w1] dependencias                             : {"evento":"llamada_dependencia","requestId":"c409c25d-823d-41c5-8a58-0504e49c2ebb","proveedor":"equipo-4","metodo":"GET","ruta":"/reportes/generacion","query":"plantaId=PL-001&granularidad=mes&desde=2098-08-01T00%3A00%3A00-05%3A00&hasta=2098-09-01T00%3A00%3A00-05%3A00&limit=200&offset=0","estado":200,"requestIdProveedor":"092995e2-4389-4501-a10a-54d6c862cc38","intento":1,"duracionMs":304,"hilo":"liq-p1-w1"}
+2026-12-05T04:25:06.094Z  INFO 1 --- [facturacion-liquidacion] [      liq-p1-w2] dependencias                             : {"evento":"llamada_dependencia","requestId":"c409c25d-823d-41c5-8a58-0504e49c2ebb","proveedor":"equipo-4","metodo":"GET","ruta":"/reportes/generacion","query":"plantaId=PL-002&granularidad=mes&desde=2098-08-01T00%3A00%3A00-05%3A00&hasta=2098-09-01T00%3A00%3A00-05%3A00&limit=200&offset=0","estado":200,"requestIdProveedor":"4a3a404c-88c3-4ff1-96c0-2883258849ce","intento":1,"duracionMs":305,"hilo":"liq-p1-w2"}
+2026-12-05T04:25:06.234Z  INFO 1 --- [facturacion-liquidacion] [      liq-p1-w1] dependencias                             : {"evento":"llamada_dependencia","requestId":"c409c25d-823d-41c5-8a58-0504e49c2ebb","proveedor":"equipo-6","metodo":"GET","ruta":"/mantenimiento/ordenes","query":"plantaId=PL-001&estado=completada&desde=2098-08-01T00%3A00%3A00-05%3A00&hasta=2098-08-31T23%3A59%3A59-05%3A00&limit=1","estado":200,"requestIdProveedor":"8fba93f1-9444-477a-a983-a45683ebecff","intento":1,"duracionMs":60,"hilo":"liq-p1-w1"}
+2026-12-05T04:25:06.265Z  INFO 1 --- [facturacion-liquidacion] [      liq-p1-w2] dependencias                             : {"evento":"llamada_dependencia","requestId":"c409c25d-823d-41c5-8a58-0504e49c2ebb","proveedor":"equipo-6","metodo":"GET","ruta":"/mantenimiento/ordenes","query":"plantaId=PL-002&estado=completada&desde=2098-08-01T00%3A00%3A00-05%3A00&hasta=2098-08-31T23%3A59%3A59-05%3A00&limit=1","estado":200,"requestIdProveedor":"b95e9076-0ef2-457c-bbdf-35f2dbdab098","intento":1,"duracionMs":91,"hilo":"liq-p1-w2"}
+2026-12-05T04:25:06.334Z  INFO 1 --- [facturacion-liquidacion] [nio-8080-exec-5] procesamiento                            : {"evento":"generacion","requestId":"c409c25d-823d-41c5-8a58-0504e49c2ebb","periodo":"2098-08","modo":"paralelo","workers":2,"plantas":2,"generados":2,"advertencias":0,"totalConsolidado":"9880663.00","duracionMs":500}
+pod/liquidacion-api-df46c4bf5-r5hpk
+2026-12-05T04:25:00.358Z  INFO 1 --- [facturacion-liquidacion] [nio-8080-exec-6] dependencias                             : {"evento":"llamada_dependencia","requestId":"7b0e71ce-3cff-41dc-96e8-5210e59a7094","proveedor":"equipo-4","metodo":"GET","ruta":"/reportes/generacion","query":"plantaId=PL-001&granularidad=mes&desde=2098-08-01T00%3A00%3A00-05%3A00&hasta=2098-09-01T00%3A00%3A00-05%3A00&limit=200&offset=0","estado":200,"requestIdProveedor":"f9875a52-b61c-42cb-ae54-c005f129690a","intento":1,"duracionMs":515,"hilo":"http-nio-8080-exec-6"}
+2026-12-05T04:25:00.462Z  INFO 1 --- [facturacion-liquidacion] [nio-8080-exec-6] dependencias                             : {"evento":"llamada_dependencia","requestId":"7b0e71ce-3cff-41dc-96e8-5210e59a7094","proveedor":"equipo-6","metodo":"GET","ruta":"/mantenimiento/ordenes","query":"plantaId=PL-001&estado=completada&desde=2098-08-01T00%3A00%3A00-05%3A00&hasta=2098-08-31T23%3A59%3A59-05%3A00&limit=1","estado":200,"requestIdProveedor":"fe4ff79b-b866-4b16-8464-f7a1d59a7f14","intento":1,"duracionMs":68,"hilo":"http-nio-8080-exec-6"}
+2026-12-05T04:25:00.559Z  INFO 1 --- [facturacion-liquidacion] [nio-8080-exec-6] dependencias                             : {"evento":"llamada_dependencia","requestId":"7b0e71ce-3cff-41dc-96e8-5210e59a7094","proveedor":"equipo-4","metodo":"GET","ruta":"/reportes/generacion","query":"plantaId=PL-002&granularidad=mes&desde=2098-08-01T00%3A00%3A00-05%3A00&hasta=2098-09-01T00%3A00%3A00-05%3A00&limit=200&offset=0","estado":200,"requestIdProveedor":"ede1bfce-671f-4d57-838d-758ca5812b4a","intento":1,"duracionMs":91,"hilo":"http-nio-8080-exec-6"}
+2026-12-05T04:25:00.616Z  INFO 1 --- [facturacion-liquidacion] [nio-8080-exec-6] dependencias                             : {"evento":"llamada_dependencia","requestId":"7b0e71ce-3cff-41dc-96e8-5210e59a7094","proveedor":"equipo-6","metodo":"GET","ruta":"/mantenimiento/ordenes","query":"plantaId=PL-002&estado=completada&desde=2098-08-01T00%3A00%3A00-05%3A00&hasta=2098-08-31T23%3A59%3A59-05%3A00&limit=1","estado":200,"requestIdProveedor":"49d0492f-01a5-435b-975a-94f4f98f7be7","intento":1,"duracionMs":52,"hilo":"http-nio-8080-exec-6"}
+2026-12-05T04:25:00.711Z  INFO 1 --- [facturacion-liquidacion] [nio-8080-exec-6] procesamiento                            : {"evento":"generacion","requestId":"7b0e71ce-3cff-41dc-96e8-5210e59a7094","periodo":"2098-08","modo":"secuencial","workers":1,"plantas":2,"generados":2,"advertencias":0,"totalConsolidado":"9880663.00","duracionMs":812}
+{"evento":"peticion","hora":"2026-12-05T04:25:00.216301805Z","requestId":"f9875a52-b61c-42cb-ae54-c005f129690a","ruta":"/reportes/generacion","plantaId":"PL-001","estado":200,"equipoConsumidor":"equipo-7","duracionMs":51}
+{"evento":"peticion","hora":"2026-12-05T04:25:00.457495249Z","requestId":"fe4ff79b-b866-4b16-8464-f7a1d59a7f14","ruta":"/mantenimiento/ordenes","plantaId":"PL-001","estado":200,"equipoConsumidor":"equipo-7","duracionMs":55}
+{"evento":"peticion","hora":"2026-12-05T04:25:00.554396044Z","requestId":"ede1bfce-671f-4d57-838d-758ca5812b4a","ruta":"/reportes/generacion","plantaId":"PL-002","estado":200,"equipoConsumidor":"equipo-7","duracionMs":44}
+{"evento":"peticion","hora":"2026-12-05T04:25:00.612417559Z","requestId":"49d0492f-01a5-435b-975a-94f4f98f7be7","ruta":"/mantenimiento/ordenes","plantaId":"PL-002","estado":200,"equipoConsumidor":"equipo-7","duracionMs":44}
+{"evento":"peticion","hora":"2026-12-05T04:25:06.027924205Z","requestId":"092995e2-4389-4501-a10a-54d6c862cc38","ruta":"/reportes/generacion","plantaId":"PL-001","estado":200,"equipoConsumidor":"equipo-7","duracionMs":43}
+{"evento":"peticion","hora":"2026-12-05T04:25:06.031946129Z","requestId":"4a3a404c-88c3-4ff1-96c0-2883258849ce","ruta":"/reportes/generacion","plantaId":"PL-002","estado":200,"equipoConsumidor":"equipo-7","duracionMs":45}
+{"evento":"peticion","hora":"2026-12-05T04:25:06.230030031Z","requestId":"8fba93f1-9444-477a-a983-a45683ebecff","ruta":"/mantenimiento/ordenes","plantaId":"PL-001","estado":200,"equipoConsumidor":"equipo-7","duracionMs":43}
+{"evento":"peticion","hora":"2026-12-05T04:25:06.234127212Z","requestId":"b95e9076-0ef2-457c-bbdf-35f2dbdab098","ruta":"/mantenimiento/ordenes","plantaId":"PL-002","estado":200,"equipoConsumidor":"equipo-7","duracionMs":45}
+NAME                              CPU(cores)   MEMORY(bytes)
+liquidacion-api-df46c4bf5-746vc   128m         155Mi
+liquidacion-api-df46c4bf5-r5hpk   97m          151Mi
+liquidacion-db-5bd85989c5-srn94   12m          30Mi
+simulador-57b4cd5cf-86l4j         21m          72Mi
+NAME                              RESTARTS
+liquidacion-api-df46c4bf5-746vc   0
+liquidacion-api-df46c4bf5-r5hpk   0
+liquidacion-db-5bd85989c5-srn94   0
+simulador-57b4cd5cf-86l4j         0
+SIM8_OK

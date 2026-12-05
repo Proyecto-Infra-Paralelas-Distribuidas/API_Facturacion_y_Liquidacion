@@ -1,0 +1,26 @@
+Terraform v1.17.3
+on linux_amd64
++ provider registry.terraform.io/hashicorp/aws v5.100.0
++ provider registry.terraform.io/hashicorp/null v3.3.2
+
+
+Providers required by configuration:
+.
+├── provider[registry.terraform.io/hashicorp/aws] ~> 5.0
+└── provider[registry.terraform.io/hashicorp/null] ~> 3.2
+
+Providers required by state:
+
+    provider[registry.terraform.io/hashicorp/aws]
+
+    provider[registry.terraform.io/hashicorp/null]
+
+aws_iam_role.cluster
+null_resource.cluster
+equipo7-liquidacion
+[32m[1mSuccess![0m The configuration is valid.
+[0m
+fmt=0
+equipo7-liquidacion	ACTIVE	arn:aws:eks:us-east-1:000000000000:cluster/equipo7-liquidacion	arn:aws:iam::000000000000:role/equipo7-liquidacion-role	https://localhost:6500	1.29
+arn:aws:iam::000000000000:role/equipo7-liquidacion-role
+ESTADO_OK

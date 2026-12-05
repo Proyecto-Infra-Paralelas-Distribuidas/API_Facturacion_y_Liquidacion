@@ -1,0 +1,91 @@
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             476G  432G   45G  91% /mnt/c
+/dev/sdf       1007G  2.8G  953G   1% /
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       1.9Gi       733Mi        31Mi       5.2Gi       5.7Gi
+Swap:          2.0Gi       3.0Mi       2.0Gi
+Contexto: Dockerfile, pom.xml y src desde git archive HEAD, más el .dockerignore de fase 6.
+Comando: docker build --platform linux/amd64 --build-arg GIT_SHA=2476dec0b7b828ae4e52f02d3d864f97c2be1f13 --label org.opencontainers.image.revision=2476dec0b7b828ae4e52f02d3d864f97c2be1f13 --label org.opencontainers.image.version=1.1.0 --label org.opencontainers.image.source=<repositorio> --tag facturacion-liquidacion:avance3-ci-local <contexto-temporal>
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 876B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/maven:3.9-eclipse-temurin-21
+#3 DONE 0.2s
+
+#2 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre
+#2 ...
+
+#4 [auth] library/eclipse-temurin:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre
+#2 DONE 1.6s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 135B 0.0s done
+#5 DONE 0.1s
+
+#6 [internal] load build context
+#6 DONE 0.0s
+
+#7 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre@sha256:6685f53f44eb3e4878625c6995e05384066e9d400df2eb18fcc7888740492ec7
+#7 resolve docker.io/library/eclipse-temurin:21-jre@sha256:6685f53f44eb3e4878625c6995e05384066e9d400df2eb18fcc7888740492ec7
+#7 resolve docker.io/library/eclipse-temurin:21-jre@sha256:6685f53f44eb3e4878625c6995e05384066e9d400df2eb18fcc7888740492ec7 0.1s done
+#7 DONE 0.1s
+
+#8 [build 1/6] FROM docker.io/library/maven:3.9-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#8 resolve docker.io/library/maven:3.9-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320 0.1s done
+#8 DONE 0.1s
+
+#6 [internal] load build context
+#6 transferring context: 109.01kB 0.0s done
+#6 DONE 0.1s
+
+#9 [build 2/6] WORKDIR /src
+#9 CACHED
+
+#10 [build 3/6] COPY pom.xml .
+#10 DONE 0.1s
+
+#11 [build 4/6] RUN mvn -q -B dependency:go-offline
+#11 DONE 117.2s
+
+#12 [build 5/6] COPY src ./src
+#12 DONE 0.2s
+
+#13 [build 6/6] RUN mvn -q -B -DskipTests package
+#13 DONE 11.8s
+
+#14 [stage-1 2/4] WORKDIR /app
+#14 CACHED
+
+#15 [stage-1 3/4] RUN apt-get update && apt-get install -y --no-install-recommends curl     && rm -rf /var/lib/apt/lists/*     && useradd --system --no-create-home app
+#15 CACHED
+
+#16 [stage-1 4/4] COPY --from=build /src/target/app.jar /app/app.jar
+#16 DONE 0.1s
+
+#17 exporting to image
+#17 exporting layers
+#17 exporting layers 1.4s done
+#17 exporting manifest sha256:1d0705cf59698e8ce8f2eec0bf587a3601a56dee8e9f1cb9749099b574c4ecd7 0.0s done
+#17 exporting config sha256:ba491ee840da73cf74b0ca791198e5fb82d84c45038013f08ff3aa175a69a529 0.0s done
+#17 exporting attestation manifest sha256:9e780b938ce8e6b2f0ff098dc3da1e08d70b0aa2d28b88223a80e6816ccd72f0 0.1s done
+#17 exporting manifest list sha256:4e8ef1845954b576c4dd97b8918ead5be408f7bfd860366312a05dd22da3e1ea
+#17 exporting manifest list sha256:4e8ef1845954b576c4dd97b8918ead5be408f7bfd860366312a05dd22da3e1ea 0.0s done
+#17 naming to docker.io/library/facturacion-liquidacion:avance3-ci-local 0.0s done
+#17 unpacking to docker.io/library/facturacion-liquidacion:avance3-ci-local
+#17 unpacking to docker.io/library/facturacion-liquidacion:avance3-ci-local 0.3s done
+#17 DONE 2.0s
+BUILD_EXIT=0 DURACION_S=135
+{'Id': 'sha256:4e8ef1845954b576c4dd97b8918ead5be408f7bfd860366312a05dd22da3e1ea', 'Os': 'linux', 'Architecture': 'amd64', 'Size': 135665980}
+{'User': 'app', 'ExposedPorts': {'8080/tcp': {}}, 'Entrypoint': ['sh', '-c', 'exec java $JAVA_OPTS -jar /app/app.jar']}
+['JAVA_OPTS=-Xms64m -Xmx200m -XX:+UseSerialGC', 'GIT_SHA=2476dec0b7b828ae4e52f02d3d864f97c2be1f13']
+{'org.opencontainers.image.revision': '2476dec0b7b828ae4e52f02d3d864f97c2be1f13', 'org.opencontainers.image.source': 'https://github.com/Proyecto-Infra-Paralelas-Distribuidas/API_Facturacion_y_Liquidacion', 'org.opencontainers.image.version': '1.1.0'}
+BUILD_OK

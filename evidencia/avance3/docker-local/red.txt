@@ -1,0 +1,8 @@
+=== RED DE LA API ===
+{"api_facturacion_y_liquidacion_default":{"IPAMConfig":null,"Links":null,"Aliases":["api_facturacion_y_liquidacion-api-1","api"],"MacAddress":"ae:b7:91:e4:13:63","DriverOpts":null,"GwPriority":0,"NetworkID":"cfcb3cb0a5540951b65dc4afd646fc775cd48c222373230ae6c4251eaa449aba","EndpointID":"baad534fbb55ac679993424f997da3650125fdb30adcc7460fd6e43e3ef4382d","Gateway":"172.25.0.1","IPAddress":"172.25.0.3","IPPrefixLen":16,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":["api_facturacion_y_liquidacion-api-1","api","fc0c6d2e2ee6"]}}
+=== RED DE POSTGRESQL ===
+{"api_facturacion_y_liquidacion_default":{"IPAMConfig":null,"Links":null,"Aliases":["api_facturacion_y_liquidacion-db-1","db"],"MacAddress":"fa:0c:f2:fd:d3:f8","DriverOpts":null,"GwPriority":0,"NetworkID":"cfcb3cb0a5540951b65dc4afd646fc775cd48c222373230ae6c4251eaa449aba","EndpointID":"caf433a741691a70361cd0c378d7bb5e4159cef67bcfbd54ba363cd92f3a83bc","Gateway":"172.25.0.1","IPAddress":"172.25.0.2","IPPrefixLen":16,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":["api_facturacion_y_liquidacion-db-1","db","31a1fc41c85f"]}}
+=== PUERTOS PUBLICADOS DE POSTGRESQL ===
+{}
+=== RESOLUCION DNS INTERNA ===
+172.25.0.2      db

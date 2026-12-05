@@ -1,0 +1,40 @@
+api-1  |
+api-1  |   .   ____          _            __ _ _
+api-1  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+api-1  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+api-1  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+api-1  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+api-1  |  =========|_|==============|___/=/_/_/_/
+api-1  |
+api-1  |  :: Spring Boot ::                (v3.3.5)
+api-1  |
+api-1  | 2026-12-05T01:47:15.876Z  INFO 1 --- [facturacion-liquidacion] [           main] c.e.u.voltrix.liquidacion.Application    : Starting Application v1.1.0 using Java 21.0.13.1 with PID 1 (/app/app.jar started by app in /app)
+api-1  | 2026-12-05T01:47:15.882Z  INFO 1 --- [facturacion-liquidacion] [           main] c.e.u.voltrix.liquidacion.Application    : No active profile set, falling back to 1 default profile: "default"
+api-1  | 2026-12-05T01:47:18.836Z  INFO 1 --- [facturacion-liquidacion] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+api-1  | 2026-12-05T01:47:18.859Z  INFO 1 --- [facturacion-liquidacion] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+api-1  | 2026-12-05T01:47:18.860Z  INFO 1 --- [facturacion-liquidacion] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+api-1  | 2026-12-05T01:47:18.920Z  INFO 1 --- [facturacion-liquidacion] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+api-1  | 2026-12-05T01:47:18.923Z  INFO 1 --- [facturacion-liquidacion] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2934 ms
+api-1  | 2026-12-05T01:47:19.293Z  INFO 1 --- [facturacion-liquidacion] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+api-1  | 2026-12-05T01:47:19.824Z  INFO 1 --- [facturacion-liquidacion] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@6cbe7d4d
+api-1  | 2026-12-05T01:47:19.830Z  INFO 1 --- [facturacion-liquidacion] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+api-1  | 2026-12-05T01:47:19.975Z  INFO 1 --- [facturacion-liquidacion] [           main] c.e.u.v.l.config.DependenciasConfig      : Reportes de Generación (equipo-4): URL_REPORTES=(sin configurar)
+api-1  | 2026-12-05T01:47:20.181Z  INFO 1 --- [facturacion-liquidacion] [           main] c.e.u.v.l.config.DependenciasConfig      : Mantenimiento Predictivo (equipo-6): URL_MANTENIMIENTO=(sin configurar)
+api-1  | 2026-12-05T01:47:20.807Z  INFO 1 --- [facturacion-liquidacion] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+api-1  | 2026-12-05T01:47:20.830Z  INFO 1 --- [facturacion-liquidacion] [           main] c.e.u.voltrix.liquidacion.Application    : Started Application in 5.547 seconds (process running for 6.846)
+api-1  | 2026-12-05T01:47:24.504Z  INFO 1 --- [facturacion-liquidacion] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+api-1  | 2026-12-05T01:47:24.505Z  INFO 1 --- [facturacion-liquidacion] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+api-1  | 2026-12-05T01:47:24.510Z  INFO 1 --- [facturacion-liquidacion] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 5 ms
+api-1  | 2026-12-05T01:47:24.716Z  INFO 1 --- [facturacion-liquidacion] [nio-8080-exec-1] peticiones                               : {"evento":"peticion","requestId":"0afdb6fc-a3d6-4720-acd0-37473c8cde43","metodo":"GET","ruta":"/health","estado":200,"equipoConsumidor":"","duracionMs":196}
+api-1  | 2026-12-05T01:47:27.970Z  INFO 1 --- [facturacion-liquidacion] [nio-8080-exec-2] peticiones                               : {"evento":"peticion","requestId":"6619b6c1-c7a7-4b2f-b3b8-7dcf22c08586","metodo":"GET","ruta":"/health","estado":200,"equipoConsumidor":"","duracionMs":5}
+api-1  | 2026-12-05T01:47:39.910Z  INFO 1 --- [facturacion-liquidacion] [nio-8080-exec-4] peticiones                               : {"evento":"peticion","requestId":"0699156b-d3c5-4c75-a844-72339b544405","metodo":"GET","ruta":"/health","estado":200,"equipoConsumidor":"","duracionMs":7}
+api-1  | 2026-12-05T01:47:55.032Z  INFO 1 --- [facturacion-liquidacion] [nio-8080-exec-5] peticiones                               : {"evento":"peticion","requestId":"42d8c030-5878-41d7-9d62-4573d57b0a85","metodo":"GET","ruta":"/health","estado":200,"equipoConsumidor":"","duracionMs":4}
+api-1  | 2026-12-05T01:48:10.142Z  INFO 1 --- [facturacion-liquidacion] [nio-8080-exec-7] peticiones                               : {"evento":"peticion","requestId":"8c03a5e4-2dee-4916-8ed4-2e058b848cc9","metodo":"GET","ruta":"/health","estado":200,"equipoConsumidor":"","duracionMs":8}
+api-1  | 2026-12-05T01:48:25.278Z  INFO 1 --- [facturacion-liquidacion] [nio-8080-exec-8] peticiones                               : {"evento":"peticion","requestId":"de37ec27-9cd3-43ef-8521-66adf75180be","metodo":"GET","ruta":"/health","estado":200,"equipoConsumidor":"","duracionMs":4}
+api-1  | 2026-12-05T01:48:40.397Z  INFO 1 --- [facturacion-liquidacion] [io-8080-exec-10] peticiones                               : {"evento":"peticion","requestId":"1999f822-da2a-4e30-bf39-5d9ca4f8cae8","metodo":"GET","ruta":"/health","estado":200,"equipoConsumidor":"","duracionMs":8}
+api-1  | 2026-12-05T01:48:55.531Z  INFO 1 --- [facturacion-liquidacion] [nio-8080-exec-2] peticiones                               : {"evento":"peticion","requestId":"6a7efde6-e949-4265-8ba4-edebc405a787","metodo":"GET","ruta":"/health","estado":200,"equipoConsumidor":"","duracionMs":3}
+api-1  | 2026-12-05T01:49:10.704Z  INFO 1 --- [facturacion-liquidacion] [nio-8080-exec-3] peticiones                               : {"evento":"peticion","requestId":"e7cba651-e7da-4c64-a58e-b3ddc946e4be","metodo":"GET","ruta":"/health","estado":200,"equipoConsumidor":"","duracionMs":4}
+api-1  | 2026-12-05T01:49:25.842Z  INFO 1 --- [facturacion-liquidacion] [nio-8080-exec-5] peticiones                               : {"evento":"peticion","requestId":"f888dd6d-6a57-44c8-9f30-17d8feaea3f9","metodo":"GET","ruta":"/health","estado":200,"equipoConsumidor":"","duracionMs":4}
+api-1  | 2026-12-05T01:49:38.133Z  INFO 1 --- [facturacion-liquidacion] [nio-8080-exec-6] peticiones                               : {"evento":"peticion","requestId":"79a5cdf5-9f21-42a2-b565-a1d6e388541e","metodo":"GET","ruta":"/health","estado":200,"equipoConsumidor":"","duracionMs":10}
+api-1  | 2026-12-05T01:49:41.008Z  INFO 1 --- [facturacion-liquidacion] [nio-8080-exec-8] peticiones                               : {"evento":"peticion","requestId":"03d6ab2d-1301-4ba7-8bc0-980767c9a550","metodo":"GET","ruta":"/health","estado":200,"equipoConsumidor":"","duracionMs":4}
+api-1  | 2026-12-05T01:49:56.182Z  INFO 1 --- [facturacion-liquidacion] [io-8080-exec-10] peticiones                               : {"evento":"peticion","requestId":"77455230-efd4-40b4-a7e7-29e8c4482e27","metodo":"GET","ruta":"/health","estado":200,"equipoConsumidor":"","duracionMs":5}

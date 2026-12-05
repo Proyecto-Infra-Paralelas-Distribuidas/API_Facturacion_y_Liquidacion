@@ -1,0 +1,54 @@
+main.tf
+--- old/main.tf
++++ new/main.tf
+@@ -61,9 +61,9 @@
+   associate_public_ip_address = true
+
+   user_data = templatefile("${path.module}/user_data.sh.tftpl", {
+-    imagen      = var.imagen
+-    db_password = var.db_password
+-    swap_gb     = var.swap_gb
++    imagen            = var.imagen
++    db_password       = var.db_password
++    swap_gb           = var.swap_gb
+     url_reportes      = var.url_reportes
+     url_mantenimiento = var.url_mantenimiento
+   })
+fmt=3
+Initializing provider plugins...
+- Finding hashicorp/aws versions matching "~> 5.0"...
+- Installing hashicorp/aws v5.100.0...
+- Installed hashicorp/aws v5.100.0 (unauthenticated)
+
+Terraform has created a lock file .terraform.lock.hcl to record the provider
+selections it made above. Include this file in your version control repository
+so that Terraform can guarantee to make the same selections by default when
+you run "terraform init" in the future.
+
+
+Warning: Incomplete lock file information for providers
+
+Due to your customized provider installation methods, Terraform was forced to
+calculate lock file checksums locally for the following providers:
+  - hashicorp/aws
+
+The current .terraform.lock.hcl file only includes checksums for linux_amd64,
+so Terraform running on another platform will fail to install these
+providers.
+
+To calculate additional checksums for another platform, run:
+  terraform providers lock -platform=linux_amd64
+(where linux_amd64 is the platform to generate)
+Terraform has been successfully initialized!
+
+Providers required by configuration:
+.
+└── provider[registry.terraform.io/hashicorp/aws] ~> 5.0
+
+Success! The configuration is valid.
+
+Sintaxis correcta: infra/ec2/actualizar.sh
+Sintaxis correcta: infra/ec2/evidencia.sh
+Sintaxis correcta: infra/ec2/user_data_consola.sh
+Plantilla renderizada con valores ficticios; se conservó la interpolación de Compose.
+EC2_LOCAL_OK

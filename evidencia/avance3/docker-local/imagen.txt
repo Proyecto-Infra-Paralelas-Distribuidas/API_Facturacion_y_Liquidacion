@@ -1,0 +1,3 @@
+REPOSITORY                TAG       IMAGE ID       CREATED         SIZE
+facturacion-liquidacion   local     a75ce42dece4   9 minutes ago   499MB
+Usuario: app | Puertos: {"8080/tcp":{}} | Arquitectura: amd64

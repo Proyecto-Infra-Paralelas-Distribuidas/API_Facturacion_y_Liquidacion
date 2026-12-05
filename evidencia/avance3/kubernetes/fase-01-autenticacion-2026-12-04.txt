@@ -1,0 +1,37 @@
+
+$ docker exec floci-aws-eks-equipo7-liquidacion sh -c for\ cmd\ in\ ctr\ crictl\;\ do\ command\ -v\ \"\$cmd\"\ \|\|\ :\;\ done\;\ ls\ /var/lib/rancher/k3s/data/current/bin\ 2\>/dev/null\;\ test\ -S\ /run/k3s/containerd/containerd.sock
+/bin/ctr
+/bin/crictl
+[salida 0]
+
+$ cri_images
+No help topic for 'crictl'
+[salida 3]
+
+$ n exec liquidacion-db-77b8dc4f6b-msj7g -- sh -ec psql\ -X\ -w\ -U\ \"\$POSTGRES_USER\"\ -d\ \"\$POSTGRES_DB\"\ -v\ ON_ERROR_STOP=1\ -c\ \"SELECT\ current_database\(\)\,\ current_user\(\)\;\"
+ERROR:  syntax error at or near "("
+LINE 1: SELECT current_database(), current_user();
+                                               ^
+command terminated with exit code 1
+[salida 1]
+
+$ n exec liquidacion-db-77b8dc4f6b-msj7g -- sh -ec candidate=\$\(printf\ \"%s\"\ \"\$POSTGRES_PASSWORD\"\)\;\ PGPASSWORD=\"\$candidate\"\ psql\ -X\ -w\ -h\ liquidacion-db\ -U\ \"\$POSTGRES_USER\"\ -d\ \"\$POSTGRES_DB\"\ -v\ ON_ERROR_STOP=1\ -c\ \"SELECT\ current_database\(\)\,\ current_user\(\)\;\"
+ERROR:  syntax error at or near "("
+LINE 1: SELECT current_database(), current_user();
+                                               ^
+command terminated with exit code 1
+[salida 1]
+
+$ n exec liquidacion-db-77b8dc4f6b-msj7g -- sh -ec psql\ -X\ -w\ -U\ \"\$POSTGRES_USER\"\ -d\ \"\$POSTGRES_DB\"\ -v\ ON_ERROR_STOP=1\ -c\ \"SELECT\ type\,\ address\,\ auth_method\ FROM\ pg_hba_file_rules\ WHERE\ type\ IN\ \(\'local\'\,\'host\'\)\;\"
+ type  |  address  |  auth_method
+-------+-----------+---------------
+ local |           | trust
+ host  | 127.0.0.1 | trust
+ host  | ::1       | trust
+ local |           | trust
+ host  | 127.0.0.1 | trust
+ host  | ::1       | trust
+ host  | all       | scram-sha-256
+(7 rows)
+
+[salida 0]

@@ -1,0 +1,8 @@
+ Network voltrix-fase7-local_prueba  Creating
+ Network voltrix-fase7-local_prueba  Created
+ Container voltrix-fase7-local-db-1  Creating
+ Container voltrix-fase7-local-db-1  Error response from daemon: invalid mount path: 'size=128m' mount path must be absolute
+Error response from daemon: invalid mount path: 'size=128m' mount path must be absolute
+ Network voltrix-fase7-local_prueba  Removing
+ Network voltrix-fase7-local_prueba  Removed
+PRUEBA_LOCAL_EXIT=1

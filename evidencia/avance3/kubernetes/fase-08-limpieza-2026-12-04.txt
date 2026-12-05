@@ -1,0 +1,67 @@
+NAME                              READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/liquidacion-api   2/2     2            2           9m
+deployment.apps/liquidacion-db    1/1     1            1           9m15s
+deployment.apps/simulador         1/1     1            1           6m36s
+
+NAME                                  READY   STATUS    RESTARTS   AGE
+pod/liquidacion-api-df46c4bf5-746vc   1/1     Running   0          81s
+pod/liquidacion-api-df46c4bf5-r5hpk   1/1     Running   0          103s
+pod/liquidacion-db-5bd85989c5-srn94   1/1     Running   0          5m37s
+pod/simulador-57b4cd5cf-86l4j         1/1     Running   0          3m34s
+
+NAME                      TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
+service/liquidacion-api   ClusterIP   10.100.115.84    <none>        8080/TCP   9m
+service/liquidacion-db    ClusterIP   10.100.248.224   <none>        5432/TCP   9m15s
+service/simulador         ClusterIP   10.100.183.60    <none>        9090/TCP   6m36s
+
+NAME                                           STATUS   VOLUME                   CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/voltrix-fase8-postgres   Bound    voltrix-fase8-postgres   2Gi        RWO                           <unset>                 6m11s
+
+NAME                                              CREATED AT
+role.rbac.authorization.k8s.io/escalador-fase8    2026-12-05T04:17:31Z
+role.rbac.authorization.k8s.io/observador-fase8   2026-12-05T04:17:31Z
+
+NAME                                                     ROLE                    AGE
+rolebinding.rbac.authorization.k8s.io/escalador-fase8    Role/escalador-fase8    8m15s
+rolebinding.rbac.authorization.k8s.io/observador-fase8   Role/observador-fase8   8m15s
+
+NAME                              SECRETS   AGE
+serviceaccount/default            0         9m30s
+serviceaccount/escalador-fase8    0         8m15s
+serviceaccount/observador-fase8   0         8m15s
+[{"mountPath":"/var/lib/postgresql/data","name":"datos-fase8"},{"mountPath":"/var/run/secrets/kubernetes.io/serviceaccount","name":"kube-api-access-vvm94","readOnly":true}]
+/var/lib/postgresql/data /dev/sde
+namespace "voltrix-equipo7-validacion" deleted
+NAME                     CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS     CLAIM                                               STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+voltrix-fase8-postgres   2Gi        RWO            Retain           Released   voltrix-equipo7-validacion/voltrix-fase8-postgres                  <unset>                          6m44s
+persistentvolume "voltrix-fase8-postgres" deleted
+docker.io/library/voltrix-equipo7-fase8-simulador:jdk21
+Untagged: voltrix-equipo7-fase8-simulador:jdk21
+Namespace, PV, ruta Retain y etiquetas de imagen de la prueba retirados.
+NAME                              READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES                                                                        SELECTOR
+deployment.apps/liquidacion-api   2/2     2            2           76m    api          ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion:1.1.0   app=liquidacion-api
+deployment.apps/liquidacion-db    1/1     1            1           101m   postgres     postgres:16-alpine                                                            app=liquidacion-db
+
+NAME                                  READY   STATUS    RESTARTS      AGE    IP          NODE                               NOMINATED NODE   READINESS GATES
+pod/liquidacion-api-dcd88dc88-sdblt   1/1     Running   0             56m    10.42.0.7   i-dc685454325134758.ec2.internal   <none>           <none>
+pod/liquidacion-api-dcd88dc88-wglgz   1/1     Running   1 (75m ago)   76m    10.42.0.6   i-dc685454325134758.ec2.internal   <none>           <none>
+pod/liquidacion-db-77b8dc4f6b-msj7g   1/1     Running   0             101m   10.42.0.4   i-dc685454325134758.ec2.internal   <none>           <none>
+
+NAME                      TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE    SELECTOR
+service/liquidacion-api   ClusterIP   10.100.39.255    <none>        8080/TCP   76m    app=liquidacion-api
+service/liquidacion-db    ClusterIP   10.100.211.210   <none>        5432/TCP   101m   app=liquidacion-db
+
+NAME                                                   ADDRESSTYPE   PORTS   ENDPOINTS             AGE
+endpointslice.discovery.k8s.io/liquidacion-api-8226t   IPv4          8080    10.42.0.6,10.42.0.7   76m
+endpointslice.discovery.k8s.io/liquidacion-db-n6l29    IPv4          5432    10.42.0.4             101m
+POD                               UID                                    START                  RESTARTS   LAST
+liquidacion-api-dcd88dc88-sdblt   0877496d-ab06-4ba4-aa9c-29642222e442   2026-12-05T03:30:05Z   0          <none>
+liquidacion-api-dcd88dc88-wglgz   0e44e726-5e1f-43ea-98c0-ef2d0f6b916f   2026-12-05T03:10:04Z   1          Error
+liquidacion-db-77b8dc4f6b-msj7g   dbae5b31-8d1e-4519-86eb-d6fbe53aabbc   2026-12-05T02:45:09Z   0          <none>
+NAME                    PODS                                                              READY       SERVING     TERMINATING
+liquidacion-api-8226t   liquidacion-api-dcd88dc88-wglgz,liquidacion-api-dcd88dc88-sdblt   true,true   true,true   false,false
+pod/liquidacion-api-dcd88dc88-sdblt
+{"estado":"disponible","baseDatos":"ok","version":"1.1.0","tiempoActivoSeg":3356} HTTP=200
+pod/liquidacion-api-dcd88dc88-wglgz
+{"estado":"disponible","baseDatos":"ok","version":"1.1.0","tiempoActivoSeg":4509} HTTP=200
+LIMPIEZA8_OK
