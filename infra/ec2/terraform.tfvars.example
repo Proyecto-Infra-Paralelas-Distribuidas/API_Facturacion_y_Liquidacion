@@ -1,7 +1,8 @@
-# Copia a terraform.tfvars y completa. terraform.tfvars NO se sube a Git.
-key_name    = "mi-llave-ec2"
-ssh_cidr    = "203.0.113.10/32"
-imagen      = "ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion:1.1.0"
-db_password = "cambiar-esta-clave"
-url_reportes      = "http://18.222.190.108:8080"
-url_mantenimiento = "http://54.196.217.78:8080"
+# Copia a terraform.tfvars y completa con datos autorizados. terraform.tfvars NO se sube a Git.
+# Usa las URLs confirmadas solo cuando se autorice la integración; reemplaza el valor ficticio.
+key_name          = "mi-llave-ec2"
+ssh_cidr          = "203.0.113.10/32"
+imagen            = "ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion:1.1.0"
+db_password       = "EJEMPLO_FICTICIO_NO_USAR"
+url_reportes      = ""
+url_mantenimiento = ""

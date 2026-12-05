@@ -6,3 +6,27 @@ target/
 *.tfvars
 !terraform.tfvars.example
 .idea/
+
+# Planes binarios de Terraform
+*.tfplan
+
+# Configuración y credenciales locales
+.env.*
+!.env.example
+!.env.*.example
+kubeconfig
+kubeconfig.local
+credenciales.json
+db-password
+
+# Material SSH local
+.ssh/
+*.pem
+*.ppk
+id_ed25519
+id_rsa
+voltrix_equipo7_ec2
+voltrix_equipo7_ec2.pub
+
+# Informe de acceso SSH personal; el runbook general sí se versiona.
+/evidencia/avance3/informes-codex/preparacion-acceso-ssh-ec2.md

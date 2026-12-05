@@ -1,57 +1,50 @@
-#!/bin/bash
-# Prueba de consumo de BAJA CARGA en EC2 y recolección de evidencia (lo exige el curso):
-#   - llamada real a Reportes (Eq 4) y Mantenimiento (Eq 6) desde nuestra API desplegada;
-#   - uso de memoria antes, durante y después (free -m y docker stats);
-#   - líneas de nuestro log con cada llamada a Eq 4 / Eq 6 y el X-Request-Id que devolvió el proveedor.
-#
-#   sudo bash evidencia.sh [PERIODO] [WORKERS]       (por defecto 2026-11 y 2 workers)
-#
-# Deja todo en /opt/liquidacion/evidencia-AAAAMMDD-HHMMSS.txt. Ese archivo se comparte con el equipo.
-set -uo pipefail
-
-PERIODO=${1:-2026-11}
-WORKERS=${2:-2}
-DIR=/opt/liquidacion
-cd "$DIR"
-SALIDA="evidencia-$(date +%Y%m%d-%H%M%S).txt"
-API=http://localhost:8080
-source <(grep -E "^URL_(REPORTES|MANTENIMIENTO)=" .env)
-
-{
-  echo "== Fecha: $(date -Is)   Instancia: $(curl -s --max-time 2 http://checkip.amazonaws.com || hostname)"
-  echo "== Versión de la API"; curl -s "$API/health"; echo
-  echo "== Dependencias configuradas: URL_REPORTES=$URL_REPORTES  URL_MANTENIMIENTO=$URL_MANTENIMIENTO"
-  for u in "$URL_REPORTES" "$URL_MANTENIMIENTO"; do
-    curl -s -o /dev/null -w "$u/health -> HTTP %{http_code}\n" --max-time 5 "$u/health" || echo "$u/health -> sin respuesta"
-  done
-
-  echo; echo "== Memoria ANTES (free -m)"; free -m
-  echo "== docker stats ANTES"; docker stats --no-stream --format "table {{.Name}}\t{{.MemUsage}}\t{{.MemPerc}}\t{{.CPUPerc}}"
-
-  # Muestreo de memoria cada segundo mientras dura la generación
-  ( while true; do
-      docker stats --no-stream --format "$(date +%T) {{.Name}} {{.MemUsage}} {{.CPUPerc}}"; sleep 1
-    done ) > /tmp/stats_durante.txt &
-  MUESTREO=$!
-
-  echo; echo "== POST /liquidaciones/generar?modo=paralelo&workers=$WORKERS  (periodo $PERIODO)"
-  curl -s -i --max-time 120 -X POST "$API/liquidaciones/generar?modo=paralelo&workers=$WORKERS" \
-       -H "Content-Type: application/json" -H "X-Equipo-Consumidor: equipo-7" \
-       -d "{\"periodo\":\"$PERIODO\"}"
-  echo
-  sleep 2
-  kill "$MUESTREO" 2>/dev/null; wait "$MUESTREO" 2>/dev/null
-
-  echo; echo "== docker stats DURANTE la generación (muestreo cada segundo)"; cat /tmp/stats_durante.txt
-  echo; echo "== Memoria DESPUÉS (free -m)"; free -m
-
-  echo; echo "== GET /liquidaciones/$PERIODO"
-  curl -s -i "$API/liquidaciones/$PERIODO?limit=200"; echo
-
-  echo; echo "== Nuestro log: llamadas a Eq 4 y Eq 6 (últimos 10 minutos)"
-  docker compose logs api --since 10m --no-log-prefix 2>/dev/null | grep -E "llamada_dependencia|\"evento\":\"generacion\"" | tail -200
-} 2>&1 | tee "$SALIDA"
-
-echo
-echo "Evidencia guardada en $DIR/$SALIDA"
-echo "Pide a los equipos 4 y 6 las líneas de su log con equipoConsumidor=equipo-7 de la misma hora."
+#!/usr/bin/env bash
+# Diagnóstico de solo lectura, capturar la salida en un archivo privado fuera del repositorio.
+set -euo pipefail
+source "$(dirname -- "${BASH_SOURCE[0]}")/comun.sh"
+case "${1:-}" in antes|durante|despues|diagnostico) ;; *) fail 'Uso: evidencia.sh {diagnostico|antes|durante|despues}';; esac
+iniciar
+dc config --quiet
+app=$(contenedor "${API_SERVICE:-api}")
+db=$(contenedor "${DB_SERVICE:-db}")
+date -Is
+printf 'Fase=%s proyecto=%s\n' "$1" "$COMPOSE_PROJECT"
+awk -F= '$1=="PRETTY_NAME"{print}' /etc/os-release
+uname -m
+printf 'CPU lógicas: '; getconf _NPROCESSORS_ONLN
+free -m
+swapon --show
+df -h -- "$PROJECT_DIR"
+docker_root=$(docker info --format '{{.DockerRootDir}}')
+if [[ -d "$docker_root" ]]; then
+  df -h -- "$docker_root"
+else
+  echo 'El directorio raíz del daemon Docker no está visible en este host (p. ej., Docker Desktop).'
+fi
+docker version --format 'Docker {{.Server.Version}}'
+docker compose version
+dc ps --all
+docker inspect "$app" "$db" --format '{{.Name}} ref={{.Config.Image}} id={{.Image}} memoria={{.HostConfig.Memory}} restart={{.HostConfig.RestartPolicy.Name}} OOM={{.State.OOMKilled}} reinicios={{.RestartCount}} redes={{range $n,$v := .NetworkSettings.Networks}}{{$n}} {{end}} mounts={{range .Mounts}}{{.Type}}:{{.Name}}:{{.Destination}} {{end}}'
+for id in "$app" "$db"; do
+  docker image inspect "$(docker inspect "$id" --format '{{.Image}}')" --format '{{.Os}}/{{.Architecture}} {{json .RepoDigests}}'
+  docker port "$id"
+done
+docker stats --no-stream "$app" "$db"
+for route in /health /; do
+  docker exec "$app" curl -sS --max-time 4 -w '\nHTTP %{http_code}\n' "http://127.0.0.1:8080$route"
+done
+echo 'Eventos de dependencias reducidos a campos de correlación, sin URL ni cuerpo:'
+dc logs --since 10m --no-color --no-log-prefix "${API_SERVICE:-api}" | python3 -c '
+import json,re,sys
+for line in sys.stdin:
+ match=re.search(r"\{.*\}",line)
+ if not match: continue
+ try: item=json.loads(match.group())
+ except ValueError: continue
+ if item.get("evento")!="llamada_dependencia": continue
+ safe={}
+ for key in ("requestId","requestIdProveedor","proveedor","estado","intento","duracionMs"):
+  value=item.get(key)
+  if isinstance(value,int) or isinstance(value,str) and re.fullmatch(r"[A-Za-z0-9_.:-]{1,96}",value): safe[key]=value
+ print(json.dumps(safe))
+'
