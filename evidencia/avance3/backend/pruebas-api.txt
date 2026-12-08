@@ -1,0 +1,87 @@
+﻿Pruebas funcionales de la API - 2026-12-08T15:32:28
+
+### GET /health
+HTTP/1.1 200 
+X-Request-Id: 9b221e90-986d-4739-8cbf-c87534c94d6c
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Tue, 08 Dec 2026 20:32:28 GMT
+
+{"estado":"disponible","baseDatos":"ok","version":"1.2.0","tiempoActivoSeg":291}
+
+### POST generar secuencial
+HTTP/1.1 200 
+X-Request-Id: cee859ff-2e14-456b-aa65-c7b5f6a20a45
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Tue, 08 Dec 2026 20:32:35 GMT
+
+{"periodo":"2026-11","generados":80,"totalConsolidado":294266560.00,"moneda":"COP","metricas":{"modo":"secuencial","workers":1,"elementos":80,"duracionMs":7113}}
+
+### POST generar paralelo 4 workers
+HTTP/1.1 200 
+X-Request-Id: 87fc7e25-08d0-46cc-a7d8-ea009f618654
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Tue, 08 Dec 2026 20:32:37 GMT
+
+{"periodo":"2026-11","generados":80,"totalConsolidado":294266560.00,"moneda":"COP","metricas":{"modo":"paralelo","workers":4,"elementos":80,"duracionMs":1831}}
+
+### GET periodo (pagina 1, limit 3)
+HTTP/1.1 200 
+X-Request-Id: 91acb4e5-23c4-432a-8375-bf602a12e837
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Tue, 08 Dec 2026 20:32:37 GMT
+
+{"periodo":"2026-11","moneda":"COP","totalConsolidado":294266560.00,"datos":[{"id":"LIQ-2026-11-PL-001","periodo":"2026-11","plantaId":"PL-001","energiaEntregadaKwh":11919.01,"tarifaPorKwh":450.00,"valorEnergia":5363554.50,"costoMantenimiento":120000.50,"total":5243554.00,"moneda":"COP","generadoEn":"2026-12-08T20:32:35Z"},{"id":"LIQ-2026-11-PL-002","periodo":"2026-11","plantaId":"PL-002","energiaEntregadaKwh":10838.02,"tarifaPorKwh":450.00,"valorEnergia":4877109.00,"costoMantenimiento":240000.00,"total":4637109.00,"moneda":"COP","generadoEn":"2026-12-08T20:32:35Z"},{"id":"LIQ-2026-11-PL-003","periodo":"2026-11","plantaId":"PL-003","energiaEntregadaKwh":9757.03,"tarifaPorKwh":450.00,"valorEnergia":4390663.50,"costoMantenimiento":360000.50,"total":4030663.00,"moneda":"COP","generadoEn":"2026-12-08T20:32:35Z"}],"total":80,"limit":3,"offset":0}
+
+### GET filtro por planta PL-001
+HTTP/1.1 200 
+X-Request-Id: 697747fd-f98d-4021-b821-b5710e1ceadb
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Tue, 08 Dec 2026 20:32:37 GMT
+
+{"periodo":"2026-11","moneda":"COP","totalConsolidado":294266560.00,"datos":[{"id":"LIQ-2026-11-PL-001","periodo":"2026-11","plantaId":"PL-001","energiaEntregadaKwh":11919.01,"tarifaPorKwh":450.00,"valorEnergia":5363554.50,"costoMantenimiento":120000.50,"total":5243554.00,"moneda":"COP","generadoEn":"2026-12-08T20:32:35Z"}],"total":1,"limit":50,"offset":0}
+
+### ERROR 400 periodo invalido
+HTTP/1.1 400 
+X-Request-Id: da84d08f-6ebf-4761-bda8-3c2988100a0c
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Tue, 08 Dec 2026 20:32:37 GMT
+Connection: close
+
+{"codigo":"SOLICITUD_INVALIDA","mensaje":"La solicitud no cumple el contrato.","requestId":"da84d08f-6ebf-4761-bda8-3c2988100a0c","detalles":[{"campo":"periodo","problema":"debe tener el formato AAAA-MM"}]}
+
+### ERROR 400 modo invalido
+HTTP/1.1 400 
+X-Request-Id: f5daa686-8a7b-4075-88a4-9dcc9bfe952f
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Tue, 08 Dec 2026 20:32:37 GMT
+Connection: close
+
+{"codigo":"SOLICITUD_INVALIDA","mensaje":"La solicitud no cumple el contrato.","requestId":"f5daa686-8a7b-4075-88a4-9dcc9bfe952f","detalles":[{"campo":"modo","problema":"debe ser secuencial o paralelo"}]}
+
+### ERROR 404 periodo sin liquidaciones
+HTTP/1.1 404 
+X-Request-Id: e2d09605-d9a8-4c2f-9ae4-dac5fda6eabb
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Tue, 08 Dec 2026 20:32:37 GMT
+
+{"codigo":"NO_ENCONTRADO","mensaje":"No hay liquidaciones generadas para el periodo 2025-01.","requestId":"e2d09605-d9a8-4c2f-9ae4-dac5fda6eabb"}
+
+### Logs de Flyway
+
+api-1  | 2026-12-08T20:27:38.961Z  INFO 1 --- [facturacion-liquidacion] [           main] c.e.u.v.l.config.MigracionConfig         : Bloqueo de migraci├│n obtenido en 1 ms
+api-1  | 2026-12-08T20:27:39.068Z  INFO 1 --- [facturacion-liquidacion] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 1 migration 
+(execution time 00:00.018s)
+api-1  | 2026-12-08T20:27:39.164Z  INFO 1 --- [facturacion-liquidacion] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 
+- crear tabla liquidacion"
+api-1  | 2026-12-08T20:27:39.214Z  INFO 1 --- [facturacion-liquidacion] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to 
+schema "public", now at version v1 (execution time 00:00.025s)
+
+
