@@ -13,11 +13,13 @@
 
   <groupId>co.edu.univalle.voltrix</groupId>
   <artifactId>facturacion-liquidacion</artifactId>
-  <version>1.1.0</version>
+  <version>1.2.0</version>
   <name>Voltrix · Facturación y Liquidación (Equipo 7)</name>
 
-  <properties>
+    <properties>
     <java.version>21</java.version>
+    <!-- Docker Engine 29 exige la API 1.44; Testcontainers < 1.21.4 se salta las pruebas -->
+    <testcontainers.version>1.21.4</testcontainers.version>
   </properties>
 
   <dependencies>
@@ -34,9 +36,29 @@
       <artifactId>postgresql</artifactId>
       <scope>runtime</scope>
     </dependency>
+    <!-- Migraciones del esquema: Flyway serializa la inicialización entre réplicas (versiones gestionadas por Spring Boot) -->
+    <dependency>
+      <groupId>org.flywaydb</groupId>
+      <artifactId>flyway-core</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.flywaydb</groupId>
+      <artifactId>flyway-database-postgresql</artifactId>
+    </dependency>
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <!-- PostgreSQL real en Docker para la prueba de inicialización concurrente (se omite si no hay Docker) -->
+    <dependency>
+      <groupId>org.testcontainers</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.testcontainers</groupId>
+      <artifactId>postgresql</artifactId>
       <scope>test</scope>
     </dependency>
   </dependencies>

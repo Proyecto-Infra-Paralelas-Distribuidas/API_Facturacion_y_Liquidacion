@@ -1,0 +1,63 @@
+=== Logs de pod/liquidacion-api-dcd88dc88-5zkdt (seleccion de arranque y errores) ===
+2026-12-05T03:10:37.852206922Z  :: Spring Boot ::                (v3.3.5)
+2026-12-05T03:10:38.869516702Z 2026-12-05T03:10:38.863Z  INFO 1 --- [facturacion-liquidacion] [           main] c.e.u.voltrix.liquidacion.Application    : Starting Application v1.1.0 using Java 21.0.13.1 with PID 1 (/app/app.jar started by app in /app)
+2026-12-05T03:10:49.996614960Z 2026-12-05T03:10:49.994Z  INFO 1 --- [facturacion-liquidacion] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-12-05T03:10:50.159277253Z 2026-12-05T03:10:50.158Z  INFO 1 --- [facturacion-liquidacion] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-05T03:10:50.161312025Z 2026-12-05T03:10:50.159Z  INFO 1 --- [facturacion-liquidacion] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-05T03:10:50.481526067Z 2026-12-05T03:10:50.480Z  INFO 1 --- [facturacion-liquidacion] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-05T03:10:51.280687450Z 2026-12-05T03:10:51.277Z  INFO 1 --- [facturacion-liquidacion] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-05T03:10:52.876494971Z 2026-12-05T03:10:52.875Z  INFO 1 --- [facturacion-liquidacion] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@6ca8fcf3
+2026-12-05T03:10:52.880361574Z 2026-12-05T03:10:52.879Z  INFO 1 --- [facturacion-liquidacion] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-05T03:10:55.985322280Z 2026-12-05T03:10:55.984Z  INFO 1 --- [facturacion-liquidacion] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-12-05T03:10:56.069656436Z 2026-12-05T03:10:56.068Z  INFO 1 --- [facturacion-liquidacion] [           main] c.e.u.voltrix.liquidacion.Application    : Started Application in 21.699 seconds (process running for 26.871)
+2026-12-05T03:11:01.067464183Z 2026-12-05T03:11:01.066Z  INFO 1 --- [facturacion-liquidacion] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+POD                               PULL           REQ     LIM     READY-PATH   LIVE-PATH
+liquidacion-api-dcd88dc88-5zkdt   IfNotPresent   256Mi   400Mi   /health      /health
+=== port-forward localhost de pod/liquidacion-api-dcd88dc88-5zkdt ===
+Forwarding from 127.0.0.1:38053 -> 8080
+GET /health -> HTTP 200
+X-Request-Id: 959d1ba8-9b54-4d79-865a-25c81f087f72
+Content-Type: application/json
+{'estado': 'disponible', 'baseDatos': 'ok', 'version': '1.1.0', 'tiempoActivoSeg': 64}
+GET / -> HTTP 200
+X-Request-Id: 0231e201-4c8d-44eb-b7ab-2391e16c18b9
+Content-Type: application/json
+{'servicio': 'facturacion-liquidacion', 'version': '1.1.0', 'commit': '2476dec0b7b828ae4e52f02d3d864f97c2be1f13'}
+GET /docs -> HTTP 200
+X-Request-Id: 22b47549-93c1-4f97-8035-1f27f7f30b7f
+Content-Type: text/html;charset=UTF-8
+  <title>API Facturación y Liquidación - Equipo 7</title>
+GET /openapi.yaml -> HTTP 200
+X-Request-Id: 05af02a7-b079-4079-b2fd-b2f437ac36a8
+Content-Type: application/yaml
+openapi: 3.0.3
+  version: 1.1.0
+  /liquidaciones/{periodo}:
+GET /liquidaciones/2026-12 -> HTTP 404
+X-Request-Id: 3ae4d690-4bc0-4584-90e1-8d44b8260f7b
+Content-Type: application/json
+{"codigo":"NO_ENCONTRADO","mensaje":"No hay liquidaciones generadas para el periodo 2026-12.","requestId":"3ae4d690-4bc0-4584-90e1-8d44b8260f7b"}
+=== Logs de pod/liquidacion-api-dcd88dc88-wglgz (seleccion de arranque y errores) ===
+2026-12-05T03:10:58.216379022Z  :: Spring Boot ::                (v3.3.5)
+2026-12-05T03:10:58.407812038Z 2026-12-05T03:10:58.405Z  INFO 1 --- [facturacion-liquidacion] [           main] c.e.u.voltrix.liquidacion.Application    : Starting Application v1.1.0 using Java 21.0.13.1 with PID 1 (/app/app.jar started by app in /app)
+2026-12-05T03:11:03.413071906Z 2026-12-05T03:11:03.412Z  INFO 1 --- [facturacion-liquidacion] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-12-05T03:11:03.453523268Z 2026-12-05T03:11:03.452Z  INFO 1 --- [facturacion-liquidacion] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-05T03:11:03.454042812Z 2026-12-05T03:11:03.453Z  INFO 1 --- [facturacion-liquidacion] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-05T03:11:03.560075440Z 2026-12-05T03:11:03.559Z  INFO 1 --- [facturacion-liquidacion] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-05T03:11:03.901327044Z 2026-12-05T03:11:03.896Z  INFO 1 --- [facturacion-liquidacion] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-05T03:11:04.422208198Z 2026-12-05T03:11:04.421Z  INFO 1 --- [facturacion-liquidacion] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@2db4ad1
+2026-12-05T03:11:04.425070320Z 2026-12-05T03:11:04.424Z  INFO 1 --- [facturacion-liquidacion] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-05T03:11:06.122847060Z 2026-12-05T03:11:06.122Z  INFO 1 --- [facturacion-liquidacion] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-12-05T03:11:06.155255234Z 2026-12-05T03:11:06.154Z  INFO 1 --- [facturacion-liquidacion] [           main] c.e.u.voltrix.liquidacion.Application    : Started Application in 8.949 seconds (process running for 10.872)
+2026-12-05T03:11:17.024377611Z 2026-12-05T03:11:17.023Z  INFO 1 --- [facturacion-liquidacion] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+POD                               PULL           REQ     LIM     READY-PATH   LIVE-PATH
+liquidacion-api-dcd88dc88-wglgz   IfNotPresent   256Mi   400Mi   /health      /health
+=== port-forward localhost de pod/liquidacion-api-dcd88dc88-wglgz ===
+main: line 40: /tmp/tmp.74MzybIg3G/pf: cannot overwrite existing file
+Forwarding from 127.0.0.1:38053 -> 8080
+Handling connection for 38053
+Handling connection for 38053
+Handling connection for 38053
+Handling connection for 38053
+Handling connection for 38053
+curl: (7) Failed to connect to 127.0.0.1 port 38053 after 0 ms: Couldn't connect to server

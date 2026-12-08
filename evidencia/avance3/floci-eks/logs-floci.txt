@@ -1,0 +1,92 @@
+ _____  _      ___   ____   __
+|  ___|| |    / _ \ / ___| | |
+| |_   | |   | | | || |    | |
+|  _|  | |___| |_| || |__  | |
+|_|    |_____|\___/ \____| |_|
+
+   AWS Local Emulator  ·  Always Free
+
+          Powered by Quarkus 3.40.1.1
+2026-12-05 01:55:08,266 INFO  [io.flo.aws.cor.com.doc.ContainerDetector] Container detection result: true
+2026-12-05 01:55:08,342 INFO  [io.flo.aws.cor.com.doc.DockerClientProducer] Creating control-plane DockerClient pool (maxConnections=1,024) for host: unix:///var/run/docker.sock
+2026-12-05 01:55:08,348 INFO  [io.flo.aws.cor.com.doc.DockerClientProducer] At most 24 container creates and starts run at once
+2026-12-05 01:55:08,349 INFO  [io.flo.aws.cor.com.doc.DockerClientProducer] Wrapping control-plane docker transport in transient-I/O retry
+2026-12-05 01:55:08,356 INFO  [io.flo.aws.ser.iot.IotMqttBrokerService] IoT MQTT broker auto-start disabled by configuration
+2026-12-05 01:55:08,358 INFO  [io.flo.aws.lif.EmulatorLifecycle] === AWS Local Emulator 2.6.0 Starting ===
+2026-12-05 01:55:08,358 INFO  [io.flo.aws.lif.EmulatorLifecycle] Endpoint:  http://0.0.0.0:4566
+2026-12-05 01:55:08,358 INFO  [io.flo.aws.lif.EmulatorLifecycle] Region:    us-east-1  Account: 000000000000
+2026-12-05 01:55:08,358 INFO  [io.flo.aws.lif.EmulatorLifecycle] Storage:   memory  Path: /app/data
+2026-12-05 01:55:08,358 INFO  [io.flo.aws.lif.EmulatorLifecycle] TLS:       disabled (HTTP only)
+2026-12-05 01:55:08,358 INFO  [io.flo.aws.lif.EmulatorLifecycle] IAM:       policy enforcement disabled (set FLOCI_SERVICES_IAM_ENFORCEMENT_ENABLED=true to enforce)
+2026-12-05 01:55:08,359 INFO  [io.flo.aws.cor.sto.PersistentPathValidator] Storage mode: persistent (state for resourceexplorer2=hybrid is written to /app/data)
+2026-12-05 01:55:08,359 INFO  [io.flo.aws.cor.com.ServiceRegistry] Enabled services: [ssm, sqs, s3, dynamodb, sns, lambda, apigateway, iam, msk, amazonmq, elasticache, memorydb, rds, rds-data, dsql, neptune, docdb, redshift, redshift-data, redshift-serverless, eventbridge, eventbridgev2, cloudmap, emr, emrserverless, emrcontainers, wafv2, scheduler, cloudwatchlogs, cloudwatchmetrics, paymentcryptography, paymentcryptography, secretsmanager, apigatewayv2, kinesis, kinesisanalytics, kms, cognito, stepfunctions, swf, cloudformation, acm, athena, glue, firehose, ses, opensearch, ec2, ecs, appconfig, appconfigdata, ecr, resource-groups, tagging, bedrock, bedrock-runtime, eks, mwaa, pipes, bedrock-agentcore-control, bedrock-agentcore, elbv2, elb, codebuild, batch, sagemaker, codedeploy, codepipeline, servicequotas, ram, configservice, cloudtrail, lightsail, cloudcontrol, ssoadmin, ssooidc, macie2, account, accessanalyzer, identitystore, budgets, detective, inspector2, securityhub, autoscaling, applicationautoscaling, elasticbeanstalk, backup, resourceexplorer2, fis, transfer, route53, textract, comprehend, rekognition, pricing, transcribe, translate, ce, cur, bcmpricingcalculator, timestreaminfluxdb, bcmdataexports, oam, cloudfront, cloudfront-keyvaluestore, appsync, s3vectors, s3tables, iot, iotdata, cloudhsmv2, organizations, rum, guardduty, route53resolver, connect, appintegrations, xray, dlm, signer, cognitoidentity, globalaccelerator, datasync, networkfirewall, servicecatalog, controlcatalog, controltower, aps, lakeformation, efs, codegurureviewer, codeartifact, verifiedpermissions, quicksight, marketplace, dms]
+2026-12-05 01:55:08,360 INFO  [io.flo.aws.ser.app.gra.SchemaCreationWorker] SchemaCreationWorker started with 4 threads
+2026-12-05 01:55:08,363 INFO  [io.flo.aws.ser.dyn.DynamoDbTtlService] DynamoDB TTL sweeper scheduled (60s interval)
+2026-12-05 01:55:08,363 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] SqsEventSourcePoller initialized, 0 ESM(s) active
+2026-12-05 01:55:08,363 INFO  [io.flo.aws.ser.lam.DynamoDbStreamsEventSourcePoller] DynamoDbStreamsEventSourcePoller initialized
+2026-12-05 01:55:08,558 INFO  [io.flo.aws.lif.EmulatorLifecycle] === AWS Local Emulator Ready ===
+2026-12-05 01:55:08,558 INFO  [io.flo.aws.lif.EmulatorLifecycle] Ready.
+2026-12-05 01:55:08,559 INFO  [io.flo.aws.ser.ec2.Ec2MetadataServer] EC2 IMDS server listening on port 9169
+2026-12-05 01:55:08,564 INFO  [io.flo.aws.ser.fir.FirehoseService] Firehose buffer flusher started (tick every 1s)
+2026-12-05 01:55:08,564 INFO  [io.flo.aws.cor.com.doc.ContainerDetector] Container detection result: true
+2026-12-05 01:55:08,565 INFO  [io.flo.aws.ser.lam.WarmPool] Warm pool idle eviction enabled: timeout=300s, check interval=30s
+2026-12-05 01:55:08,694 INFO  [io.flo.aws.cor.com.doc.CurrentContainerNetworkResolver] Detected current Docker network for spawned containers: bridge (172.17.0.2)
+2026-12-05 01:55:08,695 INFO  [io.flo.aws.cor.com.dns.EmbeddedDnsServer] Embedded DNS server started on 172.17.0.2:53, resolving [localhost.floci.io, localhost.localstack.cloud] → 172.17.0.2
+2026-12-05 01:55:08,696 INFO  [io.flo.aws.ser.sch.ScheduleDispatcher] Scheduler dispatcher started (tick every 10s)
+2026-12-05 01:55:08,696 INFO  [io.flo.aws.ser.clo.CloudTrailLogWriter] CloudTrail log writer started (flushIntervalSeconds=60)
+2026-12-05 01:55:08,731 INFO  [io.flo.aws.con.PartitionStartupValidator] Partition: aws (default-region us-east-1, dns suffix amazonaws.com)
+2026-12-05 01:55:08,733 INFO  [io.flo.aws.ser.ec2.FlowLogService] FlowLog generator scheduled (every 60s)
+2026-12-05 01:55:08,733 INFO  [io.flo.aws.ser.sqs.SqsRetentionSweeper] SQS retention sweeper scheduled (60s interval)
+2026-12-05 01:55:08,734 INFO  [io.flo.aws.ser.sec.SecretRotationScheduler] Secrets Manager rotation scheduler started (tick every 60s)
+2026-12-05 01:55:08,788 INFO  [io.quarkus] floci 2.6.0 native (powered by Quarkus 3.40.1.1) started in 0.526s. Listening on: http://0.0.0.0:4566
+2026-12-05 01:55:08,788 INFO  [io.quarkus] Profile prod activated.
+2026-12-05 01:55:08,788 INFO  [io.quarkus] Installed features: [cdi, config-yaml, rest, rest-jackson, security, smallrye-context-propagation, vertx]
+2026-12-05 02:14:57,285 INFO  [io.flo.aws.ser.iam.IamService] Created IAM role: equipo7-liquidacion-role
+2026-12-05 02:14:59,582 INFO  [io.flo.aws.ser.eks.EksClusterManager] Starting k3s container for EKS cluster: equipo7-liquidacion using image rancher/k3s:latest
+2026-12-05 02:14:59,823 INFO  [io.flo.aws.cor.com.doc.DockerHostResolver] Running in Docker — using current network IP for Runtime API: 172.17.0.2
+2026-12-05 02:15:00,484 INFO  [io.flo.aws.ser.lam.lau.ImageCacheService] Pulling image: registry:2
+2026-12-05 02:15:08,325 INFO  [io.flo.aws.cor.com.doc.DockerPoolGaugeLogger] Docker pools: control-plane leased=1 available=0 pending=0 max=1024 streams[pull=1] services[unattributed=1]; stream threads=1
+2026-12-05 02:15:13,401 INFO  [io.flo.aws.ser.lam.lau.ImageCacheService] Image pulled successfully: registry:2
+2026-12-05 02:15:13,766 INFO  [io.flo.aws.cor.com.doc.ContainerLifecycleManager] Created container 51e90424c999f7dffc585ae558377cb8ea1b32e0e49481fece9e136a2a69b50f (name=floci-aws-ecr-registry, not yet started)
+2026-12-05 02:15:14,566 INFO  [io.flo.aws.cor.com.doc.ContainerLifecycleManager] Started container 51e90424c999f7dffc585ae558377cb8ea1b32e0e49481fece9e136a2a69b50f
+2026-12-05 02:15:14,584 WARN  [io.flo.aws.cor.com.doc.ContainerLifecycleManager] Could not connect container 51e90424c999f7dffc585ae558377cb8ea1b32e0e49481fece9e136a2a69b50f to network bridge: Status 403: {"message":"endpoint with name floci-aws-ecr-registry already exists in network bridge"}
+
+2026-12-05 02:15:14,617 INFO  [io.flo.aws.ser.ecr.reg.EcrRegistryManager] Started ECR backing registry floci-aws-ecr-registry on host port 5100
+2026-12-05 02:15:14,618 INFO  [io.flo.aws.ser.clo.log.CloudWatchLogsService] Created log group: /aws/ecr/registry in region us-east-1
+2026-12-05 02:15:14,618 INFO  [io.flo.aws.ser.clo.log.CloudWatchLogsService] Created log stream: /aws/ecr/registry/2026/12/05/51e90424
+2026-12-05 02:15:14,627 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [ecr:registry] time="2026-12-05T02:15:14.34150117Z" level=warning msg="No HTTP secret provided - generated random secret. This may cause problems with uploads if multiple registries are behind a load-balancer. To provide a shared secret, fill in http.secret in the configuration file or set the REGISTRY_HTTP_SECRET environment variable." go.version=go1.20.8 instance.id=f04cd018-94e1-4acb-8d0d-546eec1b5fd9 service=registry version=2.8.3
+2026-12-05 02:15:14,633 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [ecr:registry] time="2026-12-05T02:15:14.34186478Z" level=info msg="redis not configured" go.version=go1.20.8 instance.id=f04cd018-94e1-4acb-8d0d-546eec1b5fd9 service=registry version=2.8.3
+2026-12-05 02:15:14,633 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [ecr:registry] time="2026-12-05T02:15:14.342066357Z" level=info msg="using inmemory blob descriptor cache" go.version=go1.20.8 instance.id=f04cd018-94e1-4acb-8d0d-546eec1b5fd9 service=registry version=2.8.3
+2026-12-05 02:15:14,634 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [ecr:registry] time="2026-12-05T02:15:14.342107729Z" level=info msg="Starting upload purge in 10m0s" go.version=go1.20.8 instance.id=f04cd018-94e1-4acb-8d0d-546eec1b5fd9 service=registry version=2.8.3
+2026-12-05 02:15:14,634 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [ecr:registry] time="2026-12-05T02:15:14.342758788Z" level=info msg="listening on [::]:5000" go.version=go1.20.8 instance.id=f04cd018-94e1-4acb-8d0d-546eec1b5fd9 service=registry version=2.8.3
+2026-12-05 02:15:14,674 INFO  [io.flo.aws.cor.com.doc.DockerHostResolver] Running in Docker — using current network IP for Runtime API: 172.17.0.2
+2026-12-05 02:15:14,691 INFO  [io.flo.aws.ser.lam.lau.ImageCacheService] Pulling image: rancher/k3s:latest
+2026-12-05 02:15:15,657 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [ecr:registry] 172.17.0.2 - - [05/Dec/2026:02:15:14 +0000] "GET /v2/ HTTP/1.1" 200 2 "" "Java/25.0.5.1"
+2026-12-05 02:15:15,658 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [ecr:registry] time="2026-12-05T02:15:14.629385617Z" level=info msg="response completed" go.version=go1.20.8 http.request.host="172.17.0.3:5000" http.request.id=0a83bca1-d40d-451a-a84b-61a6b0a99782 http.request.method=GET http.request.remoteaddr="172.17.0.2:40574" http.request.uri="/v2/" http.request.useragent="Java/25.0.5.1" http.response.contenttype="application/json; charset=utf-8" http.response.duration=7.027942ms http.response.status=200 http.response.written=2
+2026-12-05 02:15:15,658 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [ecr:registry] 172.17.0.2 - - [05/Dec/2026:02:15:14 +0000] "GET /v2/_catalog HTTP/1.1" 200 20 "" "Java-http-client/25.0.5.1"
+2026-12-05 02:15:15,659 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [ecr:registry] time="2026-12-05T02:15:14.640486906Z" level=info msg="response completed" go.version=go1.20.8 http.request.host="172.17.0.3:5000" http.request.id=9babd977-c120-431d-934c-63002c1df23d http.request.method=GET http.request.remoteaddr="172.17.0.2:40582" http.request.uri="/v2/_catalog" http.request.useragent="Java-http-client/25.0.5.1" http.response.contenttype="application/json; charset=utf-8" http.response.duration=2.682033ms http.response.status=200 http.response.written=20
+2026-12-05 02:15:23,734 INFO  [io.flo.aws.ser.lam.lau.ImageCacheService] Image pulled successfully: rancher/k3s:latest
+2026-12-05 02:15:24,524 INFO  [io.flo.aws.cor.com.doc.ContainerLifecycleManager] Created container 4b0a1cb330222b5ebd6b8658038deba7998b95d3875578764726784aefd0ca7a (name=floci-aws-eks-equipo7-liquidacion, not yet started)
+2026-12-05 02:15:24,670 INFO  [io.flo.aws.ser.eks.EksClusterManager] Injected ECR registry mirror into k3s cluster equipo7-liquidacion
+2026-12-05 02:15:24,779 WARN  [io.flo.aws.ser.eks.EksClusterManager] EKS Pod Identity injection is off for cluster equipo7-liquidacion: Kubernetes only accepts an https admission webhook URL, and Floci serves HTTP with floci.tls.enabled=false. Set FLOCI_TLS_ENABLED=true to have pods mutated. Pods still start, without the pod identity token or credentials environment variables.
+2026-12-05 02:15:25,625 INFO  [io.flo.aws.cor.com.doc.ContainerLifecycleManager] Started container 4b0a1cb330222b5ebd6b8658038deba7998b95d3875578764726784aefd0ca7a
+2026-12-05 02:15:25,637 WARN  [io.flo.aws.cor.com.doc.ContainerLifecycleManager] Could not connect container 4b0a1cb330222b5ebd6b8658038deba7998b95d3875578764726784aefd0ca7a to network bridge: Status 403: {"message":"endpoint with name floci-aws-eks-equipo7-liquidacion already exists in network bridge"}
+
+2026-12-05 02:15:25,672 INFO  [io.flo.aws.cor.com.doc.DockerClientProducer] Creating streaming DockerClient pool (maxConnections=3,072) for host: unix:///var/run/docker.sock
+2026-12-05 02:15:25,673 INFO  [io.flo.aws.ser.eks.EksClusterManager] k3s container 4b0a1cb330222b5ebd6b8658038deba7998b95d3875578764726784aefd0ca7a started for cluster equipo7-liquidacion on port 6500 (internal: https://172.17.0.4:6443)
+2026-12-05 02:15:37,814 INFO  [io.flo.aws.ser.eks.EksClusterManager] Set up the node of EKS cluster equipo7-liquidacion once its API server answered
+2026-12-05 02:15:46,560 INFO  [io.flo.aws.ser.eks.EksClusterManager] Finalized EKS cluster equipo7-liquidacion with CA data extracted
+2026-12-05 02:15:46,560 INFO  [io.flo.aws.ser.eks.EksService] EKS cluster equipo7-liquidacion is now ACTIVE
+2026-12-05 02:16:08,317 INFO  [io.flo.aws.cor.com.doc.DockerPoolGaugeLogger] Docker pools: control-plane leased=0 available=2 pending=0 max=1024; streaming leased=1 available=0 pending=0 max=3072 streams[wait=1] services[eks=1]; stream threads=1
+2026-12-05 02:17:08,315 INFO  [io.flo.aws.cor.com.doc.DockerPoolGaugeLogger] Docker pools: control-plane leased=0 available=1 pending=0 max=1024; streaming leased=1 available=0 pending=0 max=3072 streams[wait=1] services[eks=1]; stream threads=1
+2026-12-05 02:18:08,310 INFO  [io.flo.aws.cor.com.doc.DockerPoolGaugeLogger] Docker pools: control-plane leased=0 available=1 pending=0 max=1024; streaming leased=1 available=0 pending=0 max=3072 streams[wait=1] services[eks=1]; stream threads=1
+2026-12-05 02:19:08,303 INFO  [io.flo.aws.cor.com.doc.DockerPoolGaugeLogger] Docker pools: control-plane leased=0 available=1 pending=0 max=1024; streaming leased=1 available=0 pending=0 max=3072 streams[wait=1] services[eks=1]; stream threads=1
+2026-12-05 02:20:08,305 INFO  [io.flo.aws.cor.com.doc.DockerPoolGaugeLogger] Docker pools: control-plane leased=1 available=0 pending=0 max=1024; streaming leased=1 available=0 pending=0 max=3072 streams[wait=1] services[eks=1]; stream threads=2
+2026-12-05 02:21:08,311 INFO  [io.flo.aws.cor.com.doc.DockerPoolGaugeLogger] Docker pools: control-plane leased=0 available=1 pending=0 max=1024; streaming leased=1 available=0 pending=0 max=3072 streams[wait=1] services[eks=1]; stream threads=1
+2026-12-05 02:22:31,323 INFO  [io.flo.aws.cor.com.doc.DockerPoolGaugeLogger] Docker pools: control-plane leased=0 available=1 pending=0 max=1024; streaming leased=1 available=0 pending=0 max=3072 streams[wait=1] services[eks=1]; stream threads=1
+2026-12-05 02:23:31,317 INFO  [io.flo.aws.cor.com.doc.DockerPoolGaugeLogger] Docker pools: control-plane leased=0 available=1 pending=0 max=1024; streaming leased=1 available=0 pending=0 max=3072 streams[wait=1] services[eks=1]; stream threads=1
+2026-12-05 02:24:31,321 INFO  [io.flo.aws.cor.com.doc.DockerPoolGaugeLogger] Docker pools: control-plane leased=0 available=1 pending=0 max=1024; streaming leased=1 available=0 pending=0 max=3072 streams[wait=1] services[eks=1]; stream threads=1
+2026-12-05 02:25:31,320 INFO  [io.flo.aws.cor.com.doc.DockerPoolGaugeLogger] Docker pools: control-plane leased=0 available=1 pending=0 max=1024; streaming leased=1 available=0 pending=0 max=3072 streams[wait=1] services[eks=1]; stream threads=1
+2026-12-05 02:25:37,767 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [ecr:registry] time="2026-12-05T02:25:37.331407754Z" level=info msg="PurgeUploads starting: olderThan=2026-11-28 02:25:37.330922735 +0000 UTC m=-604199.980715467, actuallyDelete=true"
+2026-12-05 02:25:37,769 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [ecr:registry] time="2026-12-05T02:25:37.331744884Z" level=info msg="Purge uploads finished.  Num deleted=0, num errors=1"
+2026-12-05 02:25:37,769 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [ecr:registry] time="2026-12-05T02:25:37.331804639Z" level=info msg="Starting upload purge in 24h0m0s" go.version=go1.20.8 instance.id=f04cd018-94e1-4acb-8d0d-546eec1b5fd9 service=registry version=2.8.3

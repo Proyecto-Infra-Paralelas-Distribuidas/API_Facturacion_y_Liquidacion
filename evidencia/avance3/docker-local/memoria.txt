@@ -1,0 +1,8 @@
+=== CONSUMO DE RECURSOS ===
+CONTAINER ID   NAME                                  CPU %     MEM USAGE / LIMIT   MEM %     NET I/O           BLOCK I/O    PIDS
+fc0c6d2e2ee6   api_facturacion_y_liquidacion-api-1   0.33%     144.4MiB / 400MiB   36.10%    6.85kB / 7.96kB   0B / 131kB   33
+31a1fc41c85f   api_facturacion_y_liquidacion-db-1    0.00%     14.25MiB / 256MiB   5.56%     8.39kB / 4.83kB   0B / 618kB   7
+=== LIMITES API ===
+Memoria: 419430400 | Reinicio: unless-stopped | OOMKilled: false | Reinicios: 0
+=== LIMITES POSTGRESQL ===
+Memoria: 268435456 | Reinicio: unless-stopped | OOMKilled: false | Reinicios: 0

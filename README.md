@@ -1,10 +1,22 @@
-# Facturación y Liquidación — Equipo 7 (Avance 2)
+# Facturación y Liquidación — Equipo 7 (Avance 3)
+
+## Estado de la entrega local
+
+| Tema | Dónde verificarlo |
+|---|---|
+| Arquitectura y configuración | API Spring Boot → PostgreSQL por la red de Compose o por Service de Kubernetes. Reportes y Mantenimiento se configuran como dependencias HTTP externas. El perfil aislado mantiene sus URLs vacías. |
+| Kubernetes y Floci | [Guía, despliegue y validación temporal](k8s/README.md). |
+| Terraform e IAM/RBAC | [Revisión IaC e IAM](evidencia/avance3/informes-codex/05-revision-terraform.md). Diagnóstico reproducible con `bash scripts/verificar-floci.sh` sobre el emulador existente. |
+| Respaldo, recuperación y EC2 | [Runbook EC2](infra/ec2/README.md). Thomas habilitó el acceso. La prueba desde nuestra EC2 sigue pendiente. |
+| CI y pruebas | Maven, build y smoke test local en [fase 6](evidencia/avance3/informes-codex/06-revision-cicd.md). La publicación definitiva requiere coordinación. |
+| Persistencia, seguridad y evidencias | [Cierre local y matriz académica](evidencia/avance3/informes-codex/08-revision-final-local.md) · [Índice](evidencia/avance3/INDICE.md). |
+
 
 API en Java 21, Spring Boot 3 y PostgreSQL que cumple el contrato `openapi.yaml` (v1.1.0).
 
-**Qué hace en el Avance 2:** `POST /liquidaciones/generar` consulta a **Reportes de Generación (Eq 4)** la energía entregada por planta y a **Mantenimiento Predictivo (Eq 6)** el costo de las órdenes completadas, calcula `total = energía × tarifa − costo` por planta, combina los resultados en el total consolidado y los guarda. Tiene un modo **secuencial** (línea base) y un modo **paralelo** (descomposición de tareas: una tarea por planta en un pool fijo de hilos).
+**Qué hace:** `POST /liquidaciones/generar` consulta a **Reportes de Generación (Eq 4)** la energía entregada por planta y a **Mantenimiento Predictivo (Eq 6)** el costo de las órdenes completadas, calcula `total = energía × tarifa − costo` por planta, combina los resultados en el total consolidado y los guarda. Tiene un modo **secuencial** (línea base) y un modo **paralelo** (descomposición de tareas: una tarea por planta en un pool fijo de hilos).
 
-> **Estado de la verificación:** el cálculo, los clientes HTTP, el simulador y el benchmark se compilaron y probaron (19 pruebas). La parte de Spring (controlador, repositorio y configuración) se revisó compilándola contra versiones mínimas de las clases de Spring, porque el entorno donde se escribió no tenía acceso a Maven Central. Ejecuta `mvn verify` una vez antes de construir la imagen.
+La aplicación es **1.2.0** y el contrato OpenAPI conserva intencionalmente la versión **1.1.0**. En la integración validada, `mvn verify` aprobó **22 pruebas**, sin fallos ni omisiones. Flyway ejecuta migraciones versionadas. `MigracionConfig` mantiene un bloqueo de sesión de PostgreSQL alrededor de `migrate()` para coordinar la creación del historial, la línea base y las migraciones durante el arranque concurrente. [Evidencia Maven](evidencia/avance3/cicd/integracion-final-maven.txt)
 
 ## Cómo funciona la técnica de paralelismo
 
@@ -69,7 +81,9 @@ Errores con el esquema común. **502 `DEPENDENCIA_FALLIDA`** si Eq 4 o Eq 6 fall
 | `TIMEOUT_DEPENDENCIAS_MS` | Tiempo máximo de cada llamada a Eq 4 / Eq 6 | 5000 |
 | `MAX_CONCURRENT_JOBS` | Generaciones simultáneas antes de responder 429 | 2 |
 
-Las URL vigentes están en la hoja **Coordinacion_Voltrix**. En la hoja, la URL de Eq 4 dice `:808`, pero su `/health` está en `:8080`. La de Eq 6 muestra `54.196.217.78`, pero el enlace apunta a `3.90.78.199`: hay que confirmar con el Equipo 6.
+URLs base confirmadas: Reportes (Eq 4), `http://3.139.135.2:8080`, y Mantenimiento (Eq 6), `http://54.196.217.78:8080`. El ejemplo de entorno las documenta con el perfil aislado activo. Completar las variables del `.env` privado solo en una ventana de integración acordada.
+
+Steven reportó una integración real para el periodo `2026-11`: **3 plantas y 34 135 387 COP** tanto en modo secuencial como paralelo. La prueba desde nuestra EC2 y la correlación con registros de los proveedores siguen pendientes. [Integración de Steven](evidencia/avance3/backend/integracion-eq4-eq6.txt)
 
 ## 1. Probar en local
 
@@ -99,9 +113,12 @@ mvn verify
 
 - `MotorLiquidacionTest`: fórmula con los valores del contrato, mismo resultado en secuencial y paralelo con 2 a 64 workers, uso real de varios hilos y menor tiempo, plantas sin datos y propagación del 502.
 - `ClientesHttpTest`: los clientes contra un servidor HTTP local con el JSON de los contratos de Eq 4 y Eq 6 (parámetros, cabecera `X-Equipo-Consumidor`, paginación, granularidad `dia` de respaldo, reintento de 429, 503 → 502).
+- `InicializacionEsquemaConcurrenteTest`: tres escenarios con PostgreSQL 16 mediante Testcontainers (base vacía, reinicio y base legada).
 - `PeriodoTest`: rangos de fechas, incluidos diciembre y febrero bisiesto.
 
 ## 3. Benchmark local (evidencia de paralelismo)
+
+El benchmark definitivo procesó **80 plantas** en **65 ejecuciones** equivalentes (15 de calentamiento y 50 medidas). El speedup de mediana fue **1,98× / 3,90× / 7,56× / 13,08×** con 2/4/8/16 workers. [Resumen](benchmark/resultados/20261208-203614/resumen.md) · [Mediciones](benchmark/resultados/20261208-203614/mediciones.csv) · [Pruebas de API](evidencia/avance3/backend/pruebas-api.txt)
 
 El curso exige medir en local, no en EC2. El simulador da datos deterministas y una latencia fija, así que el docente puede reproducir la medición.
 
@@ -118,84 +135,21 @@ El benchmark hace calentamiento, rondas intercaladas y reporta mediana, mínimo,
 
 También se puede ejecutar fuera de Docker con JDK 21: `java benchmark/Benchmark.java --url http://localhost:8080 --simulador http://localhost:9090`.
 
-## 4. Despliegue automático (GitHub Actions + Watchtower)
+## 4. Integración continua y publicación en GHCR
 
-Archivo: `.github/workflows/deploy.yml`.
+El workflow [CI y publicación en GHCR](.github/workflows/deploy.yml) ejecuta `mvn -B verify` con Java 21 para PR y pushes a `main`. Los PR construyen la imagen linux/amd64 sin iniciar sesión en GHCR. Solo un push a `main` del repositorio del equipo puede publicar, una vez aprobadas las pruebas. El paquete debe conceder permiso de publicación al repositorio mediante GITHUB_TOKEN.
 
-- **Cada PR y push:** compila y ejecuta las pruebas (`mvn verify`). Si fallan, no se construye la imagen.
-- **PR hacia `main`:** construye la imagen para comprobar que compila, pero no la publica.
-- **PR fusionado a `main`:** construye la imagen y la publica en GHCR como `:1.1.0` y `:sha-<commit>`. Luego espera hasta 10 minutos a que EC2 responda con ese commit en `GET /` (campo `commit`).
-- **EC2:** el contenedor `watchtower` (definido en `docker-compose.override.yml`, que crea el script de arranque) revisa GHCR cada 2 minutos y reinicia solo la API si la imagen cambió.
-- **Floci/Kubernetes:** no se actualiza solo, porque corre en un computador local. Se actualiza a mano con `kubectl rollout restart deploy/liquidacion-api`.
+La publicación genera `:sha-<commit completo>` y `:<versión Maven>-git-<commit completo>` para candidatos. Conserva el commit en GIT_SHA y en los metadatos OCI. El resumen del job registra el digest publicado y el manifiesto linux/amd64. La etiqueta de versión definitiva requiere promoción explícita del mismo digest aprobado. Comprobar antes si existe y evitar reemplazarla. Usar en los dos destinos `ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion@sha256:<digest amd64>`.
 
-Configuración única en GitHub:
-
-1. Paquete `facturacion-liquidacion` → Package settings → Manage Actions access → agregar este repositorio con rol Write.
-2. Repositorio → Settings → Secrets and variables → Actions → Variables → `EC2_URL` = `http://<IP de EC2>:8080`.
-
-**Al cambiar de versión** (de 1.0.0 a 1.1.0): Watchtower vigila la etiqueta que está en el `.env` de EC2, y las URL de Eq 4 y Eq 6 tampoco las pone Watchtower. Por eso, la primera vez hay que ejecutar `infra/ec2/actualizar.sh` en la instancia (sección 5). Después, cada fusión a `main` se despliega sola. La versión se cambia en tres lugares: `VERSION` en `deploy.yml`, `app.version` en `application.properties` y `IMAGEN` en el `.env` de EC2.
-
-Para volver a una versión anterior: en el `.env` de EC2 usa `IMAGEN=...:sha-<commit anterior>` y ejecuta `sudo docker compose up -d`.
+El workflow no contacta EC2 ni Floci. Watchtower es una configuración histórica de EC2 que sigue la referencia de su .env. Publicar un candidato no actualiza su etiqueta histórica `1.1.0`. El acceso y la actualización de EC2 requieren autorización. En Floci se puede seleccionar el digest mediante `API_IMAGE` según [la guía Kubernetes](k8s/README.md). Registrar el digest anterior y restaurarlo si falla salud o trazabilidad, conservando el volumen de PostgreSQL. Si el cambio afecta al esquema, verificar antes que el rollback de binario sea compatible.
 
 ## 5. EC2 (Componente B)
 
-### Actualizar la instancia que ya existe (una sola vez al pasar a 1.1.0, sin cambiar la IP)
-
-Lo hace quien tiene acceso SSH (el dueño de la instancia), **después** de que el workflow publique la imagen 1.1.0:
-
-```bash
-ssh -i <llave>.pem ec2-user@13.58.94.36
-curl -fsSL https://raw.githubusercontent.com/proyecto-infra-paralelas-distribuidas/API_Facturacion_y_Liquidacion/main/infra/ec2/actualizar.sh -o actualizar.sh
-sudo bash actualizar.sh
-```
-
-`actualizar.sh` respalda el `.env`, pone la imagen 1.1.0 y las URL de Eq 4 y Eq 6, comprueba que esas URL respondan desde la instancia, reinicia la API (la base y sus datos se conservan; Watchtower sigue activo, ahora sobre la etiqueta 1.1.0) y espera a `/health`. Acepta otros valores: `sudo bash actualizar.sh <imagen> <url_reportes> <url_mantenimiento>`.
-
-### Prueba de consumo y evidencia
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/proyecto-infra-paralelas-distribuidas/API_Facturacion_y_Liquidacion/main/infra/ec2/evidencia.sh -o evidencia.sh
-sudo bash evidencia.sh 2026-11 2
-```
-
-Hace una generación de baja carga (2 workers) y guarda en `/opt/liquidacion/evidencia-<fecha>.txt`: la respuesta, `free -m` y `docker stats` antes, durante y después, y nuestras líneas de log `llamada_dependencia`, cada una con el `X-Request-Id` que devolvió el proveedor. Esas líneas se cruzan con los logs de Eq 4 y Eq 6 (que muestran `equipo-7`).
-
-### Crear una instancia nueva con Terraform
-
-```bash
-cd infra/ec2
-cp terraform.tfvars.example terraform.tfvars   # completa los valores (incluye url_reportes y url_mantenimiento)
-terraform init && terraform apply
-```
-
-Crea el Security Group (8080 abierto; SSH solo desde `ssh_cidr`) y una instancia Amazon Linux 2023 con 1 GiB de swap, Docker y `docker-compose` con la API (`mem_limit` 400m) y PostgreSQL (`mem_limit` 256m, sin puertos expuestos), ambos con `restart: unless-stopped`. Una instancia nueva tiene **otra IP**: hay que actualizar la hoja el mismo día. Comprueba en tu cuenta que el tipo de instancia sea elegible para el plan gratuito.
+Consultar el [runbook de actualización de EC2](infra/ec2/README.md) para el acceso autorizado, diagnóstico, respaldo, actualización por digest y reversión de la instancia existente. El aprovisionamiento con Terraform y las plantillas históricas requiere revisión separada. Evita aplicar Terraform sobre una instancia cuyo origen y estado todavía se desconocen.
 
 ## 6. Clúster en Floci EKS (2 réplicas)
 
-Requisitos: Docker con permisos de root y acceso al socket, Terraform, AWS CLI y kubectl. Floci guarda el estado en memoria: si se reinicia, hay que volver a crear el clúster.
-
-```bash
-docker run -d --name floci -p 4566:4566 -v /var/run/docker.sock:/var/run/docker.sock floci/floci:latest
-cd infra/floci-eks && terraform init && terraform apply && cd ../..
-aws --endpoint-url http://localhost:4566 eks update-kubeconfig --name equipo7-liquidacion
-kubectl apply -f k8s/configmap.yaml -f k8s/secret.yaml -f k8s/db.yaml -f k8s/api.yaml
-```
-
-Para `kubectl` se necesita una llave IAM propia de Floci (con `test/test` Floci la rechaza; ver el documento del Avance 1).
-
-Demostración:
-
-```bash
-kubectl get deploy,pods,svc -o wide                     # liquidacion-api con 2/2 réplicas
-kubectl get configmap liquidacion-config -o yaml        # URL de Eq 4 y Eq 6 por configuración
-kubectl port-forward svc/liquidacion-api 8081:8080
-curl -X POST -H "Content-Type: application/json" -d '{"periodo":"2026-11"}' "http://localhost:8081/liquidaciones/generar?modo=paralelo&workers=4"
-kubectl logs -l app=liquidacion-api --prefix | grep -E "generacion|llamada_dependencia"
-kubectl scale deploy/liquidacion-api --replicas=3 && kubectl rollout status deploy/liquidacion-api
-kubectl delete pod <uno-de-la-api> && kubectl get pods -w   # Kubernetes lo recrea
-```
-
-Si los pods no tienen salida a internet para llegar a los EC2 de Eq 4 y Eq 6, usa el simulador dentro del clúster (`k8s/simulador.yaml`; las instrucciones están en el archivo).
+La integración local quedó validada en `equipo7-liquidacion-recon`, con el contexto `equipo7-floci-recon` y un nodo amd64. Para desplegar en Floci el mismo digest GHCR autorizado para EC2, seguir [la guía Kubernetes](k8s/README.md). El script usa el perfil aislado y mantiene ambas dependencias apagadas. [Evidencia del despliegue](evidencia/avance3/kubernetes/integracion-final-floci.txt)
 
 ## Logs (evidencia operativa)
 

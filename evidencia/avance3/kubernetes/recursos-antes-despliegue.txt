@@ -1,0 +1,12 @@
+2026-12-04T21:40:37-05:00
+=== RECURSOS DEL NODO ===
+NAME                               CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+i-dc685454325134758.ec2.internal   180m         9%       440Mi           8%
+=== RECURSOS DE LOS PODS ===
+NAMESPACE     NAME                              CPU(cores)   MEMORY(bytes)
+kube-system   coredns-7896679cc-b9fmh           6m           12Mi
+kube-system   metrics-server-7b9c9c4b9c-4sp4n   14m          22Mi
+=== MEMORIA WSL2 ===
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       1.5Gi       178Mi        15Mi       6.1Gi       6.1Gi
+Swap:          2.0Gi       2.5Mi       2.0Gi

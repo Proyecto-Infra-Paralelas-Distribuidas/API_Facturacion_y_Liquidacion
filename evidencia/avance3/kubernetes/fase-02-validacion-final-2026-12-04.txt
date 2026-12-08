@@ -1,0 +1,128 @@
+Entorno efectivo de pod/liquidacion-api-dcd88dc88-5zkdt: URLs vacias, JDBC correcto, DB_PASSWORD presente.
+=== Logs de pod/liquidacion-api-dcd88dc88-5zkdt (seleccion de arranque y errores) ===
+2026-12-05T03:10:37.852206922Z  :: Spring Boot ::                (v3.3.5)
+2026-12-05T03:10:38.869516702Z 2026-12-05T03:10:38.863Z  INFO 1 --- [facturacion-liquidacion] [           main] c.e.u.voltrix.liquidacion.Application    : Starting Application v1.1.0 using Java 21.0.13.1 with PID 1 (/app/app.jar started by app in /app)
+2026-12-05T03:10:49.996614960Z 2026-12-05T03:10:49.994Z  INFO 1 --- [facturacion-liquidacion] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-12-05T03:10:50.159277253Z 2026-12-05T03:10:50.158Z  INFO 1 --- [facturacion-liquidacion] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-05T03:10:50.161312025Z 2026-12-05T03:10:50.159Z  INFO 1 --- [facturacion-liquidacion] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-05T03:10:50.481526067Z 2026-12-05T03:10:50.480Z  INFO 1 --- [facturacion-liquidacion] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-05T03:10:51.280687450Z 2026-12-05T03:10:51.277Z  INFO 1 --- [facturacion-liquidacion] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-05T03:10:52.876494971Z 2026-12-05T03:10:52.875Z  INFO 1 --- [facturacion-liquidacion] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@6ca8fcf3
+2026-12-05T03:10:52.880361574Z 2026-12-05T03:10:52.879Z  INFO 1 --- [facturacion-liquidacion] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-05T03:10:55.985322280Z 2026-12-05T03:10:55.984Z  INFO 1 --- [facturacion-liquidacion] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-12-05T03:10:56.069656436Z 2026-12-05T03:10:56.068Z  INFO 1 --- [facturacion-liquidacion] [           main] c.e.u.voltrix.liquidacion.Application    : Started Application in 21.699 seconds (process running for 26.871)
+2026-12-05T03:11:01.067464183Z 2026-12-05T03:11:01.066Z  INFO 1 --- [facturacion-liquidacion] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+POD                               PULL           REQ     LIM     READY-PATH   LIVE-PATH
+liquidacion-api-dcd88dc88-5zkdt   IfNotPresent   256Mi   400Mi   /health      /health
+=== port-forward localhost de pod/liquidacion-api-dcd88dc88-5zkdt ===
+Forwarding from 127.0.0.1:44011 -> 8080
+GET /health -> HTTP 200
+X-Request-Id: dcdd7d2e-3a87-4eda-8299-31257df915ab
+Content-Type: application/json
+{'estado': 'disponible', 'baseDatos': 'ok', 'version': '1.1.0', 'tiempoActivoSeg': 109}
+GET / -> HTTP 200
+X-Request-Id: 21cd6275-dfff-444b-ac5d-81db5d7a2ddb
+Content-Type: application/json
+{'servicio': 'facturacion-liquidacion', 'version': '1.1.0', 'commit': '2476dec0b7b828ae4e52f02d3d864f97c2be1f13'}
+GET /docs -> HTTP 200
+X-Request-Id: d781021c-44b2-41ce-aabe-97f5d5b376ac
+Content-Type: text/html;charset=UTF-8
+  <title>API Facturación y Liquidación - Equipo 7</title>
+GET /openapi.yaml -> HTTP 200
+X-Request-Id: fe0d14ca-b32f-49eb-ad44-937adea699a5
+Content-Type: application/yaml
+openapi: 3.0.3
+  version: 1.1.0
+  /liquidaciones/{periodo}:
+GET /liquidaciones/2026-12 -> HTTP 404
+X-Request-Id: b8ca1469-1473-473d-9ca9-2f1f9f1cda3c
+Content-Type: application/json
+{"codigo":"NO_ENCONTRADO","mensaje":"No hay liquidaciones generadas para el periodo 2026-12.","requestId":"b8ca1469-1473-473d-9ca9-2f1f9f1cda3c"}
+Entorno efectivo de pod/liquidacion-api-dcd88dc88-wglgz: URLs vacias, JDBC correcto, DB_PASSWORD presente.
+=== Logs de pod/liquidacion-api-dcd88dc88-wglgz (seleccion de arranque y errores) ===
+2026-12-05T03:10:58.216379022Z  :: Spring Boot ::                (v3.3.5)
+2026-12-05T03:10:58.407812038Z 2026-12-05T03:10:58.405Z  INFO 1 --- [facturacion-liquidacion] [           main] c.e.u.voltrix.liquidacion.Application    : Starting Application v1.1.0 using Java 21.0.13.1 with PID 1 (/app/app.jar started by app in /app)
+2026-12-05T03:11:03.413071906Z 2026-12-05T03:11:03.412Z  INFO 1 --- [facturacion-liquidacion] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-12-05T03:11:03.453523268Z 2026-12-05T03:11:03.452Z  INFO 1 --- [facturacion-liquidacion] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-05T03:11:03.454042812Z 2026-12-05T03:11:03.453Z  INFO 1 --- [facturacion-liquidacion] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-05T03:11:03.560075440Z 2026-12-05T03:11:03.559Z  INFO 1 --- [facturacion-liquidacion] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-05T03:11:03.901327044Z 2026-12-05T03:11:03.896Z  INFO 1 --- [facturacion-liquidacion] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-05T03:11:04.422208198Z 2026-12-05T03:11:04.421Z  INFO 1 --- [facturacion-liquidacion] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@2db4ad1
+2026-12-05T03:11:04.425070320Z 2026-12-05T03:11:04.424Z  INFO 1 --- [facturacion-liquidacion] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-05T03:11:06.122847060Z 2026-12-05T03:11:06.122Z  INFO 1 --- [facturacion-liquidacion] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-12-05T03:11:06.155255234Z 2026-12-05T03:11:06.154Z  INFO 1 --- [facturacion-liquidacion] [           main] c.e.u.voltrix.liquidacion.Application    : Started Application in 8.949 seconds (process running for 10.872)
+2026-12-05T03:11:17.024377611Z 2026-12-05T03:11:17.023Z  INFO 1 --- [facturacion-liquidacion] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+POD                               PULL           REQ     LIM     READY-PATH   LIVE-PATH
+liquidacion-api-dcd88dc88-wglgz   IfNotPresent   256Mi   400Mi   /health      /health
+=== port-forward localhost de pod/liquidacion-api-dcd88dc88-wglgz ===
+Forwarding from 127.0.0.1:38905 -> 8080
+GET /health -> HTTP 200
+X-Request-Id: c3705370-6b44-40ec-b17f-b1feff05091c
+Content-Type: application/json
+{'estado': 'disponible', 'baseDatos': 'ok', 'version': '1.1.0', 'tiempoActivoSeg': 93}
+GET / -> HTTP 200
+X-Request-Id: b51a4902-ddc4-41be-9d99-d6decc0584dc
+Content-Type: application/json
+{'servicio': 'facturacion-liquidacion', 'version': '1.1.0', 'commit': '2476dec0b7b828ae4e52f02d3d864f97c2be1f13'}
+GET /docs -> HTTP 200
+X-Request-Id: 1fcded17-40a2-4435-8d6e-4c4600970ca9
+Content-Type: text/html;charset=UTF-8
+  <title>API Facturación y Liquidación - Equipo 7</title>
+GET /openapi.yaml -> HTTP 200
+X-Request-Id: f38f6a81-0157-4831-b8fd-84c4583f2fe2
+Content-Type: application/yaml
+openapi: 3.0.3
+  version: 1.1.0
+  /liquidaciones/{periodo}:
+GET /liquidaciones/2026-12 -> HTTP 404
+X-Request-Id: b33de42e-ba7f-490a-a801-802357094edb
+Content-Type: application/json
+{"codigo":"NO_ENCONTRADO","mensaje":"No hay liquidaciones generadas para el periodo 2026-12.","requestId":"b33de42e-ba7f-490a-a801-802357094edb"}
+=== port-forward localhost de service/liquidacion-api ===
+Forwarding from 127.0.0.1:44521 -> 8080
+GET /health -> HTTP 200
+X-Request-Id: 3449109c-9f69-48d9-8e00-a46a8228cc83
+Content-Type: application/json
+{'estado': 'disponible', 'baseDatos': 'ok', 'version': '1.1.0', 'tiempoActivoSeg': 122}
+=== Health desde un pod a DNS/ClusterIP del Service ===
+HTTP/1.1 200
+X-Request-Id: fd5a6c79-c87e-487c-99d3-6e0fd26bcf07
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sat, 05 Dec 2026 03:12:33 GMT
+
+{"estado":"disponible","baseDatos":"ok","version":"1.1.0","tiempoActivoSeg":98}
+=== Esquema de PostgreSQL por TCP, consulta de solo lectura ===
+ schemaname |  tablename
+------------+-------------
+ public     | liquidacion
+(1 row)
+
+             indexname
+-----------------------------------
+ idx_liquidacion_periodo
+ liquidacion_periodo_planta_id_key
+ liquidacion_pkey
+(3 rows)
+
+=== Métricas en reposo ===
+NAME                               CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+i-dc685454325134758.ec2.internal   301m         15%      971Mi           19%
+POD                               NAME       CPU(cores)   MEMORY(bytes)
+liquidacion-api-dcd88dc88-5zkdt   api        16m          145Mi
+liquidacion-api-dcd88dc88-wglgz   api        8m           145Mi
+liquidacion-db-77b8dc4f6b-msj7g   postgres   9m           38Mi
+CONTAINER ID   NAME                                CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+8ba5cd2f2a89   floci                               0.70%     69.09MiB / 7.575GiB   0.89%     362kB / 288kB     0B / 49.2kB       81
+4b0a1cb33022   floci-aws-eks-equipo7-liquidacion   24.20%    978.9MiB / 6.06GiB    15.78%    320MB / 11.2MB    5.74MB / 1.31GB   288
+51e90424c999   floci-aws-ecr-registry              0.00%     5.699MiB / 7.575GiB   0.07%     2.44kB / 1.18kB   0B / 0B           9
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       1.9Gi       236Mi        31Mi       5.7Gi       5.7Gi
+Swap:          2.0Gi       3.0Mi       2.0Gi
+POD                               RESTARTS   LAST
+liquidacion-api-dcd88dc88-5zkdt   0          <none>
+liquidacion-api-dcd88dc88-wglgz   1          Error
+liquidacion-db-77b8dc4f6b-msj7g   0          <none>
+NAME                    PODS                                                              READY
+liquidacion-api-8226t   liquidacion-api-dcd88dc88-5zkdt,liquidacion-api-dcd88dc88-wglgz   true,true
+PRUEBAS_OK

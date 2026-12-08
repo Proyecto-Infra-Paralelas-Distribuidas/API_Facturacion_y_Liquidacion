@@ -1,0 +1,4 @@
+CONTAINER ID   NAME                                CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O       PIDS
+8ba5cd2f2a89   floci                               0.49%     89.1MiB / 7.575GiB    1.15%     69.4kB / 61.8kB   0B / 49.2kB     84
+4b0a1cb33022   floci-aws-eks-equipo7-liquidacion   12.58%    430.5MiB / 6.06GiB    6.94%     47.1MB / 884kB    893kB / 242MB   172
+51e90424c999   floci-aws-ecr-registry              0.00%     5.652MiB / 7.575GiB   0.07%     2.36kB / 1.18kB   0B / 0B         9

@@ -1,0 +1,70 @@
+ Network voltrix-fase7-local_prueba  Creating
+ Network voltrix-fase7-local_prueba  Created
+ Container voltrix-fase7-local-db-1  Creating
+ Container voltrix-fase7-local-db-1  Created
+ Container voltrix-fase7-local-db-1  Starting
+ Container voltrix-fase7-local-db-1  Started
+CREATE TABLE
+INSERT 0 1
+base.dump: OK
+roles.sql: OK
+origen.txt: OK
+Respaldo y archivo de roles verificados en /tmp/tmp.NFWuSOwlQ2/backups/voltrix-20261205T040817Z-RFeGCr
+modo=600 tamaño_bytes=1693 /tmp/tmp.NFWuSOwlQ2/backups/voltrix-20261205T040817Z-RFeGCr/base.dump
+modo=600 tamaño_bytes=530 /tmp/tmp.NFWuSOwlQ2/backups/voltrix-20261205T040817Z-RFeGCr/roles.sql
+ Container voltrix-fase7-local-restauracion-1  Creating
+ Container voltrix-fase7-local-restauracion-1  Created
+ Container voltrix-fase7-local-restauracion-1  Starting
+ Container voltrix-fase7-local-restauracion-1  Started
+Fila restaurada y comparada: 1|dato ficticio
+ Container voltrix-fase7-local-api-1  Creating
+ Container voltrix-fase7-local-api-1  Created
+ Container voltrix-fase7-local-api-1  Starting
+ Container voltrix-fase7-local-api-1  Started
+{"estado":"disponible","baseDatos":"ok","version":"1.1.0","tiempoActivoSeg":7}2026-12-04T23:08:32-05:00
+Fase=diagnostico proyecto=voltrix-fase7-local
+PRETTY_NAME="Ubuntu 24.04.3 LTS"
+x86_64
+CPU lógicas: 12
+               total        used        free      shared  buff/cache   available
+Mem:            7757        2271         130         152        5699        5485
+Swap:           2048           3        2044
+NAME     TYPE      SIZE USED PRIO
+/dev/sdc partition   2G   3M   -2
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdf       1007G  2.8G  953G   1% /
+El directorio raíz del daemon Docker no está visible en este host (p. ej., Docker Desktop).
+Docker 28.3.3
+Docker Compose version v2.39.2-desktop.1
+NAME                                 IMAGE                                      COMMAND                  SERVICE        CREATED          STATUS          PORTS
+voltrix-fase7-local-api-1            facturacion-liquidacion:avance3-ci-local   "sh -c 'exec java $J…"   api            10 seconds ago   Up 10 seconds
+voltrix-fase7-local-db-1             postgres:16-alpine                         "docker-entrypoint.s…"   db             21 seconds ago   Up 20 seconds
+voltrix-fase7-local-restauracion-1   postgres:16-alpine                         "docker-entrypoint.s…"   restauracion   15 seconds ago   Up 14 seconds
+/voltrix-fase7-local-api-1 ref=facturacion-liquidacion:avance3-ci-local id=sha256:4e8ef1845954b576c4dd97b8918ead5be408f7bfd860366312a05dd22da3e1ea memoria=419430400 restart=no OOM=false reinicios=0 redes=voltrix-fase7-local_prueba  mounts=
+/voltrix-fase7-local-db-1 ref=postgres:16-alpine id=sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d memoria=268435456 restart=no OOM=false reinicios=0 redes=voltrix-fase7-local_prueba  mounts=
+linux/amd64 ["facturacion-liquidacion@sha256:4e8ef1845954b576c4dd97b8918ead5be408f7bfd860366312a05dd22da3e1ea"]
+linux/amd64 ["postgres@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d"]
+CONTAINER ID   NAME                        CPU %     MEM USAGE / LIMIT   MEM %     NET I/O           BLOCK I/O     PIDS
+7efc8b4d6b6c   voltrix-fase7-local-api-1   0.23%     142.3MiB / 400MiB   35.57%    2.81kB / 3kB      0B / 32.8kB   33
+70c1dd284de8   voltrix-fase7-local-db-1    0.05%     72.31MiB / 256MiB   28.25%    4.83kB / 2.02kB   0B / 53.2kB   7
+{"estado":"disponible","baseDatos":"ok","version":"1.1.0","tiempoActivoSeg":13}
+HTTP 200
+{"servicio":"facturacion-liquidacion","equipo":"equipo-7","version":"1.1.0","commit":"2476dec0b7b828ae4e52f02d3d864f97c2be1f13","docs":"/docs","openapi":"/openapi.yaml","health":"/health","hora":"2026-12-05T04:08:37.815746060Z"}
+HTTP 200
+Eventos de dependencias reducidos a campos de correlación, sin URL ni cuerpo:
+RESPALDO_RESTAURACION_OK
+ Container voltrix-fase7-local-restauracion-1  Stopping
+ Container voltrix-fase7-local-api-1  Stopping
+ Container voltrix-fase7-local-db-1  Stopping
+ Container voltrix-fase7-local-db-1  Stopped
+ Container voltrix-fase7-local-db-1  Removing
+ Container voltrix-fase7-local-restauracion-1  Stopped
+ Container voltrix-fase7-local-restauracion-1  Removing
+ Container voltrix-fase7-local-db-1  Removed
+ Container voltrix-fase7-local-api-1  Stopped
+ Container voltrix-fase7-local-api-1  Removing
+ Container voltrix-fase7-local-restauracion-1  Removed
+ Container voltrix-fase7-local-api-1  Removed
+ Network voltrix-fase7-local_prueba  Removing
+ Network voltrix-fase7-local_prueba  Removed
+PRUEBA_LOCAL_EXIT=0

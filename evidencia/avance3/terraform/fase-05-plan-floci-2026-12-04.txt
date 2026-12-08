@@ -1,0 +1,21 @@
+{
+    "subnetIds": [],
+    "securityGroupIds": [],
+    "vpcId": "",
+    "endpointPublicAccess": true,
+    "endpointPrivateAccess": false,
+    "publicAccessCidrs": [
+        "0.0.0.0/0"
+    ]
+}
+Endpoint y nombre explícitos. Sin plan binario. Refresco solo en memoria.
+aws_iam_role.cluster: Refreshing state... [id=equipo7-liquidacion-role]
+null_resource.cluster: Refreshing state... [id=6658909211433118693]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+PLAN_EXIT=0
+Estado persistente idéntico antes y después.
+aws_eks_cluster VPC: 1 bloque(s); subnet_ids requerido: True

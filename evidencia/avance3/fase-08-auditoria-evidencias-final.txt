@@ -1,0 +1,5 @@
+Archivos examinados: 105
+Tamaño total: 566277 bytes
+Coincidencias y archivos vacíos: 0
+prueba-persistencia.txt: ausente
+health-navegador.png: ausente

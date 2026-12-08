@@ -61,9 +61,9 @@ resource "aws_instance" "api" {
   associate_public_ip_address = true
 
   user_data = templatefile("${path.module}/user_data.sh.tftpl", {
-    imagen      = var.imagen
-    db_password = var.db_password
-    swap_gb     = var.swap_gb
+    imagen            = var.imagen
+    db_password       = var.db_password
+    swap_gb           = var.swap_gb
     url_reportes      = var.url_reportes
     url_mantenimiento = var.url_mantenimiento
   })

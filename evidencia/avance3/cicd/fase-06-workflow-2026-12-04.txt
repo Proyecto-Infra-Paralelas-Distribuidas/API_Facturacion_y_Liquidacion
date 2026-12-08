@@ -1,0 +1,9 @@
+YAML, grafo de jobs, ramas, permisos, etiquetas candidatas, SHA de acciones y Bash: válidos.
+Versión extraída del POM: 1.1.0
+### Imagen candidata
+
+- Versión: `1.1.0`
+- Commit: `2476dec0b7b828ae4e52f02d3d864f97c2be1f13`
+- Digest publicado: `sha256:59ad87085cedf007fd8e075cbefb4d11a3faa3327416da25dc63c9baa0635bd5`
+- Referencia linux/amd64 para Floci y EC2: `ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion@sha256:0b0f1bb712529a5b07a876e374a32f7489b86796c28e1c5f8b46c620029f98a4`
+YAML_OK

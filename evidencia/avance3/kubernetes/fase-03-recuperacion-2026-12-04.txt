@@ -1,0 +1,81 @@
+Eliminación seleccionada: liquidacion-api-dcd88dc88-5zkdt ed6cb9f1-87dc-4f4d-b4d0-9510bac4869e; observador y superviviente: liquidacion-api-dcd88dc88-wglgz 0e44e726-5e1f-43ea-98c0-ef2d0f6b916f
+NAME                    PODS                                                              READY       SERVING     TERMINATING
+liquidacion-api-8226t   liquidacion-api-dcd88dc88-5zkdt,liquidacion-api-dcd88dc88-wglgz   true,true   true,true   false,false
+{"estado":"disponible","baseDatos":"ok","version":"1.1.0","tiempoActivoSeg":1170} HTTP=200
+grep: evidencia/avance3/kubernetes/fase-03-recuperacion-http-2026-12-04.txt: No such file or directory
+2026-12-05T03:30:02.408Z delete_inicio
+pod "liquidacion-api-dcd88dc88-5zkdt" deleted from voltrix-equipo7 namespace
+2026-12-05T03:30:04.852Z delete_confirmado
+2026-12-05T03:30:07.620Z elapsed_ms=5206 disponibles=1 pods=[('liquidacion-api-dcd88dc88-sdblt', '0877496d-ab06-4ba4-aa9c-29642222e442', 'Running', False, False), ('liquidacion-api-dcd88dc88-wglgz', '0e44e726-5e1f-43ea-98c0-ef2d0f6b916f', 'Running', True, False)] endpoints=[('liquidacion-api-dcd88dc88-wglgz', {'ready': True, 'serving': True, 'terminating': False}), ('liquidacion-api-dcd88dc88-sdblt', {'ready': False, 'serving': False, 'terminating': False})]
+2026-12-05T03:30:11.311Z elapsed_ms=8896 disponibles=1 pods=[('liquidacion-api-dcd88dc88-sdblt', '0877496d-ab06-4ba4-aa9c-29642222e442', 'Running', False, False), ('liquidacion-api-dcd88dc88-wglgz', '0e44e726-5e1f-43ea-98c0-ef2d0f6b916f', 'Running', True, False)] endpoints=[('liquidacion-api-dcd88dc88-wglgz', {'ready': True, 'serving': True, 'terminating': False}), ('liquidacion-api-dcd88dc88-sdblt', {'ready': False, 'serving': False, 'terminating': False})]
+2026-12-05T03:30:14.696Z elapsed_ms=12282 disponibles=1 pods=[('liquidacion-api-dcd88dc88-sdblt', '0877496d-ab06-4ba4-aa9c-29642222e442', 'Running', False, False), ('liquidacion-api-dcd88dc88-wglgz', '0e44e726-5e1f-43ea-98c0-ef2d0f6b916f', 'Running', True, False)] endpoints=[('liquidacion-api-dcd88dc88-wglgz', {'ready': True, 'serving': True, 'terminating': False}), ('liquidacion-api-dcd88dc88-sdblt', {'ready': False, 'serving': False, 'terminating': False})]
+2026-12-05T03:30:18.130Z elapsed_ms=15715 disponibles=1 pods=[('liquidacion-api-dcd88dc88-sdblt', '0877496d-ab06-4ba4-aa9c-29642222e442', 'Running', False, False), ('liquidacion-api-dcd88dc88-wglgz', '0e44e726-5e1f-43ea-98c0-ef2d0f6b916f', 'Running', True, False)] endpoints=[('liquidacion-api-dcd88dc88-wglgz', {'ready': True, 'serving': True, 'terminating': False}), ('liquidacion-api-dcd88dc88-sdblt', {'ready': False, 'serving': False, 'terminating': False})]
+2026-12-05T03:30:21.020Z elapsed_ms=18605 disponibles=1 pods=[('liquidacion-api-dcd88dc88-sdblt', '0877496d-ab06-4ba4-aa9c-29642222e442', 'Running', False, False), ('liquidacion-api-dcd88dc88-wglgz', '0e44e726-5e1f-43ea-98c0-ef2d0f6b916f', 'Running', True, False)] endpoints=[('liquidacion-api-dcd88dc88-wglgz', {'ready': True, 'serving': True, 'terminating': False}), ('liquidacion-api-dcd88dc88-sdblt', {'ready': False, 'serving': False, 'terminating': False})]
+2026-12-05T03:30:24.612Z elapsed_ms=22198 disponibles=1 pods=[('liquidacion-api-dcd88dc88-sdblt', '0877496d-ab06-4ba4-aa9c-29642222e442', 'Running', False, False), ('liquidacion-api-dcd88dc88-wglgz', '0e44e726-5e1f-43ea-98c0-ef2d0f6b916f', 'Running', True, False)] endpoints=[('liquidacion-api-dcd88dc88-wglgz', {'ready': True, 'serving': True, 'terminating': False}), ('liquidacion-api-dcd88dc88-sdblt', {'ready': False, 'serving': False, 'terminating': False})]
+2026-12-05T03:30:27.717Z elapsed_ms=25301 disponibles=1 pods=[('liquidacion-api-dcd88dc88-sdblt', '0877496d-ab06-4ba4-aa9c-29642222e442', 'Running', False, False), ('liquidacion-api-dcd88dc88-wglgz', '0e44e726-5e1f-43ea-98c0-ef2d0f6b916f', 'Running', True, False)] endpoints=[('liquidacion-api-dcd88dc88-wglgz', {'ready': True, 'serving': True, 'terminating': False}), ('liquidacion-api-dcd88dc88-sdblt', {'ready': False, 'serving': False, 'terminating': False})]
+2026-12-05T03:30:30.962Z elapsed_ms=28548 disponibles=2 pods=[('liquidacion-api-dcd88dc88-sdblt', '0877496d-ab06-4ba4-aa9c-29642222e442', 'Running', True, False), ('liquidacion-api-dcd88dc88-wglgz', '0e44e726-5e1f-43ea-98c0-ef2d0f6b916f', 'Running', True, False)] endpoints=[('liquidacion-api-dcd88dc88-wglgz', {'ready': True, 'serving': True, 'terminating': False}), ('liquidacion-api-dcd88dc88-sdblt', {'ready': True, 'serving': True, 'terminating': False})]
+RECUPERADO
+RECUPERACION_MS=28548
+liquidacion-api-dcd88dc88-sdblt 0877496d-ab06-4ba4-aa9c-29642222e442
+liquidacion-api-dcd88dc88-wglgz 0e44e726-5e1f-43ea-98c0-ef2d0f6b916f
+Solicitudes 200=55 otras=0
+NAME                              READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                                                        SELECTOR
+deployment.apps/liquidacion-api   2/2     2            2           20m   api          ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion:1.1.0   app=liquidacion-api
+deployment.apps/liquidacion-db    1/1     1            1           45m   postgres     postgres:16-alpine                                                            app=liquidacion-db
+
+NAME                                  READY   STATUS    RESTARTS      AGE   IP          NODE                               NOMINATED NODE   READINESS GATES
+pod/liquidacion-api-dcd88dc88-sdblt   1/1     Running   0             58s   10.42.0.7   i-dc685454325134758.ec2.internal   <none>           <none>
+pod/liquidacion-api-dcd88dc88-wglgz   1/1     Running   1 (20m ago)   20m   10.42.0.6   i-dc685454325134758.ec2.internal   <none>           <none>
+pod/liquidacion-db-77b8dc4f6b-msj7g   1/1     Running   0             45m   10.42.0.4   i-dc685454325134758.ec2.internal   <none>           <none>
+
+NAME                      TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/liquidacion-api   ClusterIP   10.100.39.255    <none>        8080/TCP   20m   app=liquidacion-api
+service/liquidacion-db    ClusterIP   10.100.211.210   <none>        5432/TCP   45m   app=liquidacion-db
+
+NAME                                                   ADDRESSTYPE   PORTS   ENDPOINTS             AGE
+endpointslice.discovery.k8s.io/liquidacion-api-8226t   IPv4          8080    10.42.0.6,10.42.0.7   20m
+endpointslice.discovery.k8s.io/liquidacion-db-n6l29    IPv4          5432    10.42.0.4             45m
+POD                               UID                                    START                  RESTARTS   LAST
+liquidacion-api-dcd88dc88-sdblt   0877496d-ab06-4ba4-aa9c-29642222e442   2026-12-05T03:30:05Z   0          <none>
+liquidacion-api-dcd88dc88-wglgz   0e44e726-5e1f-43ea-98c0-ef2d0f6b916f   2026-12-05T03:10:04Z   1          Error
+liquidacion-db-77b8dc4f6b-msj7g   dbae5b31-8d1e-4519-86eb-d6fbe53aabbc   2026-12-05T02:45:09Z   0          <none>
+NAME                    PODS                                                              READY       SERVING     TERMINATING
+liquidacion-api-8226t   liquidacion-api-dcd88dc88-wglgz,liquidacion-api-dcd88dc88-sdblt   true,true   true,true   false,false
+LAST SEEN   TYPE      REASON              OBJECT                                 MESSAGE
+21m         Normal    Scheduled           pod/liquidacion-api-dcd88dc88-wglgz    Successfully assigned voltrix-equipo7/liquidacion-api-dcd88dc88-wglgz to i-dc685454325134758.ec2.internal
+21m         Normal    Scheduled           pod/liquidacion-api-dcd88dc88-5zkdt    Successfully assigned voltrix-equipo7/liquidacion-api-dcd88dc88-5zkdt to i-dc685454325134758.ec2.internal
+21m         Normal    SuccessfulCreate    replicaset/liquidacion-api-dcd88dc88   Created pod: liquidacion-api-dcd88dc88-5zkdt
+21m         Normal    SuccessfulCreate    replicaset/liquidacion-api-dcd88dc88   Created pod: liquidacion-api-dcd88dc88-wglgz
+21m         Normal    ScalingReplicaSet   deployment/liquidacion-api             Scaled up replica set liquidacion-api-dcd88dc88 from 0 to 2
+21m         Normal    Pulling             pod/liquidacion-api-dcd88dc88-wglgz    Pulling image "ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion:1.1.0"
+21m         Normal    Pulling             pod/liquidacion-api-dcd88dc88-5zkdt    Pulling image "ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion:1.1.0"
+20m         Normal    Pulled              pod/liquidacion-api-dcd88dc88-wglgz    Successfully pulled image "ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion:1.1.0" in 24.083s (24.083s including waiting). Image size: 141990874 bytes.
+20m         Normal    Created             pod/liquidacion-api-dcd88dc88-wglgz    Created container: api
+20m         Normal    Created             pod/liquidacion-api-dcd88dc88-5zkdt    Created container: api
+20m         Normal    Pulled              pod/liquidacion-api-dcd88dc88-5zkdt    Successfully pulled image "ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion:1.1.0" in 24.081s (24.081s including waiting). Image size: 141990874 bytes.
+20m         Normal    Started             pod/liquidacion-api-dcd88dc88-wglgz    Started container api
+20m         Normal    Started             pod/liquidacion-api-dcd88dc88-5zkdt    Started container api
+20m         Warning   Unhealthy           pod/liquidacion-api-dcd88dc88-wglgz    Readiness probe failed: Get "http://10.42.0.6:8080/health": dial tcp 10.42.0.6:8080: connect: connection refused
+20m         Warning   Unhealthy           pod/liquidacion-api-dcd88dc88-5zkdt    Readiness probe failed: Get "http://10.42.0.5:8080/health": dial tcp 10.42.0.5:8080: connect: connection refused
+20m         Normal    Pulled              pod/liquidacion-api-dcd88dc88-wglgz    Container image "ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion:1.1.0" already present on machine
+20m         Warning   Unhealthy           pod/liquidacion-api-dcd88dc88-5zkdt    Readiness probe failed: Get "http://10.42.0.5:8080/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+64s         Normal    SuccessfulCreate    replicaset/liquidacion-api-dcd88dc88   Created pod: liquidacion-api-dcd88dc88-sdblt
+64s         Normal    Killing             pod/liquidacion-api-dcd88dc88-5zkdt    Stopping container api
+63s         Normal    Created             pod/liquidacion-api-dcd88dc88-sdblt    Created container: api
+63s         Normal    Pulled              pod/liquidacion-api-dcd88dc88-sdblt    Container image "ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion:1.1.0" already present on machine
+63s         Normal    Scheduled           pod/liquidacion-api-dcd88dc88-sdblt    Successfully assigned voltrix-equipo7/liquidacion-api-dcd88dc88-sdblt to i-dc685454325134758.ec2.internal
+62s         Normal    Started             pod/liquidacion-api-dcd88dc88-sdblt    Started container api
+POD                               NAME       CPU(cores)   MEMORY(bytes)
+liquidacion-api-dcd88dc88-sdblt   api        11m          142Mi
+liquidacion-api-dcd88dc88-wglgz   api        58m          153Mi
+liquidacion-db-77b8dc4f6b-msj7g   postgres   7m           37Mi
+NAME                               CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+i-dc685454325134758.ec2.internal   241m         12%      1014Mi          20%
+CONTAINER ID   NAME                                CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+8ba5cd2f2a89   floci                               4.88%     71.2MiB / 7.575GiB    0.92%     450kB / 361kB     0B / 49.2kB       77
+4b0a1cb33022   floci-aws-eks-equipo7-liquidacion   21.46%    1014MiB / 6.06GiB     16.34%    320MB / 12.4MB    5.95MB / 1.33GB   287
+51e90424c999   floci-aws-ecr-registry              0.01%     5.703MiB / 7.575GiB   0.07%     2.59kB / 1.18kB   0B / 0B           9
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       1.9Gi       229Mi        31Mi       5.7Gi       5.7Gi
+Swap:          2.0Gi       3.0Mi       2.0Gi
+RECUPERACION_FIN

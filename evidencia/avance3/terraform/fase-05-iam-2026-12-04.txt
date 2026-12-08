@@ -1,0 +1,55 @@
+[
+    "arn:aws:iam::000000000000:role/equipo7-liquidacion-role",
+    {
+        "Statement": [
+            {
+                "Action": "sts:AssumeRole",
+                "Effect": "Allow",
+                "Principal": {
+                    "Service": "eks.amazonaws.com"
+                }
+            }
+        ],
+        "Version": "2012-10-17"
+    },
+    null
+]
+{
+    "AttachedPolicies": []
+}
+{
+    "PolicyNames": []
+}
+[
+    "arn:aws:iam::000000000000:user/equipo7-kubectl",
+    null
+]
+{
+    "AttachedPolicies": []
+}
+{
+    "PolicyNames": []
+}
+{
+    "Groups": []
+}
+2026-12-05 02:15:24,779 WARN  [io.flo.aws.ser.eks.EksClusterManager] EKS Pod Identity injection is off for cluster equipo7-liquidacion: Kubernetes only accepts an https admission webhook URL, and Floci serves HTTP with floci.tls.enabled=false. Set FLOCI_TLS_ENABLED=true to have pods mutated. Pods still start, without the pod identity token or credentials environment variables.
+RBAC voltrix-equipo7: get pods
+yes
+RBAC voltrix-equipo7: get pods/log
+yes
+RBAC voltrix-equipo7: list pods.metrics.k8s.io
+yes
+RBAC voltrix-equipo7: patch deployments.apps
+yes
+RBAC voltrix-equipo7: patch deployments.apps/scale
+yes
+RBAC voltrix-equipo7: delete pods
+yes
+RBAC voltrix-equipo7: get secrets
+yes
+Warning: resource 'clusterrolebindings' is not namespace scoped in group 'rbac.authorization.k8s.io'
+
+yes
+yes
+IAM_OK

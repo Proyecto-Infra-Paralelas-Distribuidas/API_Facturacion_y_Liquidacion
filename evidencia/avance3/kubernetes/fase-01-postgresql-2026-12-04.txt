@@ -1,0 +1,324 @@
+
+$ events
+LAST SEEN   TYPE      REASON      OBJECT                                MESSAGE
+17m         Normal    Scheduled   pod/liquidacion-db-77b8dc4f6b-msj7g   Successfully assigned voltrix-equipo7/liquidacion-db-77b8dc4f6b-msj7g to i-dc685454325134758.ec2.internal
+14m         Normal    Pulling     pod/liquidacion-db-77b8dc4f6b-msj7g   Pulling image "postgres:16-alpine"
+17m         Warning   Failed      pod/liquidacion-db-77b8dc4f6b-msj7g   Failed to pull image "postgres:16-alpine": failed to pull and unpack image "docker.io/library/postgres:16-alpine": failed to copy: httpReadSeeker: failed open: failed to do request: Get "https://production.cloudfront.docker.com/[ruta y firma redactadas]": dial tcp: lookup production.cloudfront.docker.com: Try again
+14m         Warning   Failed      pod/liquidacion-db-77b8dc4f6b-msj7g   Error: ErrImagePull
+12m         Normal    BackOff     pod/liquidacion-db-77b8dc4f6b-msj7g   Back-off pulling image "postgres:16-alpine"
+12m         Warning   Failed      pod/liquidacion-db-77b8dc4f6b-msj7g   Error: ImagePullBackOff
+17m         Warning   Failed      pod/liquidacion-db-77b8dc4f6b-msj7g   Failed to pull image "postgres:16-alpine": failed to pull and unpack image "docker.io/library/postgres:16-alpine": failed to copy: httpReadSeeker: failed open: failed to do request: Get "https://production.cloudfront.docker.com/[ruta y firma redactadas]": dial tcp: lookup production.cloudfront.docker.com: Try again
+17m         Warning   Failed      pod/liquidacion-db-77b8dc4f6b-msj7g   Failed to pull image "postgres:16-alpine": failed to pull and unpack image "docker.io/library/postgres:16-alpine": failed to copy: httpReadSeeker: failed open: failed to do request: Get "https://production.cloudfront.docker.com/[ruta y firma redactadas]": dial tcp: lookup production.cloudfront.docker.com: Try again
+16m         Warning   Failed      pod/liquidacion-db-77b8dc4f6b-msj7g   Failed to pull image "postgres:16-alpine": failed to pull and unpack image "docker.io/library/postgres:16-alpine": failed to copy: httpReadSeeker: failed open: failed to do request: Get "https://production.cloudfront.docker.com/[ruta y firma redactadas]": dial tcp: lookup production.cloudfront.docker.com: Try again
+14m         Warning   Failed      pod/liquidacion-db-77b8dc4f6b-msj7g   Failed to pull image "postgres:16-alpine": failed to pull and unpack image "docker.io/library/postgres:16-alpine": failed to copy: httpReadSeeker: failed open: failed to do request: Get "https://production.cloudfront.docker.com/[ruta y firma redactadas]": dial tcp: lookup production.cloudfront.docker.com: Try again
+[salida 0]
+
+$ describe
+Name:             liquidacion-db-77b8dc4f6b-msj7g
+Namespace:        voltrix-equipo7
+Priority:         0
+Service Account:  default
+Node:             i-dc685454325134758.ec2.internal/172.17.0.4
+Start Time:       Fri, 04 Dec 2026 21:45:09 -0500
+Labels:           app=liquidacion-db
+                  pod-template-hash=77b8dc4f6b
+Annotations:      <none>
+Status:           Running
+IP:               10.42.0.4
+IPs:
+  IP:           10.42.0.4
+Controlled By:  ReplicaSet/liquidacion-db-77b8dc4f6b
+Containers:
+  postgres:
+    Container ID:   containerd://61481d00c05c5e4520a05f0eca6be1c88783b437ff562c074b1f8590e81f257a
+    Image:          postgres:16-alpine
+    Image ID:       docker.io/library/postgres@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+    Port:           5432/TCP
+    Host Port:      0/TCP
+    State:          Running
+      Started:      Fri, 04 Dec 2026 21:51:30 -0500
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      memory:  256Mi
+    Requests:
+      memory:   128Mi
+    Readiness:  exec [pg_isready -U liquidacion -d liquidacion] delay=5s timeout=1s period=5s #success=1 #failure=3
+    Environment:
+      POSTGRES_DB:        liquidacion
+      POSTGRES_USER:      <set to the key 'DB_USER' of config map 'liquidacion-config'>  Optional: false
+      POSTGRES_PASSWORD:  <set to the key 'DB_PASSWORD' in secret 'liquidacion-secret'>  Optional: false
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-g82mk (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True
+  Initialized                 True
+  Ready                       True
+  ContainersReady             True
+  PodScheduled                True
+Volumes:
+  kube-api-access-g82mk:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                 From               Message
+  ----     ------     ----                ----               -------
+  Normal   Scheduled  17m                 default-scheduler  Successfully assigned voltrix-equipo7/liquidacion-db-77b8dc4f6b-msj7g to i-dc685454325134758.ec2.internal
+  Warning  Failed     17m                 kubelet            Failed to pull image "postgres:16-alpine": failed to pull and unpack image "docker.io/library/postgres:16-alpine": failed to copy: httpReadSeeker: failed open: failed to do request: Get "https://production.cloudfront.docker.com/[ruta y firma redactadas]": dial tcp: lookup production.cloudfront.docker.com: Try again
+  Warning  Failed     17m                 kubelet            Failed to pull image "postgres:16-alpine": failed to pull and unpack image "docker.io/library/postgres:16-alpine": failed to copy: httpReadSeeker: failed open: failed to do request: Get "https://production.cloudfront.docker.com/[ruta y firma redactadas]": dial tcp: lookup production.cloudfront.docker.com: Try again
+  Warning  Failed     17m                 kubelet            Failed to pull image "postgres:16-alpine": failed to pull and unpack image "docker.io/library/postgres:16-alpine": failed to copy: httpReadSeeker: failed open: failed to do request: Get "https://production.cloudfront.docker.com/[ruta y firma redactadas]": dial tcp: lookup production.cloudfront.docker.com: Try again
+  Warning  Failed     16m                 kubelet            Failed to pull image "postgres:16-alpine": failed to pull and unpack image "docker.io/library/postgres:16-alpine": failed to copy: httpReadSeeker: failed open: failed to do request: Get "https://production.cloudfront.docker.com/[ruta y firma redactadas]": dial tcp: lookup production.cloudfront.docker.com: Try again
+  Normal   Pulling    14m (x5 over 17m)   kubelet            Pulling image "postgres:16-alpine"
+  Warning  Failed     14m (x5 over 17m)   kubelet            Error: ErrImagePull
+  Warning  Failed     14m                 kubelet            Failed to pull image "postgres:16-alpine": failed to pull and unpack image "docker.io/library/postgres:16-alpine": failed to copy: httpReadSeeker: failed open: failed to do request: Get "https://production.cloudfront.docker.com/[ruta y firma redactadas]": dial tcp: lookup production.cloudfront.docker.com: Try again
+  Warning  Failed     12m (x19 over 17m)  kubelet            Error: ImagePullBackOff
+  Normal   BackOff    12m (x21 over 17m)  kubelet            Back-off pulling image "postgres:16-alpine"
+[salida 0]
+
+$ n get deployment liquidacion-db
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+liquidacion-db   1/1     1            1           17m
+[salida 0]
+
+$ n get pod liquidacion-db-77b8dc4f6b-msj7g -o custom-columns=NAME:.metadata.name\,READY:.status.containerStatuses\[0\].ready\,RESTARTS:.status.containerStatuses\[0\].restartCount\,WAITING:.status.containerStatuses\[0\].state.waiting.reason\,LAST-REASON:.status.containerStatuses\[0\].lastState.terminated.reason\,PULL:.spec.containers\[0\].imagePullPolicy\,IMAGE-ID:.status.containerStatuses\[0\].imageID
+NAME                              READY   RESTARTS   WAITING   LAST-REASON   PULL           IMAGE-ID
+liquidacion-db-77b8dc4f6b-msj7g   true    0          <none>    <none>        IfNotPresent   docker.io/library/postgres@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+[salida 0]
+
+$ n get svc liquidacion-db
+NAME             TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
+liquidacion-db   ClusterIP   10.100.211.210   <none>        5432/TCP   18m
+[salida 0]
+
+$ n get endpointslice -l kubernetes.io/service-name=liquidacion-db -o custom-columns=NAME:.metadata.name\,PORT:.ports\[\*\].port\,READY:.endpoints\[\*\].conditions.ready
+NAME                   PORT   READY
+liquidacion-db-n6l29   5432   true
+[salida 0]
+
+$ k get no -o wide
+NAME                               STATUS   ROLES           AGE   VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE           KERNEL-VERSION                     CONTAINER-RUNTIME
+i-dc685454325134758.ec2.internal   Ready    control-plane   47m   v1.34.1+k3s1   172.17.0.4    <none>        K3s v1.34.1+k3s1   6.6.87.2-microsoft-standard-WSL2   containerd://2.1.4-k3s2
+[salida 0]
+
+$ docker image inspect postgres:16-alpine --format \{\{.Id\}\}\ \{\{.Os\}\}/\{\{.Architecture\}\}\ \{\{json\ .RepoDigests\}\}
+sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d linux/amd64 ["postgres@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d"]
+[salida 0]
+
+$ docker exec floci-aws-eks-equipo7-liquidacion k3s ctr namespaces list
+No help topic for 'ctr'
+[salida 3]
+
+$ runtime_images
+No help topic for 'ctr'
+[salida 3]
+
+$ docker exec floci-aws-eks-equipo7-liquidacion df -h /var/lib/rancher/k3s
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sde       1007G   18G  938G   2% /var/lib/rancher/k3s
+[salida 0]
+
+$ docker exec floci-aws-eks-equipo7-liquidacion sh -c if\ test\ -f\ /etc/rancher/k3s/registries.yaml\;\ then\ echo\ \"registries.yaml\ presente\"\;\ else\ echo\ \"registries.yaml\ ausente\"\;\ fi
+registries.yaml presente
+[salida 0]
+
+$ docker exec floci-aws-eks-equipo7-liquidacion sh -c cat\ /etc/resolv.conf\;\ if\ command\ -v\ getent\ \>/dev/null\;\ then\ getent\ hosts\ registry-1.docker.io\ \&\&\ getent\ hosts\ production.cloudfront.docker.com\;\ else\ nslookup\ registry-1.docker.io\ \&\&\ nslookup\ production.cloudfront.docker.com\;\ fi
+# Generated by Docker Engine.
+# This file can be edited; Docker Engine will not make further changes once it
+# has been modified.
+
+nameserver 172.17.0.2
+nameserver 8.8.8.8
+nameserver 8.8.4.4
+
+# Based on host file: '/etc/resolv.conf' (legacy)
+# Overrides: [nameservers]
+Server:		172.17.0.2
+Address:	172.17.0.2:53
+
+Non-authoritative answer:
+Name:	registry-1.docker.io
+Address: 2600:1f18:2148:bc01:ce35:d385:a693:e8d9
+Name:	registry-1.docker.io
+Address: 2600:1f18:2148:bc00:c8e3:5a2e:4b48:eeec
+Name:	registry-1.docker.io
+Address: 2600:1f18:2148:bc00:4c07:abbb:2009:4009
+Name:	registry-1.docker.io
+Address: 2600:1f18:2148:bc01:9c0a:1177:3c2:82a2
+Name:	registry-1.docker.io
+Address: 2600:1f18:2148:bc02:df08:e54b:d453:89ef
+Name:	registry-1.docker.io
+Address: 2600:1f18:2148:bc00:fbec:b5eb:d120:fe6e
+Name:	registry-1.docker.io
+Address: 2600:1f18:2148:bc02:f79f:313d:fade:669e
+Name:	registry-1.docker.io
+Address: 2600:1f18:2148:bc01:a88d:1fc5:9962:8ed1
+
+Non-authoritative answer:
+Name:	registry-1.docker.io
+Address: 100.62.12.53
+Name:	registry-1.docker.io
+Address: 32.200.136.203
+Name:	registry-1.docker.io
+Address: 52.6.192.2
+Name:	registry-1.docker.io
+Address: 3.208.251.245
+Name:	registry-1.docker.io
+Address: 3.228.253.65
+Name:	registry-1.docker.io
+Address: 32.202.70.18
+Name:	registry-1.docker.io
+Address: 3.213.195.155
+Name:	registry-1.docker.io
+Address: 18.233.33.183
+
+Server:		172.17.0.2
+Address:	172.17.0.2:53
+
+Non-authoritative answer:
+production.cloudfront.docker.com	canonical name = d3ipk8a4rcghwr.cloudfront.net
+Name:	d3ipk8a4rcghwr.cloudfront.net
+Address: 18.155.252.120
+Name:	d3ipk8a4rcghwr.cloudfront.net
+Address: 18.155.252.50
+Name:	d3ipk8a4rcghwr.cloudfront.net
+Address: 18.155.252.37
+Name:	d3ipk8a4rcghwr.cloudfront.net
+Address: 18.155.252.83
+
+Non-authoritative answer:
+production.cloudfront.docker.com	canonical name = d3ipk8a4rcghwr.cloudfront.net
+Name:	d3ipk8a4rcghwr.cloudfront.net
+Address: 2600:9000:23e7:2400:9:4855:aac0:93a1
+Name:	d3ipk8a4rcghwr.cloudfront.net
+Address: 2600:9000:23e7:d400:9:4855:aac0:93a1
+Name:	d3ipk8a4rcghwr.cloudfront.net
+Address: 2600:9000:23e7:2000:9:4855:aac0:93a1
+Name:	d3ipk8a4rcghwr.cloudfront.net
+Address: 2600:9000:23e7:de00:9:4855:aac0:93a1
+Name:	d3ipk8a4rcghwr.cloudfront.net
+Address: 2600:9000:23e7:1400:9:4855:aac0:93a1
+Name:	d3ipk8a4rcghwr.cloudfront.net
+Address: 2600:9000:23e7:5c00:9:4855:aac0:93a1
+Name:	d3ipk8a4rcghwr.cloudfront.net
+Address: 2600:9000:23e7:b200:9:4855:aac0:93a1
+Name:	d3ipk8a4rcghwr.cloudfront.net
+Address: 2600:9000:23e7:7e00:9:4855:aac0:93a1
+Name:	d3ipk8a4rcghwr.cloudfront.net
+Address: 2600:9000:23e7:8600:9:4855:aac0:93a1
+Name:	d3ipk8a4rcghwr.cloudfront.net
+Address: 2600:9000:23e7:5200:9:4855:aac0:93a1
+Name:	d3ipk8a4rcghwr.cloudfront.net
+Address: 2600:9000:23e7:f200:9:4855:aac0:93a1
+Name:	d3ipk8a4rcghwr.cloudfront.net
+Address: 2600:9000:23e7:8c00:9:4855:aac0:93a1
+Name:	d3ipk8a4rcghwr.cloudfront.net
+Address: 2600:9000:23e7:4a00:9:4855:aac0:93a1
+Name:	d3ipk8a4rcghwr.cloudfront.net
+Address: 2600:9000:23e7:5000:9:4855:aac0:93a1
+
+[salida 0]
+
+$ secret_check
+archivo termina en LF: True termina en CRLF: False
+Secret termina en LF: True termina en CRLF: False
+Coincidencia exacta: True
+[salida 0]
+
+$ n logs liquidacion-db-77b8dc4f6b-msj7g --tail=80
+The files belonging to this database system will be owned by user "postgres".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.utf8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+fixing permissions on existing directory /var/lib/postgresql/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+sh: locale: not found
+2026-12-05 02:51:33.154 UTC [35] WARNING:  no usable system locales were found
+performing post-bootstrap initialization ... ok
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+syncing data to disk ... ok
+
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /var/lib/postgresql/data -l logfile start
+
+waiting for server to start....2026-12-05 02:51:36.020 UTC [41] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-05 02:51:36.026 UTC [41] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+2026-12-05 02:51:36.048 UTC [44] LOG:  database system was shut down at 2026-12-05 02:51:34 UTC
+2026-12-05 02:51:36.071 UTC [41] LOG:  database system is ready to accept connections
+ done
+server started
+CREATE DATABASE
+
+
+/usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+
+waiting for server to shut down....2026-12-05 02:51:36.463 UTC [41] LOG:  received fast shutdown request
+2026-12-05 02:51:36.471 UTC [41] LOG:  aborting any active transactions
+2026-12-05 02:51:36.476 UTC [41] LOG:  background worker "logical replication launcher" (PID 47) exited with exit code 1
+2026-12-05 02:51:36.481 UTC [42] LOG:  shutting down
+2026-12-05 02:51:36.488 UTC [42] LOG:  checkpoint starting: shutdown immediate
+2026-12-05 02:51:36.957 UTC [42] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.079 s, sync=0.370 s, total=0.476 s; sync files=301, longest=0.014 s, average=0.002 s; distance=4355 kB, estimate=4355 kB; lsn=0/1949CE0, redo lsn=0/1949CE0
+2026-12-05 02:51:36.975 UTC [41] LOG:  database system is shut down
+ done
+server stopped
+
+PostgreSQL init process complete; ready for start up.
+
+2026-12-05 02:51:37.134 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-05 02:51:37.135 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-05 02:51:37.135 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-05 02:51:37.152 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+2026-12-05 02:51:37.178 UTC [57] LOG:  database system was shut down at 2026-12-05 02:51:36 UTC
+2026-12-05 02:51:37.205 UTC [1] LOG:  database system is ready to accept connections
+2026-12-05 02:56:37.265 UTC [55] LOG:  checkpoint starting: time
+2026-12-05 02:56:40.885 UTC [55] LOG:  checkpoint complete: wrote 37 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=3.435 s, sync=0.118 s, total=3.621 s; sync files=12, longest=0.083 s, average=0.010 s; distance=190 kB, estimate=190 kB; lsn=0/19797E8, redo lsn=0/19797B0
+[salida 0]
+
+$ n exec liquidacion-db-77b8dc4f6b-msj7g -- pg_isready -h liquidacion-db -p 5432 -U liquidacion -d liquidacion
+liquidacion-db:5432 - accepting connections
+[salida 0]
+
+$ n exec liquidacion-db-77b8dc4f6b-msj7g -- sh -ec getent\ hosts\ liquidacion-db\;\ PGPASSWORD=\"\$POSTGRES_PASSWORD\"\ psql\ -X\ -w\ -h\ liquidacion-db\ -U\ \"\$POSTGRES_USER\"\ -d\ \"\$POSTGRES_DB\"\ -v\ ON_ERROR_STOP=1\ -c\ \"SELECT\ current_database\(\)\,\ current_user\(\)\;\"
+10.100.211.210    liquidacion-db.voltrix-equipo7.svc.cluster.local  liquidacion-db.voltrix-equipo7.svc.cluster.local liquidacion-db
+psql: error: connection to server at "liquidacion-db" (10.100.211.210), port 5432 failed: FATAL:  password authentication failed for user "liquidacion"
+command terminated with exit code 2
+[salida 2]
+
+$ n top pod liquidacion-db-77b8dc4f6b-msj7g --containers
+POD                               NAME       CPU(cores)   MEMORY(bytes)
+liquidacion-db-77b8dc4f6b-msj7g   postgres   6m           33Mi
+[salida 0]
+
+$ k top nodes
+NAME                               CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+i-dc685454325134758.ec2.internal   413m         21%      550Mi           11%
+[salida 0]
+
+$ n get pvc
+No resources found in voltrix-equipo7 namespace.
+[salida 0]
+
+$ k get pv\,storageclass
+No resources found
+[salida 0]

@@ -1,0 +1,96 @@
+avance-3-infraestructura
+2476dec
+ M .dockerignore
+ M .env.example
+ M .github/workflows/deploy.yml
+ M .gitignore
+ M README.md
+ M infra/ec2/actualizar.sh
+ M infra/ec2/evidencia.sh
+ M infra/ec2/main.tf
+ M infra/ec2/terraform.tfvars.example
+ M infra/floci-eks/.terraform.lock.hcl
+ M k8s/configmap.yaml
+ D k8s/secret.yaml
+ M k8s/simulador.yaml
+?? evidencia/
+?? infra/ec2/README.md
+?? infra/ec2/comun.sh
+?? infra/ec2/respaldo.sh
+?? k8s/README.md
+?? k8s/namespace.yaml
+?? k8s/secret.yaml.example
+?? scripts/
+ .dockerignore                       |  12 +--
+ .env.example                        |   8 +-
+ .github/workflows/deploy.yml        | 164 ++++++++++++++++++++++--------------
+ .gitignore                          |  21 +++++
+ README.md                           |  72 ++--------------
+ infra/ec2/actualizar.sh             | 123 ++++++++++++++++++---------
+ infra/ec2/evidencia.sh              | 107 +++++++++++------------
+ infra/ec2/main.tf                   |   6 +-
+ infra/ec2/terraform.tfvars.example  |  15 ++--
+ infra/floci-eks/.terraform.lock.hcl |   2 +
+ k8s/configmap.yaml                  |   4 +-
+ k8s/secret.yaml                     |  10 ---
+ k8s/simulador.yaml                  |   9 +-
+ 13 files changed, 289 insertions(+), 264 deletions(-)
+aws_iam_role.cluster
+null_resource.cluster
+000000000000	arn:aws:iam::000000000000:user/equipo7-kubectl
+NAME                               STATUS   ROLES           AGE    VERSION
+i-dc685454325134758.ec2.internal   Ready    control-plane   119m   v1.34.1+k3s1
+NAME                              READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                                                        SELECTOR
+deployment.apps/liquidacion-api   2/2     2            2           65m   api          ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion:1.1.0   app=liquidacion-api
+deployment.apps/liquidacion-db    1/1     1            1           90m   postgres     postgres:16-alpine                                                            app=liquidacion-db
+
+NAME                                  READY   STATUS    RESTARTS      AGE   IP          NODE                               NOMINATED NODE   READINESS GATES
+pod/liquidacion-api-dcd88dc88-sdblt   1/1     Running   0             45m   10.42.0.7   i-dc685454325134758.ec2.internal   <none>           <none>
+pod/liquidacion-api-dcd88dc88-wglgz   1/1     Running   1 (64m ago)   65m   10.42.0.6   i-dc685454325134758.ec2.internal   <none>           <none>
+pod/liquidacion-db-77b8dc4f6b-msj7g   1/1     Running   0             90m   10.42.0.4   i-dc685454325134758.ec2.internal   <none>           <none>
+
+NAME                      TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/liquidacion-api   ClusterIP   10.100.39.255    <none>        8080/TCP   65m   app=liquidacion-api
+service/liquidacion-db    ClusterIP   10.100.211.210   <none>        5432/TCP   90m   app=liquidacion-db
+
+NAME                                                   ADDRESSTYPE   PORTS   ENDPOINTS             AGE
+endpointslice.discovery.k8s.io/liquidacion-api-8226t   IPv4          8080    10.42.0.6,10.42.0.7   65m
+endpointslice.discovery.k8s.io/liquidacion-db-n6l29    IPv4          5432    10.42.0.4             90m
+POD                               UID                                    START                  RESTARTS   LAST
+liquidacion-api-dcd88dc88-sdblt   0877496d-ab06-4ba4-aa9c-29642222e442   2026-12-05T03:30:05Z   0          <none>
+liquidacion-api-dcd88dc88-wglgz   0e44e726-5e1f-43ea-98c0-ef2d0f6b916f   2026-12-05T03:10:04Z   1          Error
+liquidacion-db-77b8dc4f6b-msj7g   dbae5b31-8d1e-4519-86eb-d6fbe53aabbc   2026-12-05T02:45:09Z   0          <none>
+pod/liquidacion-api-dcd88dc88-sdblt
+{"estado":"disponible","baseDatos":"ok","version":"1.1.0","tiempoActivoSeg":2703} HTTP=200
+pod/liquidacion-api-dcd88dc88-wglgz
+{"estado":"disponible","baseDatos":"ok","version":"1.1.0","tiempoActivoSeg":3856} HTTP=200
+floci-aws-eks-equipo7-liquidacion Up 2 hours
+floci-aws-ecr-registry Up 2 hours
+floci Up 2 hours (healthy)
+taller7-postgres Up 3 hours
+backend-api-container Up 3 hours
+volume fe0d6bff8e0d9891a283bca93308698e1412754cb82ee3f6c5fd3c9d1ffcca4b /var/lib/cni
+volume floci-aws-eks-equipo7-liquidacion /var/lib/rancher/k3s
+volume 5b22f62e5748cddb3eb3147778547dbc95ae87b38e2c2a8019565de6b7a26635 /var/lib/kubelet
+volume 7937b9ab304e0e7e7322faab2055bde102f3c52fb2e34b5554451b605c3e96fd /var/log
+
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             476G  432G   45G  91% /mnt/c
+/dev/sdf       1007G  2.8G  953G   1% /
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       1.9Gi       559Mi        31Mi       5.3Gi       5.6Gi
+Swap:          2.0Gi       3.0Mi       2.0Gi
+POD                               NAME       CPU(cores)   MEMORY(bytes)
+liquidacion-api-dcd88dc88-sdblt   api        5m           162Mi
+liquidacion-api-dcd88dc88-wglgz   api        13m          156Mi
+liquidacion-db-77b8dc4f6b-msj7g   postgres   7m           36Mi
+NAME                               CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+i-dc685454325134758.ec2.internal   207m         10%      1039Mi          21%
+CONTAINER ID   NAME                                CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+8ba5cd2f2a89   floci                               0.71%     71.34MiB / 7.575GiB   0.92%     730kB / 573kB     0B / 49.2kB       79
+4b0a1cb33022   floci-aws-eks-equipo7-liquidacion   12.65%    1.017GiB / 6.06GiB    16.78%    321MB / 17.5MB    6.36MB / 1.38GB   289
+51e90424c999   floci-aws-ecr-registry              0.00%     5.656MiB / 7.575GiB   0.07%     6.25kB / 1.18kB   0B / 0B           9
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       2.0Gi       533Mi        31Mi       5.3Gi       5.6Gi
+Swap:          2.0Gi       3.0Mi       2.0Gi
+AUDITORIA_OK

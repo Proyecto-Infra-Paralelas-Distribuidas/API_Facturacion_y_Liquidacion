@@ -1,0 +1,16 @@
+2476dec0b7b828ae4e52f02d3d864f97c2be1f13
+Name:      ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion:sha-2476dec
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:59ad87085cedf007fd8e075cbefb4d11a3faa3327416da25dc63c9baa0635bd5
+
+Manifests:
+  Name:        ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion:sha-2476dec@sha256:0b0f1bb712529a5b07a876e374a32f7489b86796c28e1c5f8b46c620029f98a4
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/amd64
+
+  Name:        ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion:sha-2476dec@sha256:cc4d39ef1ea48e7c710522f1053e3f73f04c7772605a1adf27a04489d37a85b5
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
+  Annotations:
+    vnd.docker.reference.digest: sha256:0b0f1bb712529a5b07a876e374a32f7489b86796c28e1c5f8b46c620029f98a4
+{'buildType': None, 'builder': None, 'materials': None}

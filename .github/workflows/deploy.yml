@@ -1,9 +1,4 @@
-# Construccion y despliegue automatico.
-#  - En cada PR y push: compila y ejecuta las pruebas (mvn verify). Si fallan, no se construye la imagen.
-#  - Al abrir o actualizar un PR hacia main: construye la imagen (no la publica).
-#  - Al fusionar el PR (push a main): construye, publica en GHCR y verifica que EC2 la este corriendo.
-# EC2 se actualiza sola: Watchtower (en la instancia) detecta la imagen nueva en GHCR y reinicia la API.
-name: Build y despliegue
+name: CI y publicación en GHCR
 
 on:
   pull_request:
@@ -11,93 +6,136 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
 concurrency:
-  group: build-${{ github.ref }}
+  group: build-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   IMAGEN: ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion
-  # Debe coincidir con app.version (application.properties) y con IMAGEN en el .env de EC2,
-  # porque Watchtower vigila exactamente esta etiqueta.
-  VERSION: "1.1.0"
 
 jobs:
   pruebas:
     name: Compilar y ejecutar pruebas
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - name: Descargar el codigo
-        uses: actions/checkout@v4
-
-      - name: Preparar Java 21
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
         with:
           distribution: temurin
           java-version: "21"
           cache: maven
-
-      - name: mvn verify
-        run: mvn -B verify
+      - name: Maven verify
+        run: |
+          mvn --version
+          mvn -B verify
 
   construir:
-    name: Construir y publicar imagen
+    name: Validar la imagen del PR
+    if: github.event_name == 'pull_request'
     needs: pruebas
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with:
+          context: .
+          platforms: linux/amd64
+          push: false
+          build-args: GIT_SHA=${{ github.sha }}
+          cache-from: type=gha,scope=voltrix-main
+
+  publicar:
+    name: Publicar candidato en GHCR
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      github.repository == 'Proyecto-Infra-Paralelas-Distribuidas/API_Facturacion_y_Liquidacion'
+    needs: pruebas
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
       packages: write
     steps:
-      - name: Descargar el codigo
-        uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Leer la versión de Maven
+        id: version
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import xml.etree.ElementTree as ET
 
-      - name: Preparar Buildx
-        uses: docker/setup-buildx-action@v3
-
-      - name: Calcular el commit corto
-        id: sha
-        run: echo "corto=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
-
-      - name: Iniciar sesion en GHCR
-        if: github.event_name == 'push'
-        uses: docker/login-action@v3
+          version = ET.parse("pom.xml").getroot().findtext("{*}version", "").strip()
+          if not re.fullmatch(r"[0-9][A-Za-z0-9_.-]{0,63}", version):
+              raise SystemExit("La versión de Maven no es apta para una etiqueta OCI")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              print(f"app={version}", file=output)
+          PY
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Construir imagen (y publicarla si es push a main)
-        uses: docker/build-push-action@v6
+      - name: Publicar etiquetas de candidato
+        id: imagen
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
         with:
           context: .
-          push: ${{ github.event_name == 'push' }}
-          build-args: |
-            GIT_SHA=${{ github.sha }}
+          platforms: linux/amd64
+          push: true
+          build-args: GIT_SHA=${{ github.sha }}
           tags: |
-            ${{ env.IMAGEN }}:${{ env.VERSION }}
-            ${{ env.IMAGEN }}:sha-${{ steps.sha.outputs.corto }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
-
-  verificar:
-    name: Verificar que EC2 corre esta version
-    needs: construir
-    # Solo despues de fusionar a main y si existe la variable EC2_URL del repositorio
-    if: github.event_name == 'push' && vars.EC2_URL != ''
-    runs-on: ubuntu-latest
-    steps:
-      - name: Esperar a que EC2 responda con este commit
+            ${{ env.IMAGEN }}:sha-${{ github.sha }}
+            ${{ env.IMAGEN }}:${{ steps.version.outputs.app }}-git-${{ github.sha }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ steps.version.outputs.app }}
+          cache-from: type=gha,scope=voltrix-main
+          cache-to: type=gha,scope=voltrix-main,mode=max
+      - name: Registrar el artefacto desplegable
         env:
-          EC2_URL: ${{ vars.EC2_URL }}
-          SHA: ${{ github.sha }}
+          DIGEST_PUBLICADO: ${{ steps.imagen.outputs.digest }}
+          VERSION: ${{ steps.version.outputs.app }}
         run: |
-          for i in $(seq 1 30); do
-            actual=$(curl -fsS --max-time 10 "$EC2_URL/" | grep -o '"commit":"[^"]*"' || true)
-            echo "Intento $i de 30: ${actual:-sin respuesta}"
-            if echo "$actual" | grep -q "$SHA"; then
-              echo "EC2 ya corre el commit $SHA"
-              exit 0
-            fi
-            sleep 20
-          done
-          echo "EC2 no se actualizo a tiempo. Revisa Watchtower en la instancia: sudo docker logs watchtower"
-          exit 1
+          [[ "$DIGEST_PUBLICADO" =~ ^sha256:[a-f0-9]{64}$ ]]
+          digest_amd64=$(docker buildx imagetools inspect --raw "$IMAGEN@$DIGEST_PUBLICADO" |
+            python3 -c '
+          import json, sys
+          document = json.load(sys.stdin)
+          if "manifests" in document:
+              matches = [m["digest"] for m in document["manifests"]
+                         if m.get("platform", {}).get("os") == "linux"
+                         and m.get("platform", {}).get("architecture") == "amd64"]
+              if len(matches) != 1:
+                  raise SystemExit("Se esperaba un manifiesto linux/amd64")
+              print(matches[0])
+          elif "config" in document:
+              print(sys.argv[1])
+          else:
+              raise SystemExit("Formato de manifiesto inesperado")
+          ' "$DIGEST_PUBLICADO")
+          [[ "$digest_amd64" =~ ^sha256:[a-f0-9]{64}$ ]]
+          {
+            printf '### Imagen candidata\n\n'
+            printf -- '- Versión: `%s`\n- Commit: `%s`\n' "$VERSION" "$GITHUB_SHA"
+            printf -- '- Digest publicado: `%s`\n' "$DIGEST_PUBLICADO"
+            printf -- '- Referencia linux/amd64 para Floci y EC2: `%s@%s`\n' "$IMAGEN" "$digest_amd64"
+          } | tee -a "$GITHUB_STEP_SUMMARY"

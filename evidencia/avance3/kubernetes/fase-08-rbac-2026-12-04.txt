@@ -1,0 +1,38 @@
+serviceaccount/observador-fase8 created
+serviceaccount/escalador-fase8 created
+role.rbac.authorization.k8s.io/observador-fase8 created
+role.rbac.authorization.k8s.io/escalador-fase8 created
+rolebinding.rbac.authorization.k8s.io/observador-fase8 created
+rolebinding.rbac.authorization.k8s.io/escalador-fase8 created
+yes
+yes
+yes
+yes
+no
+no
+no
+Warning: resource 'clusterrolebindings' is not namespace scoped in group 'rbac.authorization.k8s.io'
+
+no
+NAME                              READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/liquidacion-api   2/2     2            2           66s
+deployment.apps/liquidacion-db    1/1     1            1           81s
+
+NAME                                   READY   STATUS    RESTARTS   AGE
+pod/liquidacion-api-7f97446f97-cqrlp   1/1     Running   0          34s
+pod/liquidacion-api-7f97446f97-vp2gw   1/1     Running   0          66s
+pod/liquidacion-db-77b8dc4f6b-b8qmd    1/1     Running   0          81s
+2026-12-05 04:16:37.472 UTC [1] LOG:  database system is ready to accept connections
+Error from server (Forbidden): secrets "liquidacion-secret" is forbidden: User "system:serviceaccount:voltrix-equipo7-validacion:observador-fase8" cannot get resource "secrets" in API group "" in the namespace "voltrix-equipo7-validacion"
+ATTRIBUTE                                           VALUE
+Username                                            system:serviceaccount:voltrix-equipo7-validacion:observador-fase8
+UID                                                 4d30a52b-0994-4a6a-9a22-e3171cf79c0c
+Groups                                              [system:serviceaccounts system:serviceaccounts:voltrix-equipo7-validacion system:authenticated]
+Extra: authentication.kubernetes.io/credential-id   [JTI=09564ebd-8b61-415c-a8e4-12ff83ecf906]
+NAME                               READY   STATUS    RESTARTS   AGE
+liquidacion-api-7f97446f97-cqrlp   1/1     Running   0          42s
+liquidacion-api-7f97446f97-vp2gw   1/1     Running   0          74s
+liquidacion-db-77b8dc4f6b-b8qmd    1/1     Running   0          89s
+Error from server (Forbidden): secrets "liquidacion-secret" is forbidden: User "system:serviceaccount:voltrix-equipo7-validacion:observador-fase8" cannot get resource "secrets" in API group "" in the namespace "voltrix-equipo7-validacion"
+TOKEN8_OK
+RBAC8_OK

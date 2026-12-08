@@ -1,0 +1,47 @@
+
+$ docker exec floci-aws-eks-equipo7-liquidacion /bin/ctr --address /run/k3s/containerd/containerd.sock namespaces list
+NAME   LABELS
+k8s.io
+[salida 0]
+
+$ images
+REF                                                                                                                TYPE                                                      DIGEST                                                                  SIZE      PLATFORMS                                                                                              LABELS
+docker.io/library/postgres:16-alpine                                                                               application/vnd.oci.image.index.v1+json                   sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d 110.9 MiB linux/386,linux/amd64,linux/arm/v6,linux/arm/v7,linux/arm64/v8,linux/ppc64le,linux/riscv64,linux/s390x io.cri-containerd.image=managed
+docker.io/library/postgres@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d                 application/vnd.oci.image.index.v1+json                   sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d 110.9 MiB linux/386,linux/amd64,linux/arm/v6,linux/arm/v7,linux/arm64/v8,linux/ppc64le,linux/riscv64,linux/s390x io.cri-containerd.image=managed
+[salida 0]
+
+$ n exec liquidacion-db-77b8dc4f6b-msj7g -- sh -ec candidate=\$\(printf\ \"%s\"\ \"\$POSTGRES_PASSWORD\"\)\;\ PGPASSWORD=\"\$candidate\"\ psql\ -X\ -w\ -h\ liquidacion-db\ -U\ \"\$POSTGRES_USER\"\ -d\ \"\$POSTGRES_DB\"\ -v\ ON_ERROR_STOP=1\ -c\ \"SELECT\ current_database\(\)\,\ current_user\;\"
+ current_database | current_user
+------------------+--------------
+ liquidacion      | liquidacion
+(1 row)
+
+[salida 0]
+Normalizacion: se verifica igualdad exacta, se quita un LF y se actualiza solo DB_PASSWORD con control de resourceVersion.
+Secret y archivo privado coinciden exactamente y terminan sin LF. [salida 0]
+Prueba TCP con el valor exacto del archivo, ya verificado contra el Secret. La contraseña pasa por stdin.
+ current_database | current_user
+------------------+--------------
+ liquidacion      | liquidacion
+(1 row)
+
+[salida 0]
+
+$ n get deploy\,pod\,svc\,endpointslice
+NAME                             READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/liquidacion-db   1/1     1            1           19m
+
+NAME                                  READY   STATUS    RESTARTS   AGE
+pod/liquidacion-db-77b8dc4f6b-msj7g   1/1     Running   0          19m
+
+NAME                     TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
+service/liquidacion-db   ClusterIP   10.100.211.210   <none>        5432/TCP   19m
+
+NAME                                                  ADDRESSTYPE   PORTS   ENDPOINTS   AGE
+endpointslice.discovery.k8s.io/liquidacion-db-n6l29   IPv4          5432    10.42.0.4   19m
+[salida 0]
+
+$ n top pod liquidacion-db-77b8dc4f6b-msj7g --containers
+POD                               NAME       CPU(cores)   MEMORY(bytes)
+liquidacion-db-77b8dc4f6b-msj7g   postgres   7m           33Mi
+[salida 0]

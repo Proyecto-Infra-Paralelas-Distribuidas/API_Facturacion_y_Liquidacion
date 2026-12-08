@@ -1,0 +1,25 @@
+2026-12-04T21:25:21-05:00
+=== CLUSTERS ===
+{
+    "clusters": [
+        "equipo7-liquidacion"
+    ]
+}
+=== INFORMACION DEL CLUSTER ===
+{
+    "Nombre": "equipo7-liquidacion",
+    "Estado": "ACTIVE",
+    "Version": "1.29",
+    "Endpoint": "https://localhost:6500",
+    "ARN": "arn:aws:eks:us-east-1:000000000000:cluster/equipo7-liquidacion"
+}
+=== RECURSOS TERRAFORM ===
+aws_iam_role.cluster
+null_resource.cluster
+=== OUTPUTS ===
+cluster = "equipo7-liquidacion"
+=== CONTENEDORES FLOCI ===
+CONTAINER ID   IMAGE                COMMAND                  CREATED          STATUS                    PORTS                                         NAMES
+4b0a1cb33022   5e0707cfd123         "sh -c 'mount --make…"   10 minutes ago   Up 10 minutes             0.0.0.0:6500->6443/tcp, [::]:6500->6443/tcp   floci-aws-eks-equipo7-liquidacion
+51e90424c999   a3d8aaa63ed8         "/entrypoint.sh /etc…"   11 minutes ago   Up 11 minutes             127.0.0.1:5100->5000/tcp                      floci-aws-ecr-registry
+8ba5cd2f2a89   floci/floci:latest   "/usr/local/bin/dock…"   31 minutes ago   Up 31 minutes (healthy)   127.0.0.1:4566->4566/tcp                      floci

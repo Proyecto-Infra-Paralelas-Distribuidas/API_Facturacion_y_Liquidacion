@@ -1,0 +1,10 @@
+Validación integrada del commit f5804b597e258b3415fbf42a74fe29cf6fbdf844
+Comando: mvn -B verify con Java 21 y Docker local.
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.979 s -- in co.edu.univalle.voltrix.liquidacion.client.ClientesHttpTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in co.edu.univalle.voltrix.liquidacion.model.PeriodoTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 77.64 s -- in co.edu.univalle.voltrix.liquidacion.repository.InicializacionEsquemaConcurrenteTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.194 s -- in co.edu.univalle.voltrix.liquidacion.service.MotorLiquidacionTest
+[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  03:38 min
+[INFO] Finished at: 2026-12-08T20:28:48Z

@@ -1,0 +1,136 @@
+NAME                              RESTARTS   LAST    CODE
+liquidacion-api-dcd88dc88-wglgz   1          Error   1
+2026-12-05T03:10:38.554993399Z
+2026-12-05T03:10:38.555168031Z   .   ____          _            __ _ _
+2026-12-05T03:10:38.555182285Z  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+2026-12-05T03:10:38.555186530Z ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+2026-12-05T03:10:38.555190683Z  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+2026-12-05T03:10:38.555193983Z   '  |____| .__|_| |_|_| |_\__, | / / / /
+2026-12-05T03:10:38.555197358Z  =========|_|==============|___/=/_/_/_/
+2026-12-05T03:10:38.555200322Z
+2026-12-05T03:10:38.566442101Z  :: Spring Boot ::                (v3.3.5)
+2026-12-05T03:10:38.566481444Z
+2026-12-05T03:10:39.574490057Z 2026-12-05T03:10:39.570Z  INFO 1 --- [facturacion-liquidacion] [           main] c.e.u.voltrix.liquidacion.Application    : Starting Application v1.1.0 using Java 21.0.13.1 with PID 1 (/app/app.jar started by app in /app)
+2026-12-05T03:10:39.577125247Z 2026-12-05T03:10:39.576Z  INFO 1 --- [facturacion-liquidacion] [           main] c.e.u.voltrix.liquidacion.Application    : No active profile set, falling back to 1 default profile: "default"
+2026-12-05T03:10:50.657764609Z 2026-12-05T03:10:50.656Z  INFO 1 --- [facturacion-liquidacion] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-12-05T03:10:50.753948901Z 2026-12-05T03:10:50.753Z  INFO 1 --- [facturacion-liquidacion] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-05T03:10:50.754018594Z 2026-12-05T03:10:50.753Z  INFO 1 --- [facturacion-liquidacion] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-05T03:10:50.959911238Z 2026-12-05T03:10:50.959Z  INFO 1 --- [facturacion-liquidacion] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-05T03:10:50.962015734Z 2026-12-05T03:10:50.961Z  INFO 1 --- [facturacion-liquidacion] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 10582 ms
+2026-12-05T03:10:51.675569648Z 2026-12-05T03:10:51.670Z  INFO 1 --- [facturacion-liquidacion] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-05T03:10:53.373690404Z 2026-12-05T03:10:53.372Z  INFO 1 --- [facturacion-liquidacion] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@6f798482
+2026-12-05T03:10:53.377579505Z 2026-12-05T03:10:53.376Z  INFO 1 --- [facturacion-liquidacion] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-05T03:10:53.555791585Z 2026-12-05T03:10:53.554Z  WARN 1 --- [facturacion-liquidacion] [           main] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'liquidacionController' defined in URL [jar:nested:/app/app.jar/!BOOT-INF/classes/!/co/edu/univalle/voltrix/liquidacion/controller/LiquidacionController.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'liquidacionRepository' defined in URL [jar:nested:/app/app.jar/!BOOT-INF/classes/!/co/edu/univalle/voltrix/liquidacion/repository/LiquidacionRepository.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'dataSourceScriptDatabaseInitializer' defined in class path resource [org/springframework/boot/autoconfigure/sql/init/DataSourceInitializationConfiguration.class]: Failed to execute SQL script statement #1 of URL [jar:nested:/app/app.jar/!BOOT-INF/classes/!/schema.sql]: CREATE TABLE IF NOT EXISTS liquidacion ( id VARCHAR(64) PRIMARY KEY, periodo VARCHAR(7) NOT NULL, planta_id VARCHAR(64) NOT NULL, cliente_id VARCHAR(64), energia_entregada_kwh NUMERIC(14,2) NOT NULL, tarifa_por_kwh NUMERIC(14,2) NOT NULL, valor_energia NUMERIC(16,2) NOT NULL, costo_mantenimiento NUMERIC(16,2) NOT NULL, total NUMERIC(16,2) NOT NULL, moneda VARCHAR(3) NOT NULL DEFAULT 'COP', generado_en TIMESTAMPTZ NOT NULL DEFAULT now(), UNIQUE (periodo, planta_id) )
+2026-12-05T03:10:53.556452603Z 2026-12-05T03:10:53.555Z  INFO 1 --- [facturacion-liquidacion] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-05T03:10:53.750772653Z 2026-12-05T03:10:53.705Z  INFO 1 --- [facturacion-liquidacion] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-12-05T03:10:53.753229850Z 2026-12-05T03:10:53.752Z  INFO 1 --- [facturacion-liquidacion] [           main] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2026-12-05T03:10:53.775158011Z 2026-12-05T03:10:53.774Z  INFO 1 --- [facturacion-liquidacion] [           main] .s.b.a.l.ConditionEvaluationReportLogger :
+2026-12-05T03:10:53.775192749Z
+2026-12-05T03:10:53.775196895Z Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-12-05T03:10:54.062179853Z 2026-12-05T03:10:54.051Z ERROR 1 --- [facturacion-liquidacion] [           main] o.s.boot.SpringApplication               : Application run failed
+2026-12-05T03:10:54.062222050Z
+2026-12-05T03:10:54.062226593Z org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'liquidacionController' defined in URL [jar:nested:/app/app.jar/!BOOT-INF/classes/!/co/edu/univalle/voltrix/liquidacion/controller/LiquidacionController.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'liquidacionRepository' defined in URL [jar:nested:/app/app.jar/!BOOT-INF/classes/!/co/edu/univalle/voltrix/liquidacion/repository/LiquidacionRepository.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'dataSourceScriptDatabaseInitializer' defined in class path resource [org/springframework/boot/autoconfigure/sql/init/DataSourceInitializationConfiguration.class]: Failed to execute SQL script statement #1 of URL [jar:nested:/app/app.jar/!BOOT-INF/classes/!/schema.sql]: CREATE TABLE IF NOT EXISTS liquidacion ( id VARCHAR(64) PRIMARY KEY, periodo VARCHAR(7) NOT NULL, planta_id VARCHAR(64) NOT NULL, cliente_id VARCHAR(64), energia_entregada_kwh NUMERIC(14,2) NOT NULL, tarifa_por_kwh NUMERIC(14,2) NOT NULL, valor_energia NUMERIC(16,2) NOT NULL, costo_mantenimiento NUMERIC(16,2) NOT NULL, total NUMERIC(16,2) NOT NULL, moneda VARCHAR(3) NOT NULL DEFAULT 'COP', generado_en TIMESTAMPTZ NOT NULL DEFAULT now(), UNIQUE (periodo, planta_id) )
+2026-12-05T03:10:54.062229725Z 	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:795) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062232141Z 	at org.springframework.beans.factory.support.ConstructorResolver.autowireConstructor(ConstructorResolver.java:237) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062234924Z 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.autowireConstructor(AbstractAutowireCapableBeanFactory.java:1375) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062237079Z 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1212) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062240173Z 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:562) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062242681Z 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062266730Z 	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:337) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062269180Z 	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062272183Z 	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:335) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062274471Z 	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062276668Z 	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:975) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062278969Z 	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:971) ~[spring-context-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062281121Z 	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:625) ~[spring-context-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062283367Z 	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146) ~[spring-boot-3.3.5.jar!/:3.3.5]
+2026-12-05T03:10:54.062286138Z 	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754) ~[spring-boot-3.3.5.jar!/:3.3.5]
+2026-12-05T03:10:54.062288280Z 	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456) ~[spring-boot-3.3.5.jar!/:3.3.5]
+2026-12-05T03:10:54.062304562Z 	at org.springframework.boot.SpringApplication.run(SpringApplication.java:335) ~[spring-boot-3.3.5.jar!/:3.3.5]
+2026-12-05T03:10:54.062306929Z 	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1363) ~[spring-boot-3.3.5.jar!/:3.3.5]
+2026-12-05T03:10:54.062308777Z 	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1352) ~[spring-boot-3.3.5.jar!/:3.3.5]
+2026-12-05T03:10:54.062311342Z 	at co.edu.univalle.voltrix.liquidacion.Application.main(Application.java:10) ~[!/:1.1.0]
+2026-12-05T03:10:54.062313507Z 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source) ~[na:na]
+2026-12-05T03:10:54.062316776Z 	at java.base/java.lang.reflect.Method.invoke(Unknown Source) ~[na:na]
+2026-12-05T03:10:54.062318908Z 	at org.springframework.boot.loader.launch.Launcher.launch(Launcher.java:102) ~[app.jar:1.1.0]
+2026-12-05T03:10:54.062321180Z 	at org.springframework.boot.loader.launch.Launcher.launch(Launcher.java:64) ~[app.jar:1.1.0]
+2026-12-05T03:10:54.062324396Z 	at org.springframework.boot.loader.launch.JarLauncher.main(JarLauncher.java:40) ~[app.jar:1.1.0]
+2026-12-05T03:10:54.062329847Z Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'liquidacionRepository' defined in URL [jar:nested:/app/app.jar/!BOOT-INF/classes/!/co/edu/univalle/voltrix/liquidacion/repository/LiquidacionRepository.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'dataSourceScriptDatabaseInitializer' defined in class path resource [org/springframework/boot/autoconfigure/sql/init/DataSourceInitializationConfiguration.class]: Failed to execute SQL script statement #1 of URL [jar:nested:/app/app.jar/!BOOT-INF/classes/!/schema.sql]: CREATE TABLE IF NOT EXISTS liquidacion ( id VARCHAR(64) PRIMARY KEY, periodo VARCHAR(7) NOT NULL, planta_id VARCHAR(64) NOT NULL, cliente_id VARCHAR(64), energia_entregada_kwh NUMERIC(14,2) NOT NULL, tarifa_por_kwh NUMERIC(14,2) NOT NULL, valor_energia NUMERIC(16,2) NOT NULL, costo_mantenimiento NUMERIC(16,2) NOT NULL, total NUMERIC(16,2) NOT NULL, moneda VARCHAR(3) NOT NULL DEFAULT 'COP', generado_en TIMESTAMPTZ NOT NULL DEFAULT now(), UNIQUE (periodo, planta_id) )
+2026-12-05T03:10:54.062337466Z 	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:795) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062339893Z 	at org.springframework.beans.factory.support.ConstructorResolver.autowireConstructor(ConstructorResolver.java:237) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062342057Z 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.autowireConstructor(AbstractAutowireCapableBeanFactory.java:1375) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062344683Z 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1212) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062347083Z 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:562) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062349398Z 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062351448Z 	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:337) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062353799Z 	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062356271Z 	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:335) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062358693Z 	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062361026Z 	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062363232Z 	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1443) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062365352Z 	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1353) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062404711Z 	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:904) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062409069Z 	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:782) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062412154Z 	... 24 common frames omitted
+2026-12-05T03:10:54.062417049Z Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'dataSourceScriptDatabaseInitializer' defined in class path resource [org/springframework/boot/autoconfigure/sql/init/DataSourceInitializationConfiguration.class]: Failed to execute SQL script statement #1 of URL [jar:nested:/app/app.jar/!BOOT-INF/classes/!/schema.sql]: CREATE TABLE IF NOT EXISTS liquidacion ( id VARCHAR(64) PRIMARY KEY, periodo VARCHAR(7) NOT NULL, planta_id VARCHAR(64) NOT NULL, cliente_id VARCHAR(64), energia_entregada_kwh NUMERIC(14,2) NOT NULL, tarifa_por_kwh NUMERIC(14,2) NOT NULL, valor_energia NUMERIC(16,2) NOT NULL, costo_mantenimiento NUMERIC(16,2) NOT NULL, total NUMERIC(16,2) NOT NULL, moneda VARCHAR(3) NOT NULL DEFAULT 'COP', generado_en TIMESTAMPTZ NOT NULL DEFAULT now(), UNIQUE (periodo, planta_id) )
+2026-12-05T03:10:54.062425501Z 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1806) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062427641Z 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:600) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062429399Z 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062431341Z 	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:337) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062433378Z 	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062435523Z 	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:335) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062437692Z 	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062439655Z 	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:313) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062441798Z 	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062443856Z 	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062445909Z 	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1443) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062447662Z 	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1353) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062450416Z 	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:904) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062452428Z 	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:782) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062454413Z 	... 38 common frames omitted
+2026-12-05T03:10:54.062458361Z Caused by: org.springframework.jdbc.datasource.init.ScriptStatementFailedException: Failed to execute SQL script statement #1 of URL [jar:nested:/app/app.jar/!BOOT-INF/classes/!/schema.sql]: CREATE TABLE IF NOT EXISTS liquidacion ( id VARCHAR(64) PRIMARY KEY, periodo VARCHAR(7) NOT NULL, planta_id VARCHAR(64) NOT NULL, cliente_id VARCHAR(64), energia_entregada_kwh NUMERIC(14,2) NOT NULL, tarifa_por_kwh NUMERIC(14,2) NOT NULL, valor_energia NUMERIC(16,2) NOT NULL, costo_mantenimiento NUMERIC(16,2) NOT NULL, total NUMERIC(16,2) NOT NULL, moneda VARCHAR(3) NOT NULL DEFAULT 'COP', generado_en TIMESTAMPTZ NOT NULL DEFAULT now(), UNIQUE (periodo, planta_id) )
+2026-12-05T03:10:54.062498276Z 	at org.springframework.jdbc.datasource.init.ScriptUtils.executeSqlScript(ScriptUtils.java:282) ~[spring-jdbc-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062597930Z 	at org.springframework.jdbc.datasource.init.ResourceDatabasePopulator.populate(ResourceDatabasePopulator.java:254) ~[spring-jdbc-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062604977Z 	at org.springframework.jdbc.datasource.init.DatabasePopulatorUtils.execute(DatabasePopulatorUtils.java:54) ~[spring-jdbc-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062615375Z 	at org.springframework.boot.jdbc.init.DataSourceScriptDatabaseInitializer.runScripts(DataSourceScriptDatabaseInitializer.java:87) ~[spring-boot-3.3.5.jar!/:3.3.5]
+2026-12-05T03:10:54.062618148Z 	at org.springframework.boot.sql.init.AbstractScriptDatabaseInitializer.runScripts(AbstractScriptDatabaseInitializer.java:146) ~[spring-boot-3.3.5.jar!/:3.3.5]
+2026-12-05T03:10:54.062620299Z 	at org.springframework.boot.sql.init.AbstractScriptDatabaseInitializer.applyScripts(AbstractScriptDatabaseInitializer.java:108) ~[spring-boot-3.3.5.jar!/:3.3.5]
+2026-12-05T03:10:54.062622372Z 	at org.springframework.boot.sql.init.AbstractScriptDatabaseInitializer.applySchemaScripts(AbstractScriptDatabaseInitializer.java:98) ~[spring-boot-3.3.5.jar!/:3.3.5]
+2026-12-05T03:10:54.062624798Z 	at org.springframework.boot.sql.init.AbstractScriptDatabaseInitializer.initializeDatabase(AbstractScriptDatabaseInitializer.java:76) ~[spring-boot-3.3.5.jar!/:3.3.5]
+2026-12-05T03:10:54.062626848Z 	at org.springframework.boot.sql.init.AbstractScriptDatabaseInitializer.afterPropertiesSet(AbstractScriptDatabaseInitializer.java:66) ~[spring-boot-3.3.5.jar!/:3.3.5]
+2026-12-05T03:10:54.062629243Z 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1853) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062631507Z 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1802) ~[spring-beans-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062634088Z 	... 51 common frames omitted
+2026-12-05T03:10:54.062636867Z Caused by: org.postgresql.util.PSQLException: ERROR: duplicate key value violates unique constraint "pg_type_typname_nsp_index"
+2026-12-05T03:10:54.062639762Z   Detail: Key (typname, typnamespace)=(liquidacion, 2200) already exists.
+2026-12-05T03:10:54.062641816Z 	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2733) ~[postgresql-42.7.4.jar!/:42.7.4]
+2026-12-05T03:10:54.062643872Z 	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2420) ~[postgresql-42.7.4.jar!/:42.7.4]
+2026-12-05T03:10:54.062645913Z 	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:372) ~[postgresql-42.7.4.jar!/:42.7.4]
+2026-12-05T03:10:54.062648367Z 	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:517) ~[postgresql-42.7.4.jar!/:42.7.4]
+2026-12-05T03:10:54.062650543Z 	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:434) ~[postgresql-42.7.4.jar!/:42.7.4]
+2026-12-05T03:10:54.062652636Z 	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:356) ~[postgresql-42.7.4.jar!/:42.7.4]
+2026-12-05T03:10:54.062654665Z 	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:341) ~[postgresql-42.7.4.jar!/:42.7.4]
+2026-12-05T03:10:54.062656953Z 	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:317) ~[postgresql-42.7.4.jar!/:42.7.4]
+2026-12-05T03:10:54.062659148Z 	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:312) ~[postgresql-42.7.4.jar!/:42.7.4]
+2026-12-05T03:10:54.062661083Z 	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:94) ~[HikariCP-5.1.0.jar!/:na]
+2026-12-05T03:10:54.062663185Z 	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java) ~[HikariCP-5.1.0.jar!/:na]
+2026-12-05T03:10:54.062665324Z 	at org.springframework.jdbc.datasource.init.ScriptUtils.executeSqlScript(ScriptUtils.java:261) ~[spring-jdbc-6.1.14.jar!/:6.1.14]
+2026-12-05T03:10:54.062667436Z 	... 61 common frames omitted
+2026-12-05T03:10:54.062669520Z
+105s        Normal    Scheduled           pod/liquidacion-api-dcd88dc88-wglgz    Successfully assigned voltrix-equipo7/liquidacion-api-dcd88dc88-wglgz to i-dc685454325134758.ec2.internal
+106s        Normal    SuccessfulCreate    replicaset/liquidacion-api-dcd88dc88   Created pod: liquidacion-api-dcd88dc88-5zkdt
+106s        Normal    SuccessfulCreate    replicaset/liquidacion-api-dcd88dc88   Created pod: liquidacion-api-dcd88dc88-wglgz
+106s        Normal    ScalingReplicaSet   deployment/liquidacion-api             Scaled up replica set liquidacion-api-dcd88dc88 from 0 to 2
+105s        Normal    Scheduled           pod/liquidacion-api-dcd88dc88-5zkdt    Successfully assigned voltrix-equipo7/liquidacion-api-dcd88dc88-5zkdt to i-dc685454325134758.ec2.internal
+105s        Normal    Pulling             pod/liquidacion-api-dcd88dc88-5zkdt    Pulling image "ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion:1.1.0"
+105s        Normal    Pulling             pod/liquidacion-api-dcd88dc88-wglgz    Pulling image "ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion:1.1.0"
+81s         Normal    Created             pod/liquidacion-api-dcd88dc88-5zkdt    Created container: api
+81s         Normal    Pulled              pod/liquidacion-api-dcd88dc88-5zkdt    Successfully pulled image "ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion:1.1.0" in 24.081s (24.081s including waiting). Image size: 141990874 bytes.
+54s         Normal    Created             pod/liquidacion-api-dcd88dc88-wglgz    Created container: api
+81s         Normal    Pulled              pod/liquidacion-api-dcd88dc88-wglgz    Successfully pulled image "ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion:1.1.0" in 24.083s (24.083s including waiting). Image size: 141990874 bytes.
+80s         Normal    Started             pod/liquidacion-api-dcd88dc88-5zkdt    Started container api
+54s         Normal    Started             pod/liquidacion-api-dcd88dc88-wglgz    Started container api
+59s         Warning   Unhealthy           pod/liquidacion-api-dcd88dc88-5zkdt    Readiness probe failed: Get "http://10.42.0.5:8080/health": dial tcp 10.42.0.5:8080: connect: connection refused
+59s         Warning   Unhealthy           pod/liquidacion-api-dcd88dc88-wglgz    Readiness probe failed: Get "http://10.42.0.6:8080/health": dial tcp 10.42.0.6:8080: connect: connection refused
+55s         Normal    Pulled              pod/liquidacion-api-dcd88dc88-wglgz    Container image "ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion:1.1.0" already present on machine
+48s         Warning   Unhealthy           pod/liquidacion-api-dcd88dc88-5zkdt    Readiness probe failed: Get "http://10.42.0.5:8080/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)

@@ -1,0 +1,30 @@
+$ kubectl --context equipo7-floci -n voltrix-equipo7 apply -f k8s/api.yaml
+deployment.apps/liquidacion-api created
+service/liquidacion-api created
+$ kubectl rollout status deployment/liquidacion-api --timeout=150s
+Waiting for deployment "liquidacion-api" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "liquidacion-api" rollout to finish: 1 of 2 updated replicas are available...
+deployment "liquidacion-api" successfully rolled out
+rollout salida=0
+NAME                              READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                                                        SELECTOR
+deployment.apps/liquidacion-api   2/2     2            2           77s   api          ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion:1.1.0   app=liquidacion-api
+deployment.apps/liquidacion-db    1/1     1            1           26m   postgres     postgres:16-alpine                                                            app=liquidacion-db
+
+NAME                                  READY   STATUS    RESTARTS      AGE   IP          NODE                               NOMINATED NODE   READINESS GATES
+pod/liquidacion-api-dcd88dc88-5zkdt   1/1     Running   0             77s   10.42.0.5   i-dc685454325134758.ec2.internal   <none>           <none>
+pod/liquidacion-api-dcd88dc88-wglgz   1/1     Running   1 (26s ago)   77s   10.42.0.6   i-dc685454325134758.ec2.internal   <none>           <none>
+pod/liquidacion-db-77b8dc4f6b-msj7g   1/1     Running   0             26m   10.42.0.4   i-dc685454325134758.ec2.internal   <none>           <none>
+
+NAME                      TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/liquidacion-api   ClusterIP   10.100.39.255    <none>        8080/TCP   77s   app=liquidacion-api
+service/liquidacion-db    ClusterIP   10.100.211.210   <none>        5432/TCP   26m   app=liquidacion-db
+
+NAME                                                   ADDRESSTYPE   PORTS   ENDPOINTS             AGE
+endpointslice.discovery.k8s.io/liquidacion-api-8226t   IPv4          8080    10.42.0.5,10.42.0.6   77s
+endpointslice.discovery.k8s.io/liquidacion-db-n6l29    IPv4          5432    10.42.0.4             26m
+POD                               IMAGE                                                                                                                                           WAIT     RESTARTS   LAST
+liquidacion-api-dcd88dc88-5zkdt   ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion@sha256:59ad87085cedf007fd8e075cbefb4d11a3faa3327416da25dc63c9baa0635bd5   <none>   0          <none>
+liquidacion-api-dcd88dc88-wglgz   ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion@sha256:59ad87085cedf007fd8e075cbefb4d11a3faa3327416da25dc63c9baa0635bd5   <none>   1          Error
+NAME                    PODS                                                              READY
+liquidacion-api-8226t   liquidacion-api-dcd88dc88-5zkdt,liquidacion-api-dcd88dc88-wglgz   true,true
+No resources found in voltrix-equipo7 namespace.

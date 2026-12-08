@@ -1,0 +1,3 @@
+Archivos examinados: 89
+prueba-persistencia.txt: ausente
+health-navegador.png: ausente

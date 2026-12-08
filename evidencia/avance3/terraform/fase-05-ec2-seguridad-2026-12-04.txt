@@ -1,0 +1,12 @@
+OBSERVADO Ingress analizado solo contra TCP 22 y 8080
+OBSERVADO SSH consume ssh_cidr
+OBSERVADO PostgreSQL de Compose sin ports
+OBSERVADO Volumen pgdata
+OBSERVADO Límites 400m/256m/64m y política de reinicio
+OBSERVADO Swapfile y fstab
+OBSERVADO Riesgo: reemplazo por cambio de user data
+OBSERVADO Riesgo: contraseña interpolada y bootstrap con trazas
+OBSERVADO Riesgo: evidencia interpreta .env como shell
+OBSERVADO Riesgo: actualización todavía incluye URLs históricas
+OBSERVADO Ejemplo nuevo sin URLs externas
+Auditoría estática. No se ejecutaron las plantillas ni los scripts.

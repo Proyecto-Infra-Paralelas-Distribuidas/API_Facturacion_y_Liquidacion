@@ -2,12 +2,9 @@
 # Úsalo solo si los pods no pueden llegar a los EC2 de los otros equipos, para demostrar la generación
 # con 2 réplicas. NO es evidencia de consumo real (esa se hace en EC2).
 #
-# El código se monta desde un ConfigMap, así que no hace falta construir ni subir otra imagen:
-#   kubectl create configmap simulador-codigo --from-file=simulador/Simulador.java
-#   kubectl apply -f k8s/simulador.yaml
-#   En k8s/configmap.yaml cambia URL_REPORTES y URL_MANTENIMIENTO a "http://simulador:9090", y luego:
-#   kubectl apply -f k8s/configmap.yaml
-#   kubectl rollout restart deploy/liquidacion-api
+# El código se monta desde el ConfigMap simulador-codigo.
+# Véase k8s/README.md para el perfil opcional. Conservar las URLs vacías
+# en el manifiesto local k8s/configmap.yaml.
 apiVersion: apps/v1
 kind: Deployment
 metadata:

@@ -1,0 +1,8 @@
+Sintaxis OK: infra/ec2/actualizar.sh
+Sintaxis OK: infra/ec2/comun.sh
+Sintaxis OK: infra/ec2/evidencia.sh
+Sintaxis OK: infra/ec2/respaldo.sh
+Sintaxis OK: infra/ec2/user_data_consola.sh
+ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion@sha256:0b0f1bb712529a5b07a876e374a32f7489b86796c28e1c5f8b46c620029f98a4
+Error: La imagen debe fijarse a un digest del paquete GHCR del equipo.
+ESTATICO_OK

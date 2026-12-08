@@ -1,0 +1,8 @@
+Reconstrucción local con estado nuevo y respaldo comparado del estado anterior.
+Endpoint AWS emulado: http://localhost:4566.
+Clúster: equipo7-liquidacion-recon. Endpoint K3s local: https://localhost:6501.
+Plan: 2 to add, 0 to change, 0 to destroy.
+{'aws_iam_role.cluster': ['create'], 'null_resource.cluster': ['create']}
+Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
+cluster = "equipo7-liquidacion-recon"
+node/i-2ce50d423b4e3a0cb.ec2.internal condition met

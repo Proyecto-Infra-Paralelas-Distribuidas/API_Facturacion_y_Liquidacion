@@ -1,0 +1,55 @@
+avance-3-infraestructura
+2476dec
+ M .dockerignore
+ M .github/workflows/deploy.yml
+ M .gitignore
+ M README.md
+ M infra/ec2/main.tf
+ M infra/ec2/terraform.tfvars.example
+ M infra/floci-eks/.terraform.lock.hcl
+ M k8s/configmap.yaml
+ D k8s/secret.yaml
+ M k8s/simulador.yaml
+?? evidencia/
+?? k8s/README.md
+?? k8s/namespace.yaml
+?? k8s/secret.yaml.example
+?? scripts/
+ .dockerignore                       |  12 +--
+ .github/workflows/deploy.yml        | 164 ++++++++++++++++++++++--------------
+ .gitignore                          |  21 +++++
+ README.md                           |  45 ++--------
+ infra/ec2/main.tf                   |   6 +-
+ infra/ec2/terraform.tfvars.example  |  15 ++--
+ infra/floci-eks/.terraform.lock.hcl |   2 +
+ k8s/configmap.yaml                  |   4 +-
+ k8s/secret.yaml                     |  10 ---
+ k8s/simulador.yaml                  |   9 +-
+ 10 files changed, 155 insertions(+), 133 deletions(-)
+NAME                              READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                                                        SELECTOR
+deployment.apps/liquidacion-api   2/2     2            2           49m   api          ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion:1.1.0   app=liquidacion-api
+deployment.apps/liquidacion-db    1/1     1            1           74m   postgres     postgres:16-alpine                                                            app=liquidacion-db
+
+NAME                                  READY   STATUS    RESTARTS      AGE   IP          NODE                               NOMINATED NODE   READINESS GATES
+pod/liquidacion-api-dcd88dc88-sdblt   1/1     Running   0             29m   10.42.0.7   i-dc685454325134758.ec2.internal   <none>           <none>
+pod/liquidacion-api-dcd88dc88-wglgz   1/1     Running   1 (48m ago)   49m   10.42.0.6   i-dc685454325134758.ec2.internal   <none>           <none>
+pod/liquidacion-db-77b8dc4f6b-msj7g   1/1     Running   0             74m   10.42.0.4   i-dc685454325134758.ec2.internal   <none>           <none>
+
+NAME                      TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/liquidacion-api   ClusterIP   10.100.39.255    <none>        8080/TCP   49m   app=liquidacion-api
+service/liquidacion-db    ClusterIP   10.100.211.210   <none>        5432/TCP   74m   app=liquidacion-db
+
+NAME                                                   ADDRESSTYPE   PORTS   ENDPOINTS             AGE
+endpointslice.discovery.k8s.io/liquidacion-api-8226t   IPv4          8080    10.42.0.6,10.42.0.7   49m
+endpointslice.discovery.k8s.io/liquidacion-db-n6l29    IPv4          5432    10.42.0.4             74m
+POD                               UID                                    START                  RESTARTS   LAST
+liquidacion-api-dcd88dc88-sdblt   0877496d-ab06-4ba4-aa9c-29642222e442   2026-12-05T03:30:05Z   0          <none>
+liquidacion-api-dcd88dc88-wglgz   0e44e726-5e1f-43ea-98c0-ef2d0f6b916f   2026-12-05T03:10:04Z   1          Error
+liquidacion-db-77b8dc4f6b-msj7g   dbae5b31-8d1e-4519-86eb-d6fbe53aabbc   2026-12-05T02:45:09Z   0          <none>
+NAME                    PODS                                                              READY       SERVING     TERMINATING
+liquidacion-api-8226t   liquidacion-api-dcd88dc88-wglgz,liquidacion-api-dcd88dc88-sdblt   true,true   true,true   false,false
+pod/liquidacion-api-dcd88dc88-sdblt
+{"estado":"disponible","baseDatos":"ok","version":"1.1.0","tiempoActivoSeg":1764} HTTP=200
+pod/liquidacion-api-dcd88dc88-wglgz
+{"estado":"disponible","baseDatos":"ok","version":"1.1.0","tiempoActivoSeg":2916} HTTP=200
+FINAL_OK

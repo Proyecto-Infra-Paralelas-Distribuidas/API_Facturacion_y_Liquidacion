@@ -1,0 +1,117 @@
+
+$ env TZ=America/Bogota date -Iseconds
+2026-12-04T22:03:28-05:00
+[salida 0]
+
+$ pwd
+/mnt/c/Users/manue/Downloads/IPYD/API_Facturacion_y_Liquidacion
+[salida 0]
+
+$ uname -r
+6.6.87.2-microsoft-standard-WSL2
+[salida 0]
+
+$ git branch --show-current
+avance-3-infraestructura
+[salida 0]
+
+$ git rev-parse --short HEAD
+2476dec
+[salida 0]
+
+$ git --no-optional-locks status --short
+ M .gitignore
+ M infra/floci-eks/.terraform.lock.hcl
+?? evidencia/
+[salida 0]
+
+$ git diff --stat
+ .gitignore                          | 3 +++
+ infra/floci-eks/.terraform.lock.hcl | 2 ++
+ 2 files changed, 5 insertions(+)
+[salida 0]
+
+$ git diff --cached --stat
+[salida 0]
+
+$ git --version
+git version 2.43.0
+[salida 0]
+
+$ df -h . /
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             476G  429G   48G  91% /mnt/c
+/dev/sdf       1007G  2.8G  953G   1% /
+[salida 0]
+
+$ free -m
+               total        used        free      shared  buff/cache   available
+Mem:            7757        1644         181          29        6152        6112
+Swap:           2048           2        2045
+[salida 0]
+
+$ docker context show
+default
+[salida 0]
+
+$ docker version --format \{\{.Server.Version\}\}\ \{\{.Server.Os\}\}/\{\{.Server.Arch\}\}
+28.3.3 linux/amd64
+[salida 0]
+
+$ docker info --format \{\{.OperatingSystem\}\}
+Docker Desktop
+[salida 0]
+
+$ docker compose version
+Docker Compose version v2.39.2-desktop.1
+[salida 0]
+
+$ terraform version
+Terraform v1.17.3
+on linux_amd64
+
+[salida 0]
+
+$ aws --version
+aws-cli/2.43.3 Python/3.14.10 Linux/6.6.87.2-microsoft-standard-WSL2 exe/x86_64.ubuntu.24
+[salida 0]
+
+$ a sts get-caller-identity --query \[Account\,Arn\] --output text
+000000000000	arn:aws:iam::000000000000:user/equipo7-kubectl
+[salida 0]
+
+$ a eks describe-cluster --name equipo7-liquidacion --query cluster.\[status\,version\,endpoint\] --output text
+ACTIVE	1.29	https://localhost:6500
+[salida 0]
+
+$ docker ps --filter name=floci --format \{\{.Names\}\}\ \{\{.Status\}\}\ \{\{.Ports\}\}
+floci-aws-eks-equipo7-liquidacion Up 48 minutes 0.0.0.0:6500->6443/tcp, [::]:6500->6443/tcp
+floci-aws-ecr-registry Up 48 minutes 127.0.0.1:5100->5000/tcp
+floci Up About an hour (healthy) 127.0.0.1:4566->4566/tcp
+[salida 0]
+
+$ kubectl config current-context
+equipo7-floci
+[salida 0]
+
+$ k version
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+Server Version: v1.34.1+k3s1
+[salida 0]
+
+$ k get nodes
+NAME                               STATUS   ROLES           AGE   VERSION
+i-dc685454325134758.ec2.internal   Ready    control-plane   48m   v1.34.1+k3s1
+[salida 0]
+
+$ n get deploy\,pods\,svc
+NAME                             READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/liquidacion-db   1/1     1            1           18m
+
+NAME                                  READY   STATUS    RESTARTS   AGE
+pod/liquidacion-db-77b8dc4f6b-msj7g   1/1     Running   0          18m
+
+NAME                     TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
+service/liquidacion-db   ClusterIP   10.100.211.210   <none>        5432/TCP   18m
+[salida 0]

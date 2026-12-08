@@ -1,0 +1,25 @@
+=== VOLUMEN PERSISTENTE ===
+[
+    {
+        "CreatedAt": "2026-12-05T01:41:46Z",
+        "Driver": "local",
+        "Labels": {
+            "com.docker.compose.config-hash": "3623a5137e57f0b3519cad0804dc576009d2928383efb1b5cd0edceed26499b3",
+            "com.docker.compose.project": "api_facturacion_y_liquidacion",
+            "com.docker.compose.version": "2.39.2",
+            "com.docker.compose.volume": "pgdata"
+        },
+        "Mountpoint": "/var/lib/docker/volumes/api_facturacion_y_liquidacion_pgdata/_data",
+        "Name": "api_facturacion_y_liquidacion_pgdata",
+        "Options": null,
+        "Scope": "local"
+    }
+]
+=== PUNTO DE MONTAJE ===
+[{"Type":"volume","Name":"api_facturacion_y_liquidacion_pgdata","Source":"/var/lib/docker/volumes/api_facturacion_y_liquidacion_pgdata/_data","Destination":"/var/lib/postgresql/data","Driver":"local","Mode":"rw","RW":true,"Propagation":""}]
+=== TABLAS EXISTENTES ===
+             List of relations
+ Schema |    Name     | Type  |    Owner
+--------+-------------+-------+-------------
+ public | liquidacion | table | liquidacion
+(1 row)
