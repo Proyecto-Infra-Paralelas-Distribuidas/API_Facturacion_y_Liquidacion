@@ -16,8 +16,10 @@
   <version>1.2.0</version>
   <name>Voltrix · Facturación y Liquidación (Equipo 7)</name>
 
-  <properties>
+    <properties>
     <java.version>21</java.version>
+    <!-- Docker Engine 29 exige la API 1.44; Testcontainers < 1.21.4 se salta las pruebas -->
+    <testcontainers.version>1.21.4</testcontainers.version>
   </properties>
 
   <dependencies>

@@ -17,6 +17,8 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.ConfigurableApplicationContext;
@@ -61,6 +63,31 @@ class InicializacionEsquemaConcurrenteTest {
             );
             CREATE INDEX IF NOT EXISTS idx_liquidacion_periodo ON liquidacion (periodo, planta_id);
             """;
+
+    /**
+     * En Kubernetes cada réplica es una JVM distinta. Aquí las réplicas comparten una sola JVM, y el sistema de
+     * logs de Spring Boot (Logback) es global: si varios contextos lo reconfiguran a la vez lanza
+     * ConcurrentModificationException. Eso no tiene que ver con la base de datos, así que en esta prueba Spring
+     * no reconfigura los logs (Logback se inicializa una sola vez, por su cuenta). El arranque de Hikari y
+     * Flyway, que es lo que se prueba, no cambia.
+     */
+    private static final String PROPIEDAD_LOGS = "org.springframework.boot.logging.LoggingSystem";
+    private static String logsAnterior;
+
+    @BeforeAll
+    static void desactivarReconfiguracionDeLogs() {
+        logsAnterior = System.getProperty(PROPIEDAD_LOGS);
+        System.setProperty(PROPIEDAD_LOGS, "none");
+    }
+
+    @AfterAll
+    static void restaurarLogs() {
+        if (logsAnterior == null) {
+            System.clearProperty(PROPIEDAD_LOGS);
+        } else {
+            System.setProperty(PROPIEDAD_LOGS, logsAnterior);
+        }
+    }
 
     @Test
     void variasReplicasSimultaneasSobreBaseVaciaCreanElEsquemaUnaSolaVez() throws Exception {
@@ -122,15 +149,16 @@ class InicializacionEsquemaConcurrenteTest {
             for (int i = 0; i < REPLICAS; i++) {
                 replicas.add(hilos.submit(() -> {
                     salida.await();
+                    // Se pasan como argumentos de línea de comandos (igual que en el contenedor) porque tienen
+                    // prioridad sobre application.properties. Con .properties(...) serían "propiedades por
+                    // defecto" y application.properties las taparía (DB_URL -> localhost:5432).
                     return new SpringApplicationBuilder(Application.class)
-                            .properties(
-                                    "server.port=0",
-                                    "spring.datasource.url=" + urlJdbc(base),
-                                    "spring.datasource.username=" + POSTGRES.getUsername(),
-                                    "spring.datasource.password=" + POSTGRES.getPassword(),
-                                    "app.url-reportes=",
-                                    "app.url-mantenimiento=")
-                            .run();
+                            .run("--server.port=0",
+                                    "--spring.datasource.url=" + urlJdbc(base),
+                                    "--spring.datasource.username=" + POSTGRES.getUsername(),
+                                    "--spring.datasource.password=" + POSTGRES.getPassword(),
+                                    "--app.url-reportes=",
+                                    "--app.url-mantenimiento=");
                 }));
             }
             salida.countDown();   // todas las réplicas arrancan en el mismo instante
@@ -144,13 +172,21 @@ class InicializacionEsquemaConcurrenteTest {
             }
             if (!errores.isEmpty()) {
                 AssertionError fallo = new AssertionError(errores.size() + " de " + REPLICAS
-                        + " réplicas no arrancaron sobre la base " + base);
+                        + " réplicas no arrancaron sobre la base " + base + ". Causa: " + causaRaiz(errores.get(0)));
                 errores.forEach(fallo::addSuppressed);
                 throw fallo;
             }
         } finally {
             hilos.shutdownNow();
         }
+    }
+
+    private static String causaRaiz(Throwable e) {
+        Throwable raiz = e;
+        while (raiz.getCause() != null && raiz.getCause() != raiz) {
+            raiz = raiz.getCause();
+        }
+        return raiz.getClass().getSimpleName() + ": " + raiz.getMessage();
     }
 
     private static String crearBase(String nombre) throws SQLException {
