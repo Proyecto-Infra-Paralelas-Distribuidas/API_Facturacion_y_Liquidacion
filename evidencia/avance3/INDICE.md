@@ -1,6 +1,13 @@
 # Índice de evidencias del avance 3
 
-Los registros son locales o emulados. ec2/ contiene preparación local y pruebas aisladas. Los archivos de simulador documentan datos ficticios.
+Los registros de infraestructura son locales o emulados. La integración real con los equipos 4 y 6 corresponde a las pruebas reportadas por Steven. La prueba desde nuestra EC2 y los registros de los proveedores están pendientes.
+
+## Validación final
+
+- [Pruebas funcionales de API](backend/pruebas-api.txt) · [Integración de Steven con Eq 4 y Eq 6](backend/integracion-eq4-eq6.txt)
+- [Benchmark definitivo](../../benchmark/resultados/20261208-203614/resumen.md) · [Mediciones](../../benchmark/resultados/20261208-203614/mediciones.csv)
+- [Reconstrucción de Floci](terraform/integracion-final-reconstruccion.txt) · [Maven 22/22](cicd/integracion-final-maven.txt) · [Despliegue, salud, Flyway y memoria](kubernetes/integracion-final-floci.txt)
+
 
 ## cicd
 

@@ -1,0 +1,25 @@
+Validación integrada del commit f5804b597e258b3415fbf42a74fe29cf6fbdf844
+Destino: equipo7-liquidacion-recon, namespace voltrix-equipo7.
+Imagen local linux/amd64. Digest de manifiesto: sha256:9e08add4164b4ea3098d04dc32e0b807526bf8875691c63ac1b23b7cf6bc7118.
+deployment.apps/liquidacion-api   2/2     2            2           12m
+deployment.apps/liquidacion-db    1/1     1            1           12m
+Dependencias externas desactivadas
+pod/liquidacion-api-7ff547d4d5-jpsjn
+{"estado":"disponible","baseDatos":"ok","version":"1.2.0","tiempoActivoSeg":65}
+200
+1.2.0 f5804b597e258b3415fbf42a74fe29cf6fbdf844
+pod/liquidacion-api-7ff547d4d5-zcst5
+{"estado":"disponible","baseDatos":"ok","version":"1.2.0","tiempoActivoSeg":46}
+200
+1.2.0 f5804b597e258b3415fbf42a74fe29cf6fbdf844
+Historial Flyway: 1|t
+liquidacion-api-7ff547d4d5-jpsjn imagen=sha256:0deaf9a311d6efcbbd89e355484e89f347f9661b700baa58352a1883e43f8b29 limite=400Mi reinicios=0 OOMKilled=False
+liquidacion-api-7ff547d4d5-zcst5 imagen=sha256:0deaf9a311d6efcbbd89e355484e89f347f9661b700baa58352a1883e43f8b29 limite=400Mi reinicios=0 OOMKilled=False
+liquidacion-db-77b8dc4f6b-bw4rb imagen=sha256:a3c40a6a77a9a545ed6d766860c45f82ab8bc254148266e56c4139f91beec635 limite=256Mi reinicios=0 OOMKilled=False
+liquidacion-api-7ff547d4d5-jpsjn   13m          169Mi
+liquidacion-api-7ff547d4d5-zcst5   13m          153Mi
+liquidacion-db-77b8dc4f6b-bw4rb    9m           42Mi
+2026-12-08T20:32:35.281Z  INFO 1 --- [facturacion-liquidacion] [           main] c.e.u.v.l.config.MigracionConfig         : Bloqueo de migración obtenido en 1 ms
+2026-12-08T20:32:35.559Z  INFO 1 --- [facturacion-liquidacion] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-12-08T20:32:58.569Z  INFO 1 --- [facturacion-liquidacion] [           main] c.e.u.v.l.config.MigracionConfig         : Bloqueo de migración obtenido en 2 ms
+2026-12-08T20:32:58.910Z  INFO 1 --- [facturacion-liquidacion] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.

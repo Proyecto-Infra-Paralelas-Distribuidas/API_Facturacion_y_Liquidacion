@@ -1,24 +1,24 @@
 # Despliegue local en Floci
 
-Ejecutar desde Ubuntu WSL2 con Bash, Python 3, OpenSSL, AWS CLI y kubectl. El clúster `equipo7-liquidacion` debe estar activo en Floci y tener un nodo amd64. El script espera un kubeconfig en `~/.config/voltrix-floci/kubeconfig` con contexto activo `equipo7-floci` y la identidad emulada en `~/.config/voltrix-floci/credenciales.json`. Comprueba el endpoint de Kubernetes, el endpoint explícito de STS/EKS local y la identidad `equipo7-kubectl`. Los manifiestos de aplicación pueden reutilizarse. El script siempre selecciona el namespace `voltrix-equipo7` y aplica su manifiesto declarativo.
+Desde Ubuntu WSL2, usar Bash, Python 3, OpenSSL, AWS CLI y kubectl. Para el clúster reconstruido `equipo7-liquidacion-recon`, indicar el directorio privado con su `kubeconfig` y `credenciales.json`. El script comprueba contexto, endpoint local, identidad IAM y nodo amd64. El perfil `original` sigue disponible para el clúster anterior si se recupera.
+
+Tomar del resumen de CI en `main` la referencia completa al **manifiesto linux/amd64** publicado en GHCR y usarla también en EC2. Con `DIGEST_GHCR` y `DIRECTORIO_PRIVADO_RECON` ya definidos:
 
 ```bash
+export FLOCI_PROFILE=recon FLOCI_ACCESS_DIR="$DIRECTORIO_PRIVADO_RECON"
+export API_IMAGE="$DIGEST_GHCR"
 bash scripts/desplegar-kubernetes.sh --dry-run
-# Con autorización para aplicar sobre ese clúster:
+# Aplicar únicamente en una ventana autorizada.
 bash scripts/desplegar-kubernetes.sh --apply-local
 ```
 
-El modo por defecto es dry-run. Con un namespace ya existente valida por servidor. Para uno nuevo, el namespace se valida por servidor y sus objetos por cliente, porque el dry-run no lo crea. El modo de aplicación espera PostgreSQL, Service y EndpointSlice antes del arranque de la API, verifica dos réplicas listas y muestra el comando de port-forward limitado a localhost para consultar `/health`.
+El script usa el namespace `voltrix-equipo7`, espera PostgreSQL y verifica dos réplicas API disponibles. El dry-run valida por servidor y, si aún no existe el namespace, valida sus objetos por cliente. Si GHCR requiere autenticación de lectura, provisionarla previamente de forma privada en el namespace.
 
 ### Configuraciones
 
-| Perfil | Selección |
-|---|---|
-| Local aislado | El script aplica `k8s/configmap.yaml` y exige `URL_REPORTES` y `URL_MANTENIMIENTO` vacías. |
-| Integración real | En un despliegue autorizado, editar exclusivamente esas dos claves del ConfigMap activo con `kubectl --context CONTEXTO_AUTORIZADO -n voltrix-equipo7 edit configmap liquidacion-config`. Usar las URLs confirmadas en la coordinación del equipo. Validar el destino y reiniciar solo la API para que lea sus variables nuevas. |
-| Simulador | Tras autorización explícita, crear el ConfigMap `simulador-codigo` a partir de `simulador/Simulador.java`, aplicar `k8s/simulador.yaml` y esperar su disponibilidad. Cambiar ambas claves del ConfigMap a `http://simulador:9090` y hacer rollout de la API. Usar un periodo sin datos o una base aislada. |
-
-Para volver al perfil local autorizado, aplicar solo `k8s/configmap.yaml` en el contexto y namespace correctos, hacer rollout de la API, verificar las dos variables vacías y consultar `/health`. El simulador es una prueba funcional local. La integración real requiere evidencia de los equipos 4 y 6.
+- **Local aislado.** El script renderiza ambas URLs vacías a partir de `k8s/configmap.yaml`. Usar esta ruta para la operación local y comprobar `/health` y `GET /` por pod.
+- **Integración real autorizada.** Aplicar `k8s/configmap.yaml` directamente solo en el contexto, namespace y ventana acordados. Contiene Reportes `http://3.139.135.2:8080` y Mantenimiento `http://54.196.217.78:8080`. Reiniciar únicamente el Deployment de la API para que lea las variables.
+- **Simulador.** Aplicar `k8s/simulador.yaml` tras crear el ConfigMap `simulador-codigo`. Cambiar temporalmente las dos URLs a `http://simulador:9090`. Para recuperar el perfil aislado, ejecutar el script y reiniciar la API si el Deployment quedó con el mismo template.
 
 ### Secret de PostgreSQL
 
@@ -26,9 +26,7 @@ Para volver al perfil local autorizado, aplicar solo `k8s/configmap.yaml` en el 
 
 ### Imagen de la API y arranque
 
-La referencia del manifiesto base es `1.1.0`. El script renderiza un único manifiesto con el digest amd64 verificado para `2476dec` y conserva `IfNotPresent`. Para una entrega posterior, confirmar el commit con Persona 1, resolver en GHCR el digest de plataforma de la etiqueta asociada, probarlo y ejecutar el script con `API_IMAGE` en formato `ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion@sha256:DIGEST`. Verificar luego el imageID, la versión y el commit de `GET /`. El digest fijado hoy es de referencia y queda pendiente de coordinación para entrega.
-
-En una instalación nueva el script espera el arranque de una sola réplica con salud antes de solicitar dos. También espera esa primera réplica si se reintenta después de un arranque incompleto. Así evita iniciar simultáneamente dos inicializadores sobre una base nueva por esta ruta. La carrera del esquema continúa abierta si se arrancan dos réplicas simultáneas contra una base vacía. La aplicación de este procedimiento y su arranque completo siguen pendientes.
+El script exige `API_IMAGE` por digest, sustituye la imagen del manifiesto base y conserva `IfNotPresent`. Verificar `imageID`, versión 1.2.0 y SHA con `GET /`. Flyway coordina el arranque de las réplicas mediante el bloqueo de PostgreSQL y conserva el historial de migraciones.
 
 ### Almacenamiento
 

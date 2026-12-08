@@ -18,19 +18,34 @@ for tool in kubectl aws python3 openssl awk tr grep; do
   command -v "$tool" >/dev/null || fail "Falta $tool."
 done
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
-export KUBECONFIG="$HOME/.config/voltrix-floci/kubeconfig"
-credentials="$HOME/.config/voltrix-floci/credenciales.json"
+case "${FLOCI_PROFILE:-original}" in
+  original)
+    access_dir="$HOME/.config/voltrix-floci"
+    context=equipo7-floci
+    cluster=equipo7-liquidacion
+    expected_server=https://localhost:6500
+    iam_user=equipo7-kubectl
+    ;;
+  recon)
+    access_dir="${FLOCI_ACCESS_DIR:?Indica el directorio privado del clúster reconstruido}"
+    context=equipo7-floci-recon
+    cluster=equipo7-liquidacion-recon
+    expected_server=https://localhost:6501
+    iam_user=equipo7-kubectl-recon
+    ;;
+  *) fail 'FLOCI_PROFILE debe ser original o recon.' ;;
+esac
+export KUBECONFIG="$access_dir/kubeconfig"
+credentials="$access_dir/credenciales.json"
 [[ -r "$KUBECONFIG" && -r "$credentials" ]] || fail 'Falta el kubeconfig o la identidad emulada de Floci.'
-context=equipo7-floci
 namespace=voltrix-equipo7
 if [[ -n "${VALIDATION_NAMESPACE:-}" ]]; then
   [[ "$VALIDATION_NAMESPACE" = voltrix-equipo7-validacion ]] || fail 'Namespace de validación no autorizado.'
   namespace=$VALIDATION_NAMESPACE
 fi
 endpoint=http://localhost:4566
-expected_server=https://localhost:6500
 repository=ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion
-image="${API_IMAGE:-$repository@sha256:0b0f1bb712529a5b07a876e374a32f7489b86796c28e1c5f8b46c620029f98a4}"
+image="${API_IMAGE:?Indica el digest linux/amd64 publicado en GHCR}"
 [[ "$image" == "$repository"@sha256:* && "${image##*@sha256:}" =~ ^[a-f0-9]{64}$ ]] ||
   fail 'API_IMAGE debe ser un digest sha256 del repositorio GHCR del equipo.'
 
@@ -47,9 +62,9 @@ n() { k --namespace "$namespace" "$@"; }
 # Validar el destino antes de disparar la autenticación del kubeconfig.
 [[ "$(k config view --minify -o jsonpath='{.clusters[0].cluster.server}')" == "$expected_server" ]] ||
   fail 'El kubeconfig no apunta al Kubernetes local esperado.'
-[[ "$(aws --endpoint-url "$endpoint" --cli-connect-timeout 5 --cli-read-timeout 10 sts get-caller-identity --query Arn --output text)" == arn:aws:iam::000000000000:user/equipo7-kubectl ]] ||
+[[ "$(aws --endpoint-url "$endpoint" --cli-connect-timeout 5 --cli-read-timeout 10 sts get-caller-identity --query Arn --output text)" == "arn:aws:iam::000000000000:user/$iam_user" ]] ||
   fail 'Identidad IAM emulada inesperada.'
-[[ "$(aws --endpoint-url "$endpoint" --cli-connect-timeout 5 --cli-read-timeout 10 eks describe-cluster --name equipo7-liquidacion --query 'cluster.[status,endpoint]' --output text)" == "$(printf 'ACTIVE\t%s' "$expected_server")" ]] ||
+[[ "$(aws --endpoint-url "$endpoint" --cli-connect-timeout 5 --cli-read-timeout 10 eks describe-cluster --name "$cluster" --query 'cluster.[status,endpoint]' --output text)" == "$(printf 'ACTIVE\t%s' "$expected_server")" ]] ||
   fail 'El clúster emulado no está activo en el endpoint esperado.'
 k wait --for=condition=Ready nodes --all --timeout=15s
 [[ "$(k get nodes -o jsonpath='{.items[*].status.nodeInfo.architecture}')" == amd64 ]] ||
@@ -70,10 +85,16 @@ flags=()
 if [[ "$mode" == dry ]]; then
   flags=(--dry-run=server)
 fi
-for key in URL_REPORTES URL_MANTENIMIENTO; do
-  [[ "$(grep -cE "^  $key:" k8s/configmap.yaml)" == 1 ]] &&
-    grep -Fqx "  $key: "'""' k8s/configmap.yaml || fail "$key debe estar vacía en el perfil local."
-done
+# Nunca aplicar al perfil local las URLs de integración del manifiesto fuente.
+render_configmap() {
+  awk '
+    /^  URL_REPORTES:/ { $0="  URL_REPORTES: \"\""; reportes++ }
+    /^  URL_MANTENIMIENTO:/ { $0="  URL_MANTENIMIENTO: \"\""; mantenimiento++ }
+    { print }
+    END { if (reportes!=1 || mantenimiento!=1) exit 1 }
+  ' k8s/configmap.yaml
+}
+configmap=$(render_configmap) || fail 'Faltan claves únicas de dependencias en el ConfigMap.'
 printf 'Perfil local aislado. Imagen API: %s\n' "$image"
 if [[ "$namespace" = voltrix-equipo7-validacion ]]; then
   if [[ -n "$namespace_resource" ]]; then
@@ -87,7 +108,7 @@ else
 fi
 
 if [[ "$mode" == dry && -z "$namespace_resource" ]]; then
-  n apply --dry-run=client -f k8s/configmap.yaml -f k8s/db.yaml
+  n apply --dry-run=client -f - -f k8s/db.yaml <<< "$configmap"
   render_api 2 | n apply --dry-run=client -f -
   printf 'Namespace ausente. Los objetos namespaced solo se validaron en cliente.\n'
   exit 0
@@ -116,7 +137,7 @@ db_existing=$(n get deploy liquidacion-db --ignore-not-found -o name)
 api_existing=$(n get deploy liquidacion-api --ignore-not-found -o name)
 [[ -z "$api_existing" || -n "$db_existing" ]] ||
   fail 'Existe una API pero falta PostgreSQL. Revise el estado antes de continuar.'
-n apply "${flags[@]}" -f k8s/configmap.yaml -f k8s/db.yaml
+n apply "${flags[@]}" -f - -f k8s/db.yaml <<< "$configmap"
 if [[ "$mode" == dry ]]; then
   render_api 2 | n apply "${flags[@]}" -f -
   if [[ -z "$api_existing" ]]; then

@@ -1,4 +1,4 @@
-# Facturación y Liquidación — Equipo 7 (Avance 2)
+# Facturación y Liquidación — Equipo 7 (Avance 3)
 
 ## Estado de la entrega local
 
@@ -7,16 +7,16 @@
 | Arquitectura y configuración | API Spring Boot → PostgreSQL por la red de Compose o por Service de Kubernetes. Reportes y Mantenimiento se configuran como dependencias HTTP externas. El perfil aislado mantiene sus URLs vacías. |
 | Kubernetes y Floci | [Guía, despliegue y validación temporal](k8s/README.md). |
 | Terraform e IAM/RBAC | [Revisión IaC e IAM](evidencia/avance3/informes-codex/05-revision-terraform.md). Diagnóstico reproducible con `bash scripts/verificar-floci.sh` sobre el emulador existente. |
-| Respaldo, recuperación y EC2 | [Runbook EC2](infra/ec2/README.md). EC2 real y consumo entre equipos siguen pendientes de acceso. |
+| Respaldo, recuperación y EC2 | [Runbook EC2](infra/ec2/README.md). Thomas habilitó el acceso. La prueba desde nuestra EC2 sigue pendiente. |
 | CI y pruebas | Maven, build y smoke test local en [fase 6](evidencia/avance3/informes-codex/06-revision-cicd.md). La publicación definitiva requiere coordinación. |
 | Persistencia, seguridad y evidencias | [Cierre local y matriz académica](evidencia/avance3/informes-codex/08-revision-final-local.md) · [Índice](evidencia/avance3/INDICE.md). |
 
 
 API en Java 21, Spring Boot 3 y PostgreSQL que cumple el contrato `openapi.yaml` (v1.1.0).
 
-**Qué hace en el Avance 2:** `POST /liquidaciones/generar` consulta a **Reportes de Generación (Eq 4)** la energía entregada por planta y a **Mantenimiento Predictivo (Eq 6)** el costo de las órdenes completadas, calcula `total = energía × tarifa − costo` por planta, combina los resultados en el total consolidado y los guarda. Tiene un modo **secuencial** (línea base) y un modo **paralelo** (descomposición de tareas: una tarea por planta en un pool fijo de hilos).
+**Qué hace:** `POST /liquidaciones/generar` consulta a **Reportes de Generación (Eq 4)** la energía entregada por planta y a **Mantenimiento Predictivo (Eq 6)** el costo de las órdenes completadas, calcula `total = energía × tarifa − costo` por planta, combina los resultados en el total consolidado y los guarda. Tiene un modo **secuencial** (línea base) y un modo **paralelo** (descomposición de tareas: una tarea por planta en un pool fijo de hilos).
 
-> **Estado de la verificación:** el cálculo, los clientes HTTP, el simulador y el benchmark se compilaron y probaron (19 pruebas). La parte de Spring (controlador, repositorio y configuración) se revisó compilándola contra versiones mínimas de las clases de Spring, porque el entorno donde se escribió no tenía acceso a Maven Central. Ejecuta `mvn verify` una vez antes de construir la imagen.
+La aplicación es **1.2.0** y el contrato OpenAPI conserva intencionalmente la versión **1.1.0**. En la integración validada, `mvn verify` aprobó **22 pruebas**, sin fallos ni omisiones. Flyway ejecuta migraciones versionadas. `MigracionConfig` mantiene un bloqueo de sesión de PostgreSQL alrededor de `migrate()` para coordinar la creación del historial, la línea base y las migraciones durante el arranque concurrente. [Evidencia Maven](evidencia/avance3/cicd/integracion-final-maven.txt)
 
 ## Cómo funciona la técnica de paralelismo
 
@@ -81,7 +81,9 @@ Errores con el esquema común. **502 `DEPENDENCIA_FALLIDA`** si Eq 4 o Eq 6 fall
 | `TIMEOUT_DEPENDENCIAS_MS` | Tiempo máximo de cada llamada a Eq 4 / Eq 6 | 5000 |
 | `MAX_CONCURRENT_JOBS` | Generaciones simultáneas antes de responder 429 | 2 |
 
-Las URL vigentes están en la hoja **Coordinacion_Voltrix**. En la hoja, la URL de Eq 4 dice `:808`, pero su `/health` está en `:8080`. La de Eq 6 muestra `54.196.217.78`, pero el enlace apunta a `3.90.78.199`: hay que confirmar con el Equipo 6.
+URLs base confirmadas: Reportes (Eq 4), `http://3.139.135.2:8080`, y Mantenimiento (Eq 6), `http://54.196.217.78:8080`. El ejemplo de entorno las documenta con el perfil aislado activo. Completar las variables del `.env` privado solo en una ventana de integración acordada.
+
+Steven reportó una integración real para el periodo `2026-11`: **3 plantas y 34 135 387 COP** tanto en modo secuencial como paralelo. La prueba desde nuestra EC2 y la correlación con registros de los proveedores siguen pendientes. [Integración de Steven](evidencia/avance3/backend/integracion-eq4-eq6.txt)
 
 ## 1. Probar en local
 
@@ -111,9 +113,12 @@ mvn verify
 
 - `MotorLiquidacionTest`: fórmula con los valores del contrato, mismo resultado en secuencial y paralelo con 2 a 64 workers, uso real de varios hilos y menor tiempo, plantas sin datos y propagación del 502.
 - `ClientesHttpTest`: los clientes contra un servidor HTTP local con el JSON de los contratos de Eq 4 y Eq 6 (parámetros, cabecera `X-Equipo-Consumidor`, paginación, granularidad `dia` de respaldo, reintento de 429, 503 → 502).
+- `InicializacionEsquemaConcurrenteTest`: tres escenarios con PostgreSQL 16 mediante Testcontainers (base vacía, reinicio y base legada).
 - `PeriodoTest`: rangos de fechas, incluidos diciembre y febrero bisiesto.
 
 ## 3. Benchmark local (evidencia de paralelismo)
+
+El benchmark definitivo procesó **80 plantas** en **65 ejecuciones** equivalentes (15 de calentamiento y 50 medidas). El speedup de mediana fue **1,98× / 3,90× / 7,56× / 13,08×** con 2/4/8/16 workers. [Resumen](benchmark/resultados/20261208-203614/resumen.md) · [Mediciones](benchmark/resultados/20261208-203614/mediciones.csv) · [Pruebas de API](evidencia/avance3/backend/pruebas-api.txt)
 
 El curso exige medir en local, no en EC2. El simulador da datos deterministas y una latencia fija, así que el docente puede reproducir la medición.
 
@@ -144,14 +149,7 @@ Consultar el [runbook de actualización de EC2](infra/ec2/README.md) para el acc
 
 ## 6. Clúster en Floci EKS (2 réplicas)
 
-Se parte del clúster emulado `equipo7-liquidacion`, un nodo amd64, el contexto `equipo7-floci` y los archivos locales de autenticación descritos en [la guía Kubernetes](k8s/README.md). La validación usa el perfil local aislado y deja las URLs externas vacías. El código de aprovisionamiento del clúster está en [infra/floci-eks](infra/floci-eks/). Floci mantiene estado en memoria, por lo que reiniciarlo puede exigir reconstrucción. La demostración de recuperación y escalamiento se describe en [el informe de la fase 3](evidencia/avance3/informes-codex/03-pruebas-orquestacion.md).
-
-```bash
-bash scripts/desplegar-kubernetes.sh --dry-run
-```
-
-El modo anterior valida los manifiestos contra el servidor si ya existe el namespace. La guía detalla el arranque local con autorización, la gestión del Secret, la selección de imagen por digest y los perfiles de integración y simulador. El dry-run no inicia pods.
-
+La integración local quedó validada en `equipo7-liquidacion-recon`, con el contexto `equipo7-floci-recon` y un nodo amd64. Para desplegar en Floci el mismo digest GHCR autorizado para EC2, seguir [la guía Kubernetes](k8s/README.md). El script usa el perfil aislado y mantiene ambas dependencias apagadas. [Evidencia del despliegue](evidencia/avance3/kubernetes/integracion-final-floci.txt)
 
 ## Logs (evidencia operativa)
 
