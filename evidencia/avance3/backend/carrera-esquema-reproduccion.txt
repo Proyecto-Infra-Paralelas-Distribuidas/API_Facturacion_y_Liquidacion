@@ -1,0 +1,23 @@
+Reproducción de la condición de carrera al inicializar el esquema (Persona 1, avance 3)
+Fecha: 2026-12-08T18:18:23Z
+Servidor: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+
+Método: en cada intento se crea una base vacía y se lanzan 4 sesiones psql al mismo tiempo (simulan réplicas)
+que ejecutan el script de esquema. Se cuenta un intento como fallido si alguna sesión termina con error.
+
+1) schema.sql de la versión 1.1.0 (lo que ejecutaba spring.sql.init.mode=always), sin coordinación:
+   intentos=50  intentos_con_fallo=8
+   error observado: psql:/tmp/schema_anterior.sql:14: ERROR:  type "liquidacion" already exists
+   en la corrida previa del mismo día (30 intentos, 5 con fallo) el error fue:
+   ERROR:  duplicate key value violates unique constraint "pg_type_typname_nsp_index"
+   que es el mismo del pod liquidacion-api-dcd88dc88-wglgz en Floci (kubernetes/fase-02-incidente-arranque-2026-12-04.txt).
+   Los dos mensajes son la misma carrera: según el instante en que chocan, PostgreSQL la detecta al comprobar
+   el tipo de fila "liquidacion" o al insertarlo en el catálogo pg_type.
+
+2) V1__crear_tabla_liquidacion.sql ejecutado dentro de pg_advisory_lock (lo que hace Flyway antes de migrar):
+   intentos=50  intentos_con_fallo=0
+
+Conclusión: IF NOT EXISTS no es atómico frente a sesiones concurrentes. Ambas sesiones comprueban que la
+tabla no existe antes de que la otra confirme, y la segunda choca con el índice único del catálogo pg_type
+(cada tabla crea un tipo de fila con su mismo nombre). Serializar la creación con un bloqueo elimina el fallo.
+La prueba automatizada equivalente con la aplicación real es InicializacionEsquemaConcurrenteTest.
