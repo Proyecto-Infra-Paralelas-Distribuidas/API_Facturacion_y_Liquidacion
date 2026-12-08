@@ -18,7 +18,8 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.builder.SpringApplicationBuilder;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.context.logging.LoggingApplicationListener;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
@@ -122,15 +123,18 @@ class InicializacionEsquemaConcurrenteTest {
             for (int i = 0; i < REPLICAS; i++) {
                 replicas.add(hilos.submit(() -> {
                     salida.await();
-                    return new SpringApplicationBuilder(Application.class)
-                            .properties(
-                                    "server.port=0",
-                                    "spring.datasource.url=" + urlJdbc(base),
-                                    "spring.datasource.username=" + POSTGRES.getUsername(),
-                                    "spring.datasource.password=" + POSTGRES.getPassword(),
-                                    "app.url-reportes=",
-                                    "app.url-mantenimiento=")
-                            .run();
+                    SpringApplication aplicacion = new SpringApplication(Application.class);
+                    // Los contextos de esta prueba comparten un JVM y el mismo Logback.
+                    aplicacion.setListeners(aplicacion.getListeners().stream()
+                            .filter(listener -> !(listener instanceof LoggingApplicationListener))
+                            .toList());
+                    return aplicacion.run(
+                            "--server.port=0",
+                            "--spring.datasource.url=" + urlJdbc(base),
+                            "--spring.datasource.username=" + POSTGRES.getUsername(),
+                            "--spring.datasource.password=" + POSTGRES.getPassword(),
+                            "--app.url-reportes=",
+                            "--app.url-mantenimiento=");
                 }));
             }
             salida.countDown();   // todas las réplicas arrancan en el mismo instante
