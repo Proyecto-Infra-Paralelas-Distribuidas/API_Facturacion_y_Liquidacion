@@ -153,7 +153,7 @@ La integración local quedó validada en `equipo7-liquidacion-recon`, con el con
 
 La imagen desplegada en Floci es 1.2.0, compilada del commit `3a7cf1a01f15f361903d07e3f11a188b005d79ed`. El análisis posterior del benchmark y este cierre de infraestructura y evidencias no se desplegaron como otra imagen.
 
-En Docker aislado se verificó HTTP 429 al superar dos trabajos concurrentes. Un HTTP 503 en una solicitud admitida provino de un conflicto de clave primaria al escribir simultáneamente el mismo periodo. La corrección de backend sigue pendiente con Steven. [Diagnóstico](evidencia/avance3/cierre-infra/causa-503.md)
+En Docker aislado se verificó HTTP 429 al superar dos trabajos concurrentes. Un HTTP 503 en una solicitud admitida provino de un conflicto de clave primaria al escribir simultáneamente el mismo periodo. Corregido en la versión 1.2.1: `LiquidacionRepository.guardar` toma un bloqueo transaccional de PostgreSQL por periodo, así que dos generaciones del mismo periodo se serializan, y el 503 queda solo para la base caída. Lo cubre `GuardadoConcurrenteTest`. Floci y EC2 siguen con 1.2.0 hasta un nuevo despliegue. [Diagnóstico y corrección](evidencia/avance3/cierre-infra/causa-503.md)
 
 ## Logs (evidencia operativa)
 
