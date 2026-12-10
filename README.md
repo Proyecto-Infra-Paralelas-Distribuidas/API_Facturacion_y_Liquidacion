@@ -7,7 +7,7 @@
 | Arquitectura y configuración | API Spring Boot → PostgreSQL por la red de Compose o por Service de Kubernetes. Reportes y Mantenimiento se configuran como dependencias HTTP externas. El perfil aislado mantiene sus URLs vacías. |
 | Kubernetes y Floci | [Guía, despliegue y validación temporal](k8s/README.md). |
 | Terraform e IAM/RBAC | [Revisión IaC e IAM](evidencia/avance3/informes-codex/05-revision-terraform.md). Diagnóstico reproducible con `bash scripts/verificar-floci.sh` sobre el emulador existente. |
-| Respaldo, recuperación y EC2 | [Runbook EC2](infra/ec2/README.md). Thomas habilitó el acceso. La prueba desde nuestra EC2 sigue pendiente. |
+| Respaldo, recuperación y EC2 | [Runbook EC2](infra/ec2/README.md). Integración real completada en la instancia existente. [Evidencia EC2](evidencia/avance3/ec2/integracion-real-resumen.md). |
 | CI y pruebas | Maven, build y smoke test local en [fase 6](evidencia/avance3/informes-codex/06-revision-cicd.md). La publicación definitiva requiere coordinación. |
 | Persistencia, seguridad y evidencias | [Cierre local y matriz académica](evidencia/avance3/informes-codex/08-revision-final-local.md) · [Índice](evidencia/avance3/INDICE.md). |
 
@@ -83,7 +83,7 @@ Errores con el esquema común. **502 `DEPENDENCIA_FALLIDA`** si Eq 4 o Eq 6 fall
 
 URLs base confirmadas: Reportes (Eq 4), `http://3.139.135.2:8080`, y Mantenimiento (Eq 6), `http://54.196.217.78:8080`. El ejemplo de entorno las documenta con el perfil aislado activo. Completar las variables del `.env` privado solo en una ventana de integración acordada.
 
-Steven reportó una integración real para el periodo `2026-11`: **3 plantas y 34 135 387 COP** tanto en modo secuencial como paralelo. La prueba desde nuestra EC2 y la correlación con registros de los proveedores siguen pendientes. [Integración de Steven](evidencia/avance3/backend/integracion-eq4-eq6.txt)
+Steven reportó una integración real para el periodo `2026-11`: **3 plantas y 34 135 387 COP** tanto en modo secuencial como paralelo. La EC2 del equipo y Floci reprodujeron los mismos importes en ambos modos. Los Request IDs provienen de registros del consumidor. Sigue pendiente la correlación con los logs emitidos por los proveedores. [Integración de Steven](evidencia/avance3/backend/integracion-eq4-eq6.txt) · [EC2](evidencia/avance3/ec2/integracion-real-resumen.md) · [Floci](evidencia/avance3/integracion-floci/recuperacion-e-integracion.md)
 
 ## 1. Probar en local
 
@@ -145,11 +145,15 @@ El workflow no contacta EC2 ni Floci. Watchtower es una configuración históric
 
 ## 5. EC2 (Componente B)
 
-Consultar el [runbook de actualización de EC2](infra/ec2/README.md) para el acceso autorizado, diagnóstico, respaldo, actualización por digest y reversión de la instancia existente. El aprovisionamiento con Terraform y las plantillas históricas requiere revisión separada. Evita aplicar Terraform sobre una instancia cuyo origen y estado todavía se desconocen.
+Consultar el [runbook de actualización de EC2](infra/ec2/README.md) para el acceso autorizado, diagnóstico, respaldo, actualización por digest y reversión de la instancia existente. El módulo Terraform de EC2 pasó validación local. La instancia usada para la entrega se aprovisionó manualmente. La validación de Terraform no implica que el módulo gestione esa instancia. [Evidencia de validación](evidencia/avance3/terraform/fase-05-ec2-validacion-2026-12-04.txt)
 
 ## 6. Clúster en Floci EKS (2 réplicas)
 
-La integración local quedó validada en `equipo7-liquidacion-recon`, con el contexto `equipo7-floci-recon` y un nodo amd64. Para desplegar en Floci el mismo digest GHCR autorizado para EC2, seguir [la guía Kubernetes](k8s/README.md). El script usa el perfil aislado y mantiene ambas dependencias apagadas. [Evidencia del despliegue](evidencia/avance3/kubernetes/integracion-final-floci.txt)
+La integración local quedó validada en `equipo7-liquidacion-recon`, con el contexto `equipo7-floci-recon` y un nodo amd64. Para desplegar en Floci el mismo digest GHCR autorizado para EC2, seguir [la guía Kubernetes](k8s/README.md). El script conserva el selector del PostgreSQL persistente e inicia con perfil aislado. La integración real se ejecutó después de recuperar el nodo y habilitar explícitamente ambas dependencias. El observador Kubernetes pasó una prueba de mínimo privilegio por RBAC. Floci 2.6.0 mantiene una limitación de recuperación y autorización IAM. [Despliegue por digest](evidencia/avance3/kubernetes/publicacion-despliegue-ghcr.md) · [Persistencia](evidencia/avance3/cierre-infra/persistencia.txt) · [IAM y RBAC](evidencia/avance3/cierre-infra/iam-emulado.md)
+
+La imagen desplegada en Floci es 1.2.0, compilada del commit `3a7cf1a01f15f361903d07e3f11a188b005d79ed`. El análisis posterior del benchmark y este cierre de infraestructura y evidencias no se desplegaron como otra imagen.
+
+En Docker aislado se verificó HTTP 429 al superar dos trabajos concurrentes. Un HTTP 503 en una solicitud admitida provino de un conflicto de clave primaria al escribir simultáneamente el mismo periodo. La corrección de backend sigue pendiente con Steven. [Diagnóstico](evidencia/avance3/cierre-infra/causa-503.md)
 
 ## Logs (evidencia operativa)
 

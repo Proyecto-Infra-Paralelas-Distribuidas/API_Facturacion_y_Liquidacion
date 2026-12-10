@@ -1,0 +1,30 @@
+Estado de PostgreSQL, Secret y PVC antes:
+146cd115-3e53-48be-8e87-8afd59b63b58 [('kube-api-access-vmjm8', None, False)]
+71026c87-dcb4-4a2f-b024-f762ad488bc0/689
+configmap/liquidacion-config patched
+deployment.apps/liquidacion-api restarted
+Waiting for deployment "liquidacion-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "liquidacion-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "liquidacion-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "liquidacion-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "liquidacion-api" rollout to finish: 1 old replicas are pending termination...
+deployment "liquidacion-api" successfully rolled out
+{"servicio":"facturacion-liquidacion","equipo":"equipo-7","version":"1.2.0","commit":"3a7cf1a01f15f361903d07e3f11a188b005d79ed","docs":"/docs","openapi":"/openapi.yaml","health":"/health","hora":"2026-12-09T02:07:08.572757915Z"}
+{"servicio":"facturacion-liquidacion","equipo":"equipo-7","version":"1.2.0","commit":"3a7cf1a01f15f361903d07e3f11a188b005d79ed","docs":"/docs","openapi":"/openapi.yaml","health":"/health","hora":"2026-12-09T02:07:09.560391929Z"}
+HTTP_STATUS=200
+HTTP_STATUS=200
+HTTP_STATUS=200
+NAME              READY   UP-TO-DATE   AVAILABLE   AGE
+liquidacion-api   2/2     2            2           5h46m
+liquidacion-db    1/1     1            1           5h46m
+POD                                FASE      READY   REINICIOS   ULTIMA_CAUSA   LIMITE_MEMORIA
+liquidacion-api-5b4c997947-kjxkw   Running   true    0           <none>         400Mi
+liquidacion-api-5b4c997947-wvssd   Running   true    0           <none>         400Mi
+liquidacion-db-77b8dc4f6b-bw4rb    Running   true    1           Unknown        256Mi
+NAME                               CPU(cores)   MEMORY(bytes)
+liquidacion-api-5b4c997947-kjxkw   48m          157Mi
+liquidacion-api-5b4c997947-wvssd   4m           166Mi
+liquidacion-db-77b8dc4f6b-bw4rb    13m          71Mi
+Estado de PostgreSQL, Secret y PVC después:
+146cd115-3e53-48be-8e87-8afd59b63b58 [('kube-api-access-vmjm8', None, False)]
+71026c87-dcb4-4a2f-b024-f762ad488bc0/689

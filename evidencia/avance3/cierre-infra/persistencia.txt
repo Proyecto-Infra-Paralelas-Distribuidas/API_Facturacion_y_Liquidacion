@@ -1,0 +1,43 @@
+Respaldo inicial privado: catálogo pg_restore y SHA256 verificados.
+3|34135387.00|64bad138452fae69d96877abec890685
+persistentvolume/voltrix-operativo-postgres created
+persistentvolumeclaim/voltrix-operativo-postgres created
+NAME                         STATUS    VOLUME                       CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+voltrix-operativo-postgres   Pending   voltrix-operativo-postgres   0                                        <unset>                 0s
+deployment.apps/liquidacion-db-persistente created
+Waiting for deployment "liquidacion-db-persistente" rollout to finish: 0 of 1 updated replicas are available...
+deployment "liquidacion-db-persistente" successfully rolled out
+1395 1373 8:80 /data/docker/volumes/floci-aws-eks-equipo7-liquidacion-recon/_data/voltrix-operativo-postgres /var/lib/postgresql/data rw,relatime - ext4 /dev/sdf rw
+Restauración de ensayo exitosa.
+deployment.apps/liquidacion-api scaled
+pod/liquidacion-api-5b4c997947-kjxkw condition met
+pod/liquidacion-api-5b4c997947-wvssd condition met
+Respaldo final y restauración bajo pausa de escrituras: 3|34135387.00|64bad138452fae69d96877abec890685
+service/liquidacion-db patched
+deployment.apps/liquidacion-api scaled
+Waiting for deployment "liquidacion-api" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "liquidacion-api" rollout to finish: 1 of 2 updated replicas are available...
+deployment "liquidacion-api" successfully rolled out
+NAME                                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/liquidacion-api              2/2     2            2           5h58m
+deployment.apps/liquidacion-db               1/1     1            1           5h58m
+deployment.apps/liquidacion-db-persistente   1/1     1            1           54s
+
+NAME                                               STATUS   VOLUME                       CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/voltrix-operativo-postgres   Bound    voltrix-operativo-postgres   2Gi        RWO                           <unset>                 55s
+
+NAME                                                   ADDRESSTYPE   PORTS   ENDPOINTS               AGE
+endpointslice.discovery.k8s.io/liquidacion-api-967k6   IPv4          8080    10.42.0.20,10.42.0.19   5h58m
+endpointslice.discovery.k8s.io/liquidacion-db-wkhw7    IPv4          5432    10.42.0.18              5h58m
+{"estado":"disponible","baseDatos":"ok","version":"1.2.0","tiempoActivoSeg":34}
+HTTP 200
+{"estado":"disponible","baseDatos":"ok","version":"1.2.0","tiempoActivoSeg":35}
+HTTP 200
+PostgreSQL original conservado y fuera del selector del servicio.
+
+El pod original ya tenía un reinicio con última causa Unknown antes de la migración. La causa se conserva tal como la informó Kubernetes.
+NAME                                          READY   STATUS    RESTARTS      AGE
+liquidacion-api-5b4c997947-dtqqv              1/1     Running   0             3m45s
+liquidacion-api-5b4c997947-zdsxx              1/1     Running   0             3m45s
+liquidacion-db-77b8dc4f6b-bw4rb               1/1     Running   1 (23m ago)   6h1m
+liquidacion-db-persistente-6f6f4dd564-9mbx8   1/1     Running   0             4m4s

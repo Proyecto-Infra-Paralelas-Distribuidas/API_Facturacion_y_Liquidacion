@@ -1,0 +1,200 @@
+[
+  {
+    "requestId": "a7726e28-8df4-4084-aab6-8790576836ed",
+    "proveedor": "equipo-4",
+    "estado": 200,
+    "requestIdProveedor": "a5cf9a27-9b9d-40a8-81d8-3b4372e01a55",
+    "intento": 1,
+    "duracionMs": 67,
+    "hilo": "http-nio-8080-exec-8"
+  },
+  {
+    "requestId": "a7726e28-8df4-4084-aab6-8790576836ed",
+    "proveedor": "equipo-4",
+    "estado": 200,
+    "requestIdProveedor": "ba9fe63a-e6b0-4f77-a7e2-dbfba9818c63",
+    "intento": 1,
+    "duracionMs": 15,
+    "hilo": "http-nio-8080-exec-8"
+  },
+  {
+    "requestId": "a7726e28-8df4-4084-aab6-8790576836ed",
+    "proveedor": "equipo-4",
+    "estado": 200,
+    "requestIdProveedor": "61eae4dc-cb72-4fa8-afe5-b719e34925a2",
+    "intento": 1,
+    "duracionMs": 12,
+    "hilo": "http-nio-8080-exec-8"
+  },
+  {
+    "requestId": "a7726e28-8df4-4084-aab6-8790576836ed",
+    "proveedor": "equipo-4",
+    "estado": 200,
+    "requestIdProveedor": "51ef502c-2983-432d-87ae-150a149ec22e",
+    "intento": 1,
+    "duracionMs": 10,
+    "hilo": "http-nio-8080-exec-8"
+  },
+  {
+    "requestId": "a7726e28-8df4-4084-aab6-8790576836ed",
+    "proveedor": "equipo-6",
+    "estado": 200,
+    "requestIdProveedor": "a2592865-1301-4b12-add6-0281d908c5b7",
+    "intento": 1,
+    "duracionMs": 33,
+    "hilo": "http-nio-8080-exec-8"
+  },
+  {
+    "requestId": "a7726e28-8df4-4084-aab6-8790576836ed",
+    "proveedor": "equipo-4",
+    "estado": 200,
+    "requestIdProveedor": "1f50e2f8-3e15-460a-8fe5-966ab952e6c9",
+    "intento": 1,
+    "duracionMs": 18,
+    "hilo": "http-nio-8080-exec-8"
+  },
+  {
+    "requestId": "a7726e28-8df4-4084-aab6-8790576836ed",
+    "proveedor": "equipo-4",
+    "estado": 200,
+    "requestIdProveedor": "eac2c5da-e7f2-459b-b31c-e18289a2d4b4",
+    "intento": 1,
+    "duracionMs": 9,
+    "hilo": "http-nio-8080-exec-8"
+  },
+  {
+    "requestId": "a7726e28-8df4-4084-aab6-8790576836ed",
+    "proveedor": "equipo-6",
+    "estado": 200,
+    "requestIdProveedor": "a28877d1-8399-42af-8886-129fbeba1d3b",
+    "intento": 1,
+    "duracionMs": 20,
+    "hilo": "http-nio-8080-exec-8"
+  },
+  {
+    "requestId": "a7726e28-8df4-4084-aab6-8790576836ed",
+    "proveedor": "equipo-4",
+    "estado": 200,
+    "requestIdProveedor": "d08b541e-982c-416b-907e-9fceac2706ef",
+    "intento": 1,
+    "duracionMs": 9,
+    "hilo": "http-nio-8080-exec-8"
+  },
+  {
+    "requestId": "a7726e28-8df4-4084-aab6-8790576836ed",
+    "proveedor": "equipo-4",
+    "estado": 200,
+    "requestIdProveedor": "c41fb237-196d-435d-bf4b-95205cac01ba",
+    "intento": 1,
+    "duracionMs": 16,
+    "hilo": "http-nio-8080-exec-8"
+  },
+  {
+    "requestId": "a7726e28-8df4-4084-aab6-8790576836ed",
+    "proveedor": "equipo-6",
+    "estado": 200,
+    "requestIdProveedor": "2331c0da-a14b-4c0d-a837-9ce8eef41594",
+    "intento": 1,
+    "duracionMs": 15,
+    "hilo": "http-nio-8080-exec-8"
+  },
+  {
+    "requestId": "992a3d5a-9d9c-44f5-a51a-30ef1e3ffadd",
+    "proveedor": "equipo-4",
+    "estado": 200,
+    "requestIdProveedor": "6e7cc338-a2f9-40f5-905b-118c0e85e299",
+    "intento": 1,
+    "duracionMs": 9,
+    "hilo": "http-nio-8080-exec-9"
+  },
+  {
+    "requestId": "992a3d5a-9d9c-44f5-a51a-30ef1e3ffadd",
+    "proveedor": "equipo-4",
+    "estado": 200,
+    "requestIdProveedor": "bc38181d-0b58-442b-bfb6-7c3ccec4e9d3",
+    "intento": 1,
+    "duracionMs": 11,
+    "hilo": "http-nio-8080-exec-9"
+  },
+  {
+    "requestId": "992a3d5a-9d9c-44f5-a51a-30ef1e3ffadd",
+    "proveedor": "equipo-4",
+    "estado": 200,
+    "requestIdProveedor": "6614f887-be71-4b65-b412-b2301cae655c",
+    "intento": 1,
+    "duracionMs": 118,
+    "hilo": "liq-p1-w1"
+  },
+  {
+    "requestId": "992a3d5a-9d9c-44f5-a51a-30ef1e3ffadd",
+    "proveedor": "equipo-4",
+    "estado": 200,
+    "requestIdProveedor": "6ca32f87-f395-4b7a-b917-07e116de457f",
+    "intento": 1,
+    "duracionMs": 120,
+    "hilo": "liq-p1-w2"
+  },
+  {
+    "requestId": "992a3d5a-9d9c-44f5-a51a-30ef1e3ffadd",
+    "proveedor": "equipo-4",
+    "estado": 200,
+    "requestIdProveedor": "8de09d21-90ed-4dd1-9229-967150e4d254",
+    "intento": 1,
+    "duracionMs": 20,
+    "hilo": "liq-p1-w1"
+  },
+  {
+    "requestId": "992a3d5a-9d9c-44f5-a51a-30ef1e3ffadd",
+    "proveedor": "equipo-4",
+    "estado": 200,
+    "requestIdProveedor": "6834e6f4-a7a9-4586-ac3c-9d0d5bbc9547",
+    "intento": 1,
+    "duracionMs": 27,
+    "hilo": "liq-p1-w2"
+  },
+  {
+    "requestId": "992a3d5a-9d9c-44f5-a51a-30ef1e3ffadd",
+    "proveedor": "equipo-4",
+    "estado": 200,
+    "requestIdProveedor": "a423ad22-01e7-42c5-912e-e483e2212a5d",
+    "intento": 1,
+    "duracionMs": 149,
+    "hilo": "liq-p1-w3"
+  },
+  {
+    "requestId": "992a3d5a-9d9c-44f5-a51a-30ef1e3ffadd",
+    "proveedor": "equipo-6",
+    "estado": 200,
+    "requestIdProveedor": "7db879a6-8bb5-4eb7-b666-4b87ca12e6d8",
+    "intento": 1,
+    "duracionMs": 17,
+    "hilo": "liq-p1-w1"
+  },
+  {
+    "requestId": "992a3d5a-9d9c-44f5-a51a-30ef1e3ffadd",
+    "proveedor": "equipo-4",
+    "estado": 200,
+    "requestIdProveedor": "874069ad-235a-46b6-9a5f-d49e9e614720",
+    "intento": 1,
+    "duracionMs": 13,
+    "hilo": "liq-p1-w3"
+  },
+  {
+    "requestId": "992a3d5a-9d9c-44f5-a51a-30ef1e3ffadd",
+    "proveedor": "equipo-6",
+    "estado": 200,
+    "requestIdProveedor": "3f21367f-5579-4c79-bd7f-bfe8f7df1071",
+    "intento": 1,
+    "duracionMs": 32,
+    "hilo": "liq-p1-w2"
+  },
+  {
+    "requestId": "992a3d5a-9d9c-44f5-a51a-30ef1e3ffadd",
+    "proveedor": "equipo-6",
+    "estado": 200,
+    "requestIdProveedor": "0f49043d-775f-49ef-9d45-99584b92bcce",
+    "intento": 1,
+    "duracionMs": 29,
+    "hilo": "liq-p1-w3"
+  }
+]

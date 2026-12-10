@@ -1,0 +1,8 @@
+HTTP/1.1 200
+X-Request-Id: 88c22ab2-ffc2-46e3-8aa9-5d83c5de6be8
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 02:07:15 GMT
+
+{"periodo":"2026-11","generados":3,"totalConsolidado":34135387.00,"moneda":"COP","metricas":{"modo":"paralelo","workers":3,"elementos":3,"duracionMs":1286}}
+HTTP_STATUS=200

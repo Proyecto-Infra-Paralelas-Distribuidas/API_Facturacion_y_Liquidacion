@@ -133,11 +133,24 @@ else
   fi
 fi
 
-db_existing=$(n get deploy liquidacion-db --ignore-not-found -o name)
+db_deployment=liquidacion-db
+db_manifest=(-f k8s/db.yaml)
+db_selector=$(n get svc liquidacion-db --ignore-not-found -o jsonpath='{.spec.selector.app}')
+case "$db_selector" in
+  ''|liquidacion-db) ;;
+  liquidacion-db-persistente)
+    db_deployment=liquidacion-db-persistente
+    db_manifest=()
+    [[ "$(n get pvc voltrix-operativo-postgres -o jsonpath='{.status.phase}')" == Bound ]] ||
+      fail 'El PVC del PostgreSQL operativo debe estar Bound.'
+    ;;
+  *) fail "Selector PostgreSQL inesperado: $db_selector." ;;
+esac
+db_existing=$(n get deploy "$db_deployment" --ignore-not-found -o name)
 api_existing=$(n get deploy liquidacion-api --ignore-not-found -o name)
 [[ -z "$api_existing" || -n "$db_existing" ]] ||
   fail 'Existe una API pero falta PostgreSQL. Revise el estado antes de continuar.'
-n apply "${flags[@]}" -f - -f k8s/db.yaml <<< "$configmap"
+n apply "${flags[@]}" -f - "${db_manifest[@]}" <<< "$configmap"
 if [[ "$mode" == dry ]]; then
   render_api 2 | n apply "${flags[@]}" -f -
   if [[ -z "$api_existing" ]]; then
@@ -147,7 +160,7 @@ if [[ "$mode" == dry ]]; then
   exit 0
 fi
 
-kubectl --context "$context" -n "$namespace" rollout status deploy/liquidacion-db --timeout=180s
+kubectl --context "$context" -n "$namespace" rollout status "deploy/$db_deployment" --timeout=180s
 verify_endpoints() {
   local service=$1 count=$2 observed
   n get service "$service" -o name
