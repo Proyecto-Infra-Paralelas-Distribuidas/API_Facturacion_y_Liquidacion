@@ -17,3 +17,11 @@ sobrecarga-api-log.txt:189 2026-12-09T02:24:27.333Z  INFO 1 --- [facturacion-liq
 sobrecarga-postgres-log.txt:60 2026-12-09 02:24:27.305 UTC [88] ERROR:  duplicate key value violates unique constraint "liquidacion_pkey"
 sobrecarga-postgres-log.txt:61 2026-12-09 02:24:27.305 UTC [88] DETAIL:  Key (id)=(LIQ-2026-11-PL-001) already exists.
 ```
+
+## Corrección (versión 1.2.1)
+
+- **Causa:** con el periodo vacío, nadie espera en el `DELETE`, así que dos transacciones insertan las mismas filas a la vez. `ON CONFLICT (periodo, planta_id)` arbitra solo ese índice; si el choque se detecta en `liquidacion_pkey`, PostgreSQL lanza la violación de unicidad. Otras intercalaciones terminan en deadlock.
+- **Reproducción con PostgreSQL 16:** 8 sesiones guardando a la vez las 80 plantas del mismo periodo vacío, con un INSERT por fila como el batch de JDBC. Sin bloqueo, 6 de 150 rondas fallaron (deadlock detected). Con el bloqueo, 0 de 150.
+- **Cambio:** `LiquidacionRepository.guardar` ejecuta primero `pg_advisory_xact_lock(8, hashtext(periodo))` dentro de su transacción. Las generaciones del mismo periodo se serializan, entre hilos y entre réplicas; periodos distintos no se bloquean. El bloqueo se libera solo al confirmar o deshacer.
+- **Clasificación del error:** `ManejadorErrores` responde 503 `NO_DISPONIBLE` solo si no hay conexión (`DataAccessResourceFailureException`, `RecoverableDataAccessException`); cualquier otra falla de datos es 500 `ERROR_INTERNO`.
+- **Prueba:** `GuardadoConcurrenteTest` lanza 8 guardados simultáneos del mismo periodo en 25 rondas contra PostgreSQL real (Testcontainers) y comprueba que no falle ninguno y que quede una sola generación completa de 80 plantas.

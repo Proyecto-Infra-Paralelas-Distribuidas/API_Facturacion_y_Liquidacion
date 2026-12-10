@@ -7,6 +7,8 @@ import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataAccessException;
+import org.springframework.dao.DataAccessResourceFailureException;
+import org.springframework.dao.RecoverableDataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -39,11 +41,20 @@ public class ManejadorErrores {
                 List.of(new ApiError.Detalle(e.equipo(), e.problema()))));
     }
 
+    /**
+     * 503 solo cuando de verdad no hay base de datos (sin conexión o recurso caído). Cualquier otra falla de
+     * acceso a datos, como una clave duplicada, es un error interno (500): no debe presentarse como caída.
+     */
     @ExceptionHandler(DataAccessException.class)
     public ResponseEntity<ApiError> baseDatos(DataAccessException e, HttpServletRequest req) {
-        LOG.error("Falla de base de datos", e);
-        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(
-                new ApiError("NO_DISPONIBLE", "No hay conexión con la base de datos.", requestId(req), null));
+        if (e instanceof DataAccessResourceFailureException || e instanceof RecoverableDataAccessException) {
+            LOG.error("Base de datos no disponible", e);
+            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(
+                    new ApiError("NO_DISPONIBLE", "No hay conexión con la base de datos.", requestId(req), null));
+        }
+        LOG.error("Error al acceder a la base de datos", e);
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
+                new ApiError("ERROR_INTERNO", "Error interno del servicio.", requestId(req), null));
     }
 
     @ExceptionHandler({HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class})
