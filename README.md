@@ -6,10 +6,10 @@
 |---|---|
 | Arquitectura y configuración | API Spring Boot → PostgreSQL por la red de Compose o por Service de Kubernetes. Reportes y Mantenimiento se configuran como dependencias HTTP externas. El perfil aislado mantiene sus URLs vacías. |
 | Kubernetes y Floci | [Guía, despliegue y validación temporal](k8s/README.md). |
-| Terraform e IAM/RBAC | [Revisión IaC e IAM](evidencia/avance3/informes-codex/05-revision-terraform.md). Diagnóstico reproducible con `bash scripts/verificar-floci.sh` sobre el emulador existente. |
+| Terraform e IAM/RBAC | [Revisión IaC e IAM](evidencia/avance3/informes-tecnicos/05-revision-terraform.md). Diagnóstico reproducible con `bash scripts/verificar-floci.sh` sobre el emulador existente. |
 | Respaldo, recuperación y EC2 | [Runbook EC2](infra/ec2/README.md). Integración real completada en la instancia existente. [Evidencia EC2](evidencia/avance3/ec2/integracion-real-resumen.md). |
-| CI y pruebas | Maven, build y smoke test local en [fase 6](evidencia/avance3/informes-codex/06-revision-cicd.md). La publicación definitiva requiere coordinación. |
-| Persistencia, seguridad y evidencias | [Cierre local y matriz académica](evidencia/avance3/informes-codex/08-revision-final-local.md) · [Índice](evidencia/avance3/INDICE.md). |
+| CI y pruebas | Maven, build y smoke test local en [fase 6](evidencia/avance3/informes-tecnicos/06-revision-cicd.md). La publicación definitiva requiere coordinación. |
+| Persistencia, seguridad y evidencias | [Cierre local y matriz académica](evidencia/avance3/informes-tecnicos/08-revision-final-local.md) · [Índice](evidencia/avance3/INDICE.md). |
 
 
 API en Java 21, Spring Boot 3 y PostgreSQL que cumple el contrato `openapi.yaml` (v1.1.0).

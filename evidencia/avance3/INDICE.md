@@ -66,30 +66,30 @@ Este índice distingue los registros de la integración real de Steven, los de n
 - [logs-floci.txt](floci-eks/logs-floci.txt)
 - [recursos.txt](floci-eks/recursos.txt)
 
-## informes-codex
+## informes-tecnicos
 
-- [00-auditoria-inicial.md](informes-codex/00-auditoria-inicial.md)
-- [01-diagnostico-postgresql.md](informes-codex/01-diagnostico-postgresql.md)
-- [02-despliegue-api.md](informes-codex/02-despliegue-api.md)
-- [03-nota-inicializacion-esquema.md](informes-codex/03-nota-inicializacion-esquema.md)
-- [03-pruebas-orquestacion.md](informes-codex/03-pruebas-orquestacion.md)
-- [04-diseno-persistencia.md](informes-codex/04-diseno-persistencia.md)
-- [04-reproducibilidad-kubernetes.md](informes-codex/04-reproducibilidad-kubernetes.md)
-- [05-revision-terraform.md](informes-codex/05-revision-terraform.md)
-- [06-revision-cicd.md](informes-codex/06-revision-cicd.md)
-- [07-preparacion-ec2.md](informes-codex/07-preparacion-ec2.md)
-- [08-0-auditoria-acumulativa.md](informes-codex/08-0-auditoria-acumulativa.md)
-- [08-1-validacion-despliegue.md](informes-codex/08-1-validacion-despliegue.md)
-- [08-2-persistencia-kubernetes.md](informes-codex/08-2-persistencia-kubernetes.md)
-- [08-3-iam-rbac.md](informes-codex/08-3-iam-rbac.md)
-- [08-4-simulador.md](informes-codex/08-4-simulador.md)
-- [08-5-reconciliacion-terraform.md](informes-codex/08-5-reconciliacion-terraform.md)
-- [08-6-seguridad-ec2.md](informes-codex/08-6-seguridad-ec2.md)
-- [08-7-consolidacion-evidencias.md](informes-codex/08-7-consolidacion-evidencias.md)
-- [08-8-documentacion.md](informes-codex/08-8-documentacion.md)
-- [08-9-preparacion-git.md](informes-codex/08-9-preparacion-git.md)
-- [08-revision-final-local.md](informes-codex/08-revision-final-local.md)
-- [SEGUIMIENTO.md](informes-codex/SEGUIMIENTO.md)
+- [00-auditoria-inicial.md](informes-tecnicos/00-auditoria-inicial.md)
+- [01-diagnostico-postgresql.md](informes-tecnicos/01-diagnostico-postgresql.md)
+- [02-despliegue-api.md](informes-tecnicos/02-despliegue-api.md)
+- [03-nota-inicializacion-esquema.md](informes-tecnicos/03-nota-inicializacion-esquema.md)
+- [03-pruebas-orquestacion.md](informes-tecnicos/03-pruebas-orquestacion.md)
+- [04-diseno-persistencia.md](informes-tecnicos/04-diseno-persistencia.md)
+- [04-reproducibilidad-kubernetes.md](informes-tecnicos/04-reproducibilidad-kubernetes.md)
+- [05-revision-terraform.md](informes-tecnicos/05-revision-terraform.md)
+- [06-revision-cicd.md](informes-tecnicos/06-revision-cicd.md)
+- [07-preparacion-ec2.md](informes-tecnicos/07-preparacion-ec2.md)
+- [08-0-auditoria-acumulativa.md](informes-tecnicos/08-0-auditoria-acumulativa.md)
+- [08-1-validacion-despliegue.md](informes-tecnicos/08-1-validacion-despliegue.md)
+- [08-2-persistencia-kubernetes.md](informes-tecnicos/08-2-persistencia-kubernetes.md)
+- [08-3-iam-rbac.md](informes-tecnicos/08-3-iam-rbac.md)
+- [08-4-simulador.md](informes-tecnicos/08-4-simulador.md)
+- [08-5-reconciliacion-terraform.md](informes-tecnicos/08-5-reconciliacion-terraform.md)
+- [08-6-seguridad-ec2.md](informes-tecnicos/08-6-seguridad-ec2.md)
+- [08-7-consolidacion-evidencias.md](informes-tecnicos/08-7-consolidacion-evidencias.md)
+- [08-8-documentacion.md](informes-tecnicos/08-8-documentacion.md)
+- [08-9-preparacion-git.md](informes-tecnicos/08-9-preparacion-git.md)
+- [08-revision-final-local.md](informes-tecnicos/08-revision-final-local.md)
+- [SEGUIMIENTO.md](informes-tecnicos/SEGUIMIENTO.md)
 
 ## kubernetes
 
@@ -151,5 +151,5 @@ El informe personal de preparación SSH se conserva en el entorno local fuera de
 
 ## Preparación de entrega
 
-- [Propuesta de commits](informes-codex/08-10-preparacion-entrega-infraestructura.md)
+- [Propuesta de commits](informes-tecnicos/08-10-preparacion-entrega-infraestructura.md)
 - [Lista exacta de evidencias para versionar](08-10-lista-evidencias.txt)
