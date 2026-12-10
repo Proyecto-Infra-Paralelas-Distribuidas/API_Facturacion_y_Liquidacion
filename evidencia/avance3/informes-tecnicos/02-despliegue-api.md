@@ -12,7 +12,7 @@ Se eligió la imagen pública GHCR `facturacion-liquidacion:1.1.0`. El índice O
 
 Se mantuvo el manifiesto con la etiqueta y su política IfNotPresent, y se comprobó el digest efectivo después del rollout. K3s descargó la imagen directamente desde GHCR en aproximadamente 24 segundos. El fallo DNS histórico de PostgreSQL sigue abierto como riesgo de reconstrucción.
 
-## Actividades y pruebas para ChatGPT
+## Actividades y pruebas
 
 | Prueba y procedimiento | Resultado | Evidencia |
 |---|---|---|
@@ -48,12 +48,10 @@ Las lecturas son instantáneas del entorno local. Las métricas del pod, nodo, c
 
 ## Cambios, límites y siguiente actividad
 
-Se crearon el Deployment y Service de la API aplicando k8s/api.yaml. Spring Boot creó automáticamente el esquema esperado durante el primer arranque. El manifiesto, ConfigMap, Secret y pod PostgreSQL se conservaron. Las escrituras del repositorio se limitaron a las siete evidencias enlazadas bajo kubernetes, este informe y SEGUIMIENTO.md. Para revertir el despliegue se requiere una decisión posterior del equipo sobre los dos recursos API. Conservar la base mantiene el esquema ya creado. Los registros nuevos se pueden retirar independientemente del despliegue.
+Se crearon el Deployment y Service de la API aplicando k8s/api.yaml. Spring Boot creó automáticamente el esquema esperado durante el primer arranque. El manifiesto, ConfigMap, Secret y pod PostgreSQL se conservaron. Para revertir el despliegue se requiere una decisión posterior del equipo sobre los dos recursos API. Conservar la base mantiene el esquema ya creado. Los registros nuevos se pueden retirar independientemente del despliegue.
 
-Git conserva dos archivos rastreados modificados de etapas anteriores, .gitignore y el lockfile de Floci, con 5 inserciones, más evidencia/ sin seguimiento. El diff preparado está vacío.
+La prueba acredita el Deployment de dos réplicas, Service con dos endpoints listos, configuración externa por ConfigMap y Secret, JDBC y salud individual. Persistencia, recuperación controlada, escalamiento, generación local, consumo de proveedores y EC2 quedan pendientes. La siguiente actividad es la fase 3.
 
-La prueba acredita el Deployment de dos réplicas, Service con dos endpoints listos, configuración externa por ConfigMap y Secret, JDBC y salud individual. Persistencia, recuperación controlada, escalamiento, generación local, consumo de proveedores y EC2 quedan pendientes. La siguiente actividad posible es la fase 3, previa autorización explícita.
+## Resumen
 
-## Resumen para ChatGPT
-
-Se autorizó solo la fase 2 sobre la base existente. Se verificaron el destino local, la imagen y el Secret, se ejecutaron dry-run, apply y rollout con el manifiesto original y se probaron los dos pods con HTTP, logs JDBC, Service interno y SQL de solo lectura. La imagen 1.1.0 quedó vinculada al commit 2476dec mediante GIT_SHA, la etiqueta de commit y GET /. Ambas réplicas quedaron listas, con un reinicio histórico por la carrera de inicialización SQL. El estado actual satisface el despliegue operativo. El arranque simultáneo sobre una base vacía sigue siendo un pendiente de reproducibilidad. La tabla anterior enlaza las pruebas y los resultados. La fase 3 requiere autorización de Manuela.
+Se verificaron el destino local, la imagen y el Secret, se ejecutaron dry-run, apply y rollout con el manifiesto original y se probaron los dos pods con HTTP, logs JDBC, Service interno y SQL de solo lectura. La imagen 1.1.0 quedó vinculada al commit 2476dec mediante GIT_SHA, la etiqueta de commit y GET /. Ambas réplicas quedaron listas, con un reinicio histórico por la carrera de inicialización SQL. El estado actual satisface el despliegue operativo. El arranque simultáneo sobre una base vacía sigue siendo un pendiente de reproducibilidad. La tabla anterior enlaza las pruebas y los resultados.

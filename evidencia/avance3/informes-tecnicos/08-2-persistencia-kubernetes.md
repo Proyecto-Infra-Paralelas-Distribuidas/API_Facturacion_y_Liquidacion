@@ -14,4 +14,4 @@ Se eliminó únicamente el pod temporal de PostgreSQL con terminación normal. E
 
 ## Reversión y alcance
 
-La evidencia demuestra persistencia ante reemplazo de pod en el mismo nodo. No se provocó por separado un reinicio del contenedor ni la pérdida de nodo o destrucción de Floci. Al retirar el PVC, Retain preserva el directorio. Solo se permite limpiar manualmente el directorio exacto de prueba después de confirmar el retoque y la identidad del PV. Aplicación en el namespace operativo y recuperación externa pendientes de autorización.
+La evidencia demuestra persistencia ante reemplazo de pod en el mismo nodo. No se provocó por separado un reinicio del contenedor ni la pérdida de nodo o destrucción de Floci. Al retirar el PVC, Retain preserva el directorio. Solo se permite limpiar manualmente el directorio exacto de prueba después de confirmar el retoque y la identidad del PV. La aplicación en el namespace operativo quedó en el cierre de infraestructura (cierre-infra/persistencia.txt).
