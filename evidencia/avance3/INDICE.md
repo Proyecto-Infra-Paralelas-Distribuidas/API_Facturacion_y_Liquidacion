@@ -1,6 +1,6 @@
 # Índice de evidencias del avance 3
 
-Este índice distingue los registros de la integración real de Steven, los de nuestra EC2 y los de Floci. Los logs de consumo contienen Request IDs para correlación. La evidencia emitida desde los servidores de los proveedores sigue pendiente.
+Este índice distingue los registros de la integración real desde el entorno local, los de nuestra EC2 y los de Floci. Los logs de consumo contienen Request IDs para correlación. El log del servidor del Equipo 4 confirma la prueba local; el Equipo 6 no envió el suyo.
 
 ## Validación final
 
@@ -13,7 +13,7 @@ Este índice distingue los registros de la integración real de Steven, los de n
 
 - [Integración real desde Floci · bloqueo de arranque](integracion-floci/bloqueo-arranque.md)
 
-- [Pruebas funcionales de API](backend/pruebas-api.txt) · [Integración de Steven con Eq 4 y Eq 6](backend/integracion-eq4-eq6.txt)  · [Log del Equipo 4](backend/logs-proveedor-eq4.txt) ([captura](backend/logs-proveedor-eq4.png))
+- [Pruebas funcionales de API](backend/pruebas-api.txt) · [Integración local con Eq 4 y Eq 6](backend/integracion-eq4-eq6.txt) · [Log del Equipo 4](backend/logs-proveedor-eq4.txt) ([captura](backend/logs-proveedor-eq4.png)) · [Maven 23/23](backend/pruebas-maven.txt)
 - [Benchmark definitivo](../../benchmark/resultados/20261208-203614/resumen.md) · [Mediciones](../../benchmark/resultados/20261208-203614/mediciones.csv)
 - [Reconstrucción de Floci](terraform/integracion-final-reconstruccion.txt) · [Maven 22/22](cicd/integracion-final-maven.txt) · [Despliegue, salud, Flyway y memoria](kubernetes/integracion-final-floci.txt)
 

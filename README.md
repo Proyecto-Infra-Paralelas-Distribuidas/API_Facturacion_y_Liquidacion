@@ -8,7 +8,7 @@
 | Kubernetes y Floci | [Guía, despliegue y validación temporal](k8s/README.md). |
 | Terraform e IAM/RBAC | [Revisión IaC e IAM](evidencia/avance3/informes-tecnicos/05-revision-terraform.md). Diagnóstico reproducible con `bash scripts/verificar-floci.sh` sobre el emulador existente. |
 | Respaldo, recuperación y EC2 | [Runbook EC2](infra/ec2/README.md). Integración real completada en la instancia existente. [Evidencia EC2](evidencia/avance3/ec2/integracion-real-resumen.md). |
-| CI y pruebas | Maven, build y smoke test local en [fase 6](evidencia/avance3/informes-tecnicos/06-revision-cicd.md). La publicación definitiva requiere coordinación. |
+| CI y pruebas | `mvn verify` con 23 pruebas ([resultado](evidencia/avance3/backend/pruebas-maven.txt)), build y smoke test local en [fase 6](evidencia/avance3/informes-tecnicos/06-revision-cicd.md). Publicación en GHCR por digest: [evidencia](evidencia/avance3/kubernetes/publicacion-despliegue-ghcr.md). |
 | Persistencia, seguridad y evidencias | [Cierre local y matriz académica](evidencia/avance3/informes-tecnicos/08-revision-final-local.md) · [Índice](evidencia/avance3/INDICE.md). |
 
 
@@ -16,7 +16,7 @@ API en Java 21, Spring Boot 3 y PostgreSQL que cumple el contrato `openapi.yaml`
 
 **Qué hace:** `POST /liquidaciones/generar` consulta a **Reportes de Generación (Eq 4)** la energía entregada por planta y a **Mantenimiento Predictivo (Eq 6)** el costo de las órdenes completadas, calcula `total = energía × tarifa − costo` por planta, combina los resultados en el total consolidado y los guarda. Tiene un modo **secuencial** (línea base) y un modo **paralelo** (descomposición de tareas: una tarea por planta en un pool fijo de hilos).
 
-La aplicación es **1.2.0** y el contrato OpenAPI conserva intencionalmente la versión **1.1.0**. En la integración validada, `mvn verify` aprobó **22 pruebas**, sin fallos ni omisiones. Flyway ejecuta migraciones versionadas. `MigracionConfig` mantiene un bloqueo de sesión de PostgreSQL alrededor de `migrate()` para coordinar la creación del historial, la línea base y las migraciones durante el arranque concurrente. [Evidencia Maven](evidencia/avance3/cicd/integracion-final-maven.txt)
+La aplicación es **1.2.1** y el contrato OpenAPI conserva intencionalmente la versión **1.1.0**; Floci y EC2 ejecutan la imagen **1.2.0**. `mvn verify` aprueba **23 pruebas**, sin fallos ni omisiones ([resultado](evidencia/avance3/backend/pruebas-maven.txt)). Flyway ejecuta migraciones versionadas. `MigracionConfig` mantiene un bloqueo de sesión de PostgreSQL alrededor de `migrate()` para coordinar la creación del historial, la línea base y las migraciones durante el arranque concurrente. [Evidencia Maven](evidencia/avance3/cicd/integracion-final-maven.txt)
 
 ## Cómo funciona la técnica de paralelismo
 
