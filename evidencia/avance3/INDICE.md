@@ -13,7 +13,7 @@ Este índice distingue los registros de la integración real de Steven, los de n
 
 - [Integración real desde Floci · bloqueo de arranque](integracion-floci/bloqueo-arranque.md)
 
-- [Pruebas funcionales de API](backend/pruebas-api.txt) · [Integración de Steven con Eq 4 y Eq 6](backend/integracion-eq4-eq6.txt)
+- [Pruebas funcionales de API](backend/pruebas-api.txt) · [Integración de Steven con Eq 4 y Eq 6](backend/integracion-eq4-eq6.txt)  · [Log del Equipo 4](backend/logs-proveedor-eq4.txt) ([captura](backend/logs-proveedor-eq4.png))
 - [Benchmark definitivo](../../benchmark/resultados/20261208-203614/resumen.md) · [Mediciones](../../benchmark/resultados/20261208-203614/mediciones.csv)
 - [Reconstrucción de Floci](terraform/integracion-final-reconstruccion.txt) · [Maven 22/22](cicd/integracion-final-maven.txt) · [Despliegue, salud, Flyway y memoria](kubernetes/integracion-final-floci.txt)
 

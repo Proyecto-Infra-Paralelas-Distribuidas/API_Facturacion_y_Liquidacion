@@ -83,7 +83,7 @@ Errores con el esquema común. **502 `DEPENDENCIA_FALLIDA`** si Eq 4 o Eq 6 fall
 
 URLs base confirmadas: Reportes (Eq 4), `http://3.139.135.2:8080`, y Mantenimiento (Eq 6), `http://54.196.217.78:8080`. El ejemplo de entorno las documenta con el perfil aislado activo. Completar las variables del `.env` privado solo en una ventana de integración acordada.
 
-Steven reportó una integración real para el periodo `2026-11`: **3 plantas y 34 135 387 COP** tanto en modo secuencial como paralelo. La EC2 del equipo y Floci reprodujeron los mismos importes en ambos modos. Los Request IDs provienen de registros del consumidor. Sigue pendiente la correlación con los logs emitidos por los proveedores. [Integración de Steven](evidencia/avance3/backend/integracion-eq4-eq6.txt) · [EC2](evidencia/avance3/ec2/integracion-real-resumen.md) · [Floci](evidencia/avance3/integracion-floci/recuperacion-e-integracion.md)
+Steven reportó una integración real para el periodo `2026-11`: **3 plantas y 34 135 387 COP** tanto en modo secuencial como paralelo. La EC2 del equipo y Floci reprodujeron los mismos importes en ambos modos. Los Request IDs provienen de registros del consumidor. El log del servidor del Equipo 4 confirma esa prueba: sus 16 Request IDs coinciden uno a uno con los registrados por la API ([log del Equipo 4](evidencia/avance3/backend/logs-proveedor-eq4.txt)). El Equipo 6 no envió su log. [Integración de Steven](evidencia/avance3/backend/integracion-eq4-eq6.txt) · [EC2](evidencia/avance3/ec2/integracion-real-resumen.md) · [Floci](evidencia/avance3/integracion-floci/recuperacion-e-integracion.md)
 
 ## 1. Probar en local
 
