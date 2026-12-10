@@ -1,0 +1,10 @@
+Entorno: Docker local, red interna exclusiva, una API, PostgreSQL desechable y simulador; sin puertos publicados.
+Solicitud 3 HTTP 429
+Solicitud 1 HTTP 200
+Solicitud 2 HTTP 503
+{"periodo":"2026-11","generados":3,"totalConsolidado":13911326.00,"moneda":"COP","metricas":{"modo":"secuencial","workers":1,"elementos":3,"duracionMs":2694}}
+{"codigo":"NO_DISPONIBLE","mensaje":"No hay conexión con la base de datos.","requestId":"10b66335-0c0b-4fcd-a68a-03470cc803cb"}
+{"codigo":"SOBRECARGA","mensaje":"El servicio está atendiendo el máximo de peticiones simultáneas.","requestId":"4bad9e69-8ea9-4d58-9a5b-d75fb93482f3"}
+{"estado":"disponible","baseDatos":"ok","version":"1.2.0","tiempoActivoSeg":10}
+Salud posterior HTTP 200
+Reinicios=0 OOMKilled=false

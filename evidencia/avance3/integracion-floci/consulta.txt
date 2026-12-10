@@ -1,0 +1,8 @@
+HTTP/1.1 200
+X-Request-Id: 77fac74f-07da-4be2-990e-338dbd613c7b
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 02:07:16 GMT
+
+{"periodo":"2026-11","moneda":"COP","totalConsolidado":34135387.00,"datos":[{"id":"LIQ-2026-11-PL-001","periodo":"2026-11","plantaId":"PL-001","energiaEntregadaKwh":25224.60,"tarifaPorKwh":450.00,"valorEnergia":11351070.00,"costoMantenimiento":360000.00,"total":10991070.00,"moneda":"COP","generadoEn":"2026-12-09T02:07:14Z"},{"id":"LIQ-2026-11-PL-002","periodo":"2026-11","plantaId":"PL-002","energiaEntregadaKwh":32295.36,"tarifaPorKwh":450.00,"valorEnergia":14532912.00,"costoMantenimiento":650000.00,"total":13882912.00,"moneda":"COP","generadoEn":"2026-12-09T02:07:14Z"},{"id":"LIQ-2026-11-PL-003","periodo":"2026-11","plantaId":"PL-003","energiaEntregadaKwh":20580.90,"tarifaPorKwh":450.00,"valorEnergia":9261405.00,"costoMantenimiento":0.00,"total":9261405.00,"moneda":"COP","generadoEn":"2026-12-09T02:07:14Z"}],"total":3,"limit":50,"offset":0}
+HTTP_STATUS=200

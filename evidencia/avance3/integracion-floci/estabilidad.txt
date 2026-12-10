@@ -1,0 +1,16 @@
+NAME              READY   UP-TO-DATE   AVAILABLE   AGE
+liquidacion-api   2/2     2            2           5h46m
+liquidacion-db    1/1     1            1           5h46m
+POD                                FASE      READY   REINICIOS   ULTIMA_CAUSA   LIMITE_MEMORIA
+liquidacion-api-5b4c997947-kjxkw   Running   true    0           <none>         400Mi
+liquidacion-api-5b4c997947-wvssd   Running   true    0           <none>         400Mi
+liquidacion-db-77b8dc4f6b-bw4rb    Running   true    1           Unknown        256Mi
+NAME                               CPU(cores)   MEMORY(bytes)
+liquidacion-api-5b4c997947-kjxkw   48m          157Mi
+liquidacion-api-5b4c997947-wvssd   4m           166Mi
+liquidacion-db-77b8dc4f6b-bw4rb    13m          71Mi
+Estado de PostgreSQL, Secret y PVC después:
+146cd115-3e53-48be-8e87-8afd59b63b58 [('kube-api-access-vmjm8', None, False)]
+71026c87-dcb4-4a2f-b024-f762ad488bc0/689
+Node Ready tras liberar las reservas temporales. IP interna 172.17.0.5.
+Memoria del nodo: capacidad 7943368 Ki, asignable 5029064 Ki.

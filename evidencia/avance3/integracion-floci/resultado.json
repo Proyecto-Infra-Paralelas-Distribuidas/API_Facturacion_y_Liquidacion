@@ -1,0 +1,88 @@
+{
+  "secuencial": {
+    "http": [
+      "200"
+    ],
+    "request_id": [
+      "5a122ea5-950c-44b3-9eaf-cefe4cb42e1b"
+    ],
+    "total": "34135387.00",
+    "metricas": {
+      "modo": "secuencial",
+      "workers": 1,
+      "elementos": 3,
+      "duracionMs": 2593
+    },
+    "generados": 3,
+    "plantas": {},
+    "error": null
+  },
+  "paralelo": {
+    "http": [
+      "200"
+    ],
+    "request_id": [
+      "88c22ab2-ffc2-46e3-8aa9-5d83c5de6be8"
+    ],
+    "total": "34135387.00",
+    "metricas": {
+      "modo": "paralelo",
+      "workers": 3,
+      "elementos": 3,
+      "duracionMs": 1286
+    },
+    "generados": 3,
+    "plantas": {},
+    "error": null
+  },
+  "consulta": {
+    "http": [
+      "200"
+    ],
+    "request_id": [
+      "77fac74f-07da-4be2-990e-338dbd613c7b"
+    ],
+    "total": "34135387.00",
+    "metricas": null,
+    "generados": null,
+    "plantas": {
+      "PL-001": "10991070.00",
+      "PL-002": "13882912.00",
+      "PL-003": "9261405.00"
+    },
+    "error": null,
+    "coincide_referencia": true
+  },
+  "estados_http": {
+    "('equipo-4', 200)": 16,
+    "('equipo-6', 200)": 6
+  },
+  "request_ids_proveedor": {
+    "equipo-4": [
+      "0bf7dd8b-f63c-4940-9bf5-b4b4309eb403",
+      "5c18d1d1-bbcf-4c0b-ba78-b1c1f470d766",
+      "0ac20b4a-0531-429b-ad82-b5ac7218079c",
+      "9660217c-4bcc-407e-8cf7-ba50507a5e60",
+      "5a8e5e7d-c745-45f3-a467-65d740736dfd",
+      "66456384-e890-4930-a3fd-3d7a7319f19a",
+      "f1eed7a2-89e7-42aa-ad62-74e0f51866a8",
+      "3a70482d-a2cd-4952-be85-f2232103c4f5",
+      "b602f809-864d-425f-b2e5-8ffcd8a81ffb",
+      "39c15f84-e917-45c0-87bd-9bc8f36e4b20",
+      "f1e6359d-1a86-4cf4-8572-2b563bf55482",
+      "d74bddbb-b0a3-4b52-8e80-50d80a4668ff",
+      "272feb65-338d-4828-bb6e-2927d10c56cf",
+      "f8edb1e3-ac32-4c20-8468-687c11a1de38",
+      "129246a8-2531-49e8-bad5-882b6a0e45f0",
+      "7d7a7979-5854-4826-91f4-a29a71d57018"
+    ],
+    "equipo-6": [
+      "40340778-f9e1-4e99-97d1-a538a1967a33",
+      "13e941bb-965b-4eea-a7c7-9e469643cd34",
+      "5393f1b3-83fd-4cb7-ace1-3b754d06b1eb",
+      "ce7206e9-dcff-4921-b04a-da439d9f5aa8",
+      "09ce609a-4b4f-41cc-bcd3-989bd18a755b",
+      "cafa8875-6abf-47b0-a462-01e8b3c2f50a"
+    ]
+  }
+}

@@ -1,8 +1,17 @@
 # Índice de evidencias del avance 3
 
-Los registros de infraestructura son locales o emulados. La integración real con los equipos 4 y 6 corresponde a las pruebas reportadas por Steven. La prueba desde nuestra EC2 y los registros de los proveedores están pendientes.
+Este índice distingue los registros de la integración real de Steven, los de nuestra EC2 y los de Floci. Los logs de consumo contienen Request IDs para correlación. La evidencia emitida desde los servidores de los proveedores sigue pendiente.
 
 ## Validación final
+
+- [Integración real desde nuestra EC2](ec2/integracion-real-resumen.md) · [Llamadas del consumidor](ec2/llamadas-consumidor-ec2.json)
+- [Publicación y despliegue GHCR](kubernetes/publicacion-despliegue-ghcr.md)
+
+- Cierre de infraestructura · [Persistencia PostgreSQL](cierre-infra/persistencia.txt) · [Diagnóstico IAM](cierre-infra/iam-emulado.md) · [Acceso RBAC](cierre-infra/acceso-rbac.txt) · [Sobrecarga aislada](cierre-infra/sobrecarga-aislada.txt) · [Causa del 503](cierre-infra/causa-503.md) · [Reproducción aislada](cierre-infra/sobrecarga-diagnostico.txt)
+
+- [Recuperación e integración real desde Floci](integracion-floci/recuperacion-e-integracion.md) · [Resultados y Request IDs](integracion-floci/resultado.json)
+
+- [Integración real desde Floci · bloqueo de arranque](integracion-floci/bloqueo-arranque.md)
 
 - [Pruebas funcionales de API](backend/pruebas-api.txt) · [Integración de Steven con Eq 4 y Eq 6](backend/integracion-eq4-eq6.txt)
 - [Benchmark definitivo](../../benchmark/resultados/20261208-203614/resumen.md) · [Mediciones](../../benchmark/resultados/20261208-203614/mediciones.csv)

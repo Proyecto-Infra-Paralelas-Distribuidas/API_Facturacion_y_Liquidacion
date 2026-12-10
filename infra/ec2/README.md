@@ -2,6 +2,8 @@
 
 Preparado desde WSL2. Ejecutar en EC2 únicamente tras autorización expresa del responsable y con una ventana acordada. El objetivo es actualizar la instancia existente y conservar los datos. Distinguir el aprovisionamiento de una instancia nueva (Terraform y plantillas históricas), la actualización (actualizar.sh), la copia (respaldo.sh) y el diagnóstico de solo lectura (evidencia.sh). Los scripts usan comun.sh desde el mismo directorio. Transferir el conjunto revisado solo una vez autorizado.
 
+La instancia de entrega se aprovisionó manualmente. La validación local del módulo Terraform y los resultados de la integración real se registraron por separado. [Terraform](../../evidencia/avance3/terraform/fase-05-ec2-validacion-2026-12-04.txt) · [Prueba desde EC2](../../evidencia/avance3/ec2/integracion-real-resumen.md)
+
 ## Etapas y condiciones de avance
 
 | Etapa | Objetivo y procedimiento | Aceptación, condición de parada y permisos |
@@ -117,7 +119,7 @@ Usar el mismo digest linux/amd64 de GHCR aprobado en Floci y el SHA del build de
 1. Medir antes, durante y después con evidencia.sh y `docker stats --no-stream`. Registrar duración/estado con `curl --max-time 15 -w '%{http_code} %{time_total}\n'` en health, OpenAPI y GET de liquidaciones. Hallar versión y commit en GET /. Parar al detectar nuevos reinicios, OOM, agotamiento de swap o respuestas inesperadas.
 2. Con autorización de escritura, enviar una generación a un periodo de prueba con una o dos plantas explícitas y una petición a la vez. Ejecutar secuencial y paralelo con un máximo inicial de dos workers, usando el contrato publicado. Verificar el consolidado sin confundir esta revisión funcional con el benchmark académico local.
 3. Probar 429 o 503 únicamente con una ventana y límites acordados. Si no se permite una ráfaga controlada que supere temporalmente MAX_CONCURRENT_JOBS, reservar la prueba con dependencias aisladas. Evitar saturar proveedores. Verificar volumen de solicitudes, latencia, salud después de la prueba y recuperación.
-4. Las URLs base confirmadas son Reportes `http://3.139.135.2:8080` y Mantenimiento `http://54.196.217.78:8080`. Steven ya probó ambos proveedores desde su entorno. La prueba desde esta EC2 y los registros de los proveedores siguen pendientes. Con ambos equipos autorizando la prueba, correlacionar request ID local, requestIdProveedor, hora, código y etiqueta equipo-7 en los logs. Solicitar registros redactados del proveedor. Una respuesta del simulador es evidencia separada.
+4. Las URLs base confirmadas son Reportes `http://3.139.135.2:8080` y Mantenimiento `http://54.196.217.78:8080`. Steven ya probó ambos proveedores desde su entorno. La prueba desde esta EC2 ya se completó. Los registros de los proveedores siguen pendientes. Con ambos equipos autorizando la prueba, correlacionar request ID local, requestIdProveedor, hora, código y etiqueta equipo-7 en los logs. Solicitar registros redactados del proveedor. Una respuesta del simulador es evidencia separada.
 
 Transferir y compartir solo evidencias revisadas. El directorio compartido se actualiza posteriormente y con autorización.
 

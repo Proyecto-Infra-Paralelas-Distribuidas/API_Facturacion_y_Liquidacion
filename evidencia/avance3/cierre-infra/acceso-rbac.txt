@@ -1,0 +1,9 @@
+serviceaccount/observador-voltrix created
+role.rbac.authorization.k8s.io/observador-voltrix created
+rolebinding.rbac.authorization.k8s.io/observador-voltrix created
+ATTRIBUTE                                           VALUE
+Username                                            system:serviceaccount:voltrix-equipo7:observador-voltrix
+UID                                                 eb2d4d6c-8d44-455b-89ec-224936f3c4c0
+Groups                                              [system:serviceaccounts system:serviceaccounts:voltrix-equipo7 system:authenticated]
+deployment.apps/liquidacion-api
+Error from server (Forbidden): secrets "liquidacion-secret" is forbidden: User "system:serviceaccount:voltrix-equipo7:observador-voltrix" cannot get resource "secrets" in API group "" in the namespace "voltrix-equipo7"

@@ -1,0 +1,41 @@
+Unable to find image 'eclipse-temurin:21-jdk' locally
+21-jdk: Pulling from library/eclipse-temurin
+0e20baa97572: Pulling fs layer
+78e594794b53: Pulling fs layer
+9a5b281a5d17: Pulling fs layer
+ef04798806ab: Pulling fs layer
+78e594794b53: Download complete
+ef04798806ab: Download complete
+9a5b281a5d17: Download complete
+9a5b281a5d17: Pull complete
+0e20baa97572: Download complete
+ef04798806ab: Pull complete
+0e20baa97572: Pull complete
+78e594794b53: Pull complete
+Digest: sha256:e96f80a2a47215f3bab2927bbdae032cbd0bee7a402a5efd0a6b55e8dc55771a
+Status: Downloaded newer image for eclipse-temurin:21-jdk
+Unable to find image 'ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion@sha256:79400854716a14400720bbe20cc4a45147acab870f949936e23e942b167c84e6' locally
+ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion@sha256:79400854716a14400720bbe20cc4a45147acab870f949936e23e942b167c84e6: Pulling from proyecto-infra-paralelas-distribuidas/facturacion-liquidacion
+5179919ed1ab: Pulling fs layer
+ee76271ef725: Pulling fs layer
+4167e156aa16: Pulling fs layer
+ee76271ef725: Download complete
+ee76271ef725: Pull complete
+4167e156aa16: Download complete
+4167e156aa16: Pull complete
+5179919ed1ab: Download complete
+5179919ed1ab: Pull complete
+Digest: sha256:79400854716a14400720bbe20cc4a45147acab870f949936e23e942b167c84e6
+Status: Downloaded newer image for ghcr.io/proyecto-infra-paralelas-distribuidas/facturacion-liquidacion@sha256:79400854716a14400720bbe20cc4a45147acab870f949936e23e942b167c84e6
+Entorno: Docker local, red interna exclusiva, una API, PostgreSQL desechable y simulador; sin puertos publicados.
+Solicitud 3 HTTP 429
+Solicitud 1 HTTP 200
+Solicitud 2 HTTP 503
+{"periodo":"2026-11","generados":3,"totalConsolidado":13911326.00,"moneda":"COP","metricas":{"modo":"secuencial","workers":1,"elementos":3,"duracionMs":2618}}
+{"codigo":"NO_DISPONIBLE","mensaje":"No hay conexión con la base de datos.","requestId":"e349aab3-1e4f-4d0f-b5fd-605442398511"}
+{"codigo":"SOBRECARGA","mensaje":"El servicio está atendiendo el máximo de peticiones simultáneas.","requestId":"75bf6aed-a21d-4dd8-b3b2-c5db2daa0144"}
+{"estado":"disponible","baseDatos":"ok","version":"1.2.0","tiempoActivoSeg":10}
+Salud posterior HTTP 200
+Reinicios=0 OOMKilled=false
+
+Se observó el límite por el HTTP 429 SOBRECARGA. Una solicitud admitida devolvió 503 NO_DISPONIBLE con mensaje de base de datos. No se verificó la causa interna de ese 503. API disponible tras la ráfaga. Recursos de prueba retirados.
