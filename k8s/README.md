@@ -38,7 +38,7 @@ El PostgreSQL operativo usa un PVC local Bound y un PV Retain. El manifiesto bas
 
 `VALIDATION_NAMESPACE=voltrix-equipo7-validacion bash scripts/desplegar-kubernetes.sh --apply-local` activa el destino temporal exacto. Antes de usarlo, confirmar que el namespace no existe o pertenece a esta prueba y que hay recursos disponibles. El script rechaza otros nombres y requiere la etiqueta de propiedad si el namespace existe. Este procedimiento corresponde al entorno temporal. El script conserva el selector del Service cuando detecta PostgreSQL persistente en el entorno operativo.
 
-Los manifiestos bajo [validacion/](validacion/) solo corresponden a la prueba. El PV está preasignado al PVC temporal y requiere sustituir __NODE_HOSTNAME__, disponer de la ruta exclusiva del nodo y verificar permisos. Revisar [la prueba de persistencia](../evidencia/avance3/informes-codex/08-2-persistencia-kubernetes.md) para el montaje, la verificación de datos y la limpieza de Retain. El [RBAC temporal](../evidencia/avance3/informes-codex/08-3-iam-rbac.md) no cambia IAM ni el usuario administrador.
+Los manifiestos bajo [validacion/](validacion/) solo corresponden a la prueba. El PV está preasignado al PVC temporal y requiere sustituir __NODE_HOSTNAME__, disponer de la ruta exclusiva del nodo y verificar permisos. Revisar [la prueba de persistencia](../evidencia/avance3/informes-tecnicos/08-2-persistencia-kubernetes.md) para el montaje, la verificación de datos y la limpieza de Retain. El [RBAC temporal](../evidencia/avance3/informes-tecnicos/08-3-iam-rbac.md) no cambia IAM ni el usuario administrador.
 
 ## PostgreSQL operativo persistente
 

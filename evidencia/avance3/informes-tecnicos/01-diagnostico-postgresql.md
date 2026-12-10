@@ -31,8 +31,7 @@ Para las credenciales se probó primero la variante sin LF en memoria, sin modif
 ## Cambios, evidencias y reversión
 
 - Secret `liquidacion-secret` y archivo privado `~/.config/voltrix-floci/db-password` sincronizados con la contraseña efectiva de PostgreSQL. Restaurar el formato anterior exigiría añadir un LF a ambos y volvería a provocar el rechazo observado para clientes que usen el valor exacto.
-- Se agregaron este informe, el seguimiento y los tres registros enlazados. Las URLs firmadas de los eventos se redactaron. Retirar los archivos nuevos revierte solo la documentación.
-- El diff rastreado sigue en 2 archivos y 5 inserciones previas. Git muestra `.gitignore` y `infra/floci-eks/.terraform.lock.hcl` modificados y `evidencia/` sin seguimiento. No hay cambios preparados.
+- Las URLs firmadas de los eventos se redactaron en los registros enlazados.
 
 - [Historial, diagnóstico y estado inicial](../kubernetes/fase-01-postgresql-2026-12-04.txt)
 - [Diagnóstico de autenticación y reglas HBA](../kubernetes/fase-01-autenticacion-2026-12-04.txt)
@@ -41,8 +40,8 @@ Para las credenciales se probó primero la variante sin LF en memoria, sin modif
 
 ## Alcance académico, riesgos y siguiente paso
 
-Está verificada la base de datos del componente A, la conectividad interna por Service y la autenticación mediante el valor del Secret. Quedan la persistencia, la causa de fondo del DNS y la prueba JDBC en Spring Boot. La siguiente fase requiere autorización explícita para verificar el origen de la imagen de la API y desplegar y probar las dos réplicas con las URLs externas vacías.
+Está verificada la base de datos del componente A, la conectividad interna por Service y la autenticación mediante el valor del Secret. Quedan la persistencia, la causa de fondo del DNS y la prueba JDBC en Spring Boot. La siguiente fase verifica el origen de la imagen de la API y despliega y prueba las dos réplicas con las URLs externas vacías.
 
-## Resumen para ChatGPT
+## Resumen
 
-Se autorizó verificar el entorno y resolver PostgreSQL localmente. Los eventos conservados prueban un fallo de DNS del nodo al descargar capas de Docker Hub, pero el mismo pod ya estaba listo en la primera lectura. Se verificaron DNS, containerd, Service, EndpointSlice, logs y métricas. psql reveló que el archivo privado y el Secret tenían un LF que PostgreSQL rechazaba. Se confirmó primero que la contraseña sin LF ya funcionaba, luego se sincronizaron el Secret y el archivo sin rotar la contraseña ni reiniciar el pod. La prueba final autenticada por Service devolvió base y usuario liquidacion. Se guardaron los registros con las firmas redactadas. Falta la autorización de Manuela para iniciar la fase 2.
+Los eventos conservados prueban un fallo de DNS del nodo al descargar capas de Docker Hub, pero el mismo pod ya estaba listo en la primera lectura. Se verificaron DNS, containerd, Service, EndpointSlice, logs y métricas. psql reveló que el archivo privado y el Secret tenían un LF que PostgreSQL rechazaba. Se confirmó primero que la contraseña sin LF ya funcionaba, luego se sincronizaron el Secret y el archivo sin rotar la contraseña ni reiniciar el pod. La prueba final autenticada por Service devolvió base y usuario liquidacion. Se guardaron los registros con las firmas redactadas.

@@ -89,13 +89,25 @@ public class LiquidacionRepository {
             """;
 
     /**
+     * Bloqueo transaccional por periodo (forma de dos enteros; la clave 8 no se cruza con la 7 de la migración).
+     * Se libera solo al confirmar o deshacer la transacción.
+     */
+    private static final String BLOQUEAR_PERIODO = "SELECT pg_advisory_xact_lock(8, hashtext(?))";
+
+    /**
      * Guarda las liquidaciones calculadas en una sola transacción.
      * Si {@code reemplazarPeriodo} es verdadero (se liquidaron todas las plantas), antes se borran las del
      * periodo, para que no queden plantas de una generación anterior. Si se pidieron plantas concretas,
      * solo se reemplazan esas.
+     *
+     * <p>Dos generaciones del mismo periodo (en la misma réplica o en réplicas distintas) se serializan con
+     * un bloqueo de PostgreSQL por periodo. Sin él, sus DELETE e INSERT se intercalaban y una fallaba con
+     * una clave duplicada en liquidacion_pkey o con un deadlock (evidencia/avance3/cierre-infra/causa-503.md).
+     * Periodos distintos no se bloquean entre sí.
      */
     @Transactional
     public void guardar(String periodo, List<Liquidacion> filas, boolean reemplazarPeriodo) {
+        jdbc.query(BLOQUEAR_PERIODO, rs -> null, periodo);
         if (reemplazarPeriodo) {
             jdbc.update("DELETE FROM liquidacion WHERE periodo = ?", periodo);
         }

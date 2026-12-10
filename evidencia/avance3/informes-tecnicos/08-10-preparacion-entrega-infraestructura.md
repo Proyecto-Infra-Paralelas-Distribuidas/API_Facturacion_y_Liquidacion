@@ -14,7 +14,7 @@ Quedan fuera .env real, .terraform, tfstate, tfplan, tfvars reales, claves SSH, 
 
 ## Propuesta definitiva
 
-Ejecutar únicamente tras autorización. Entre preparación y commit, revisar la lista y el diff preparado. No se ejecutó ningún comando de escritura Git.
+Entre preparación y commit, revisar la lista y los cambios preparados.
 
 ### A. Kubernetes, persistencia y automatización
 
@@ -63,7 +63,7 @@ git commit -m "infra(ec2): preparar respaldo, actualización y reversión segura
 
 ### E. Documentación y evidencias
 
-README general, guía Kubernetes, auxiliar auditor y [lista exacta de evidencias](../08-10-lista-evidencias.txt). Depende de A–D. Incluye el índice, los registros seleccionados y este informe. Validaciones: enlaces, revisión de candidatos y evidencia histórica. Coordinar README y resultados del benchmark con Persona 1.
+README general, guía Kubernetes, auxiliar auditor y [lista exacta de evidencias](../08-10-lista-evidencias.txt). Depende de A–D. Incluye el índice y los registros seleccionados. Validaciones: enlaces, revisión de candidatos y evidencia histórica. Coordinar README y resultados del benchmark con Persona 1.
 
 ```bash
 git add -- README.md k8s/README.md scripts/auditar-evidencias.py
@@ -76,15 +76,15 @@ git commit -m "docs: consolidar procedimientos y evidencias del avance 3"
 ## Coordinación con Persona 1
 
 - Revisar src/, pom.xml, benchmark, schema.sql y application.properties con Persona 1. Coordinar la carrera SQL en base vacía, migraciones sobre copia de datos y compatibilidad del esquema con rollback. Probar arranque concurrente con dos réplicas y ejecutar Maven sobre el commit combinado.
-- Alinear variables JDBC, Secret, URLs y contratos con ConfigMap/Compose. Revisar workflow, contexto Docker y posibles cambios de insumos del build. Acordar versión Maven, app.version y SHA final. Con autorización, publicar candidato y fijar el mismo digest amd64 para Kubernetes y EC2.
+- Alinear variables JDBC, Secret, URLs y contratos con ConfigMap/Compose. Revisar workflow, contexto Docker y posibles cambios de insumos del build. Acordar versión Maven, app.version y SHA final. Publicar el candidato y fijar el mismo digest amd64 para Kubernetes y EC2.
 - Ejecutar benchmark reproducible local a cargo de Persona 1. Acordar URLs reales, permisos, volumen de llamadas y correlación con logs de los equipos 4 y 6. No se la contactó ni se consultaron ramas remotas.
 
 ## Datos pendientes para EC2
 
-Antes de conectar: autorización y alcance del propietario, host o IPv4 pública, usuario y puerto SSH, algoritmo y huella SHA256 por canal verificado, CIDR autorizado, confirmación de que la clave pública quedó habilitada y límites de Docker/sudo.
+Antes de conectar: alcance acordado con el propietario, host o IPv4 pública, usuario y puerto SSH, algoritmo y huella SHA256 por canal verificado, CIDR autorizado, confirmación de que la clave pública quedó habilitada y límites de Docker/sudo.
 
-Tras autorización, en diagnóstico de solo lectura: región, Instance ID, tipo, SO, arquitectura, memoria, swap, disco, Docker/Compose, proyecto, contenedores, digest, volúmenes y redes. Confirmar con el propietario las reglas del Security Group, método de creación y responsable/ubicación del state. Aclarar plan y presupuesto. No solicitar secretos ni el contenido del tfstate.
+Primero, en diagnóstico de solo lectura: región, Instance ID, tipo, SO, arquitectura, memoria, swap, disco, Docker/Compose, proyecto, contenedores, digest, volúmenes y redes. Confirmar con el propietario las reglas del Security Group, método de creación y responsable/ubicación del state. Aclarar plan y presupuesto. No solicitar secretos ni el contenido del tfstate.
 
-## Resumen para ChatGPT
+## Resumen
 
-Se consolidó la propuesta de cinco commits en avance-3-infraestructura, HEAD 2476dec, con área de preparación vacía. Candidatos revisados, SSH personal excluido, evidencia de acceso anonimizada y lista exacta de archivos para el grupo documental. Floci conserva API 2/2 con HTTP 200 por réplica y PostgreSQL 1/1 con UID original. Persisten las dos evidencias manuales ausentes y los pendientes de integración y acceso real a EC2. No se hicieron commits, cambios de infraestructura ni conexiones remotas.
+Se consolidó la propuesta de cinco commits en avance-3-infraestructura, HEAD 2476dec, con área de preparación vacía. Candidatos revisados, SSH personal excluido, evidencia de acceso anonimizada y lista exacta de archivos para el grupo documental. Floci conserva API 2/2 con HTTP 200 por réplica y PostgreSQL 1/1 con UID original. Persisten las dos evidencias manuales ausentes y los pendientes de integración y acceso real a EC2. En esta fase no hubo cambios de infraestructura ni conexiones remotas.

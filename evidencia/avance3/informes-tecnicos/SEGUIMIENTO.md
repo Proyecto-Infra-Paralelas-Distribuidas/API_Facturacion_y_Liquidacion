@@ -7,8 +7,8 @@ Registro del 2026-12-04T22:06:10-05:00, hora de Bogotá. Rama `avance-3-infraest
 | 0. Entorno | Completada y verificada | [Informe](00-auditoria-inicial.md) |
 | 1. PostgreSQL | Completada y verificada | [Informe](01-diagnostico-postgresql.md) |
 | 2. API | Operativa y verificada | [Informe](02-despliegue-api.md). Dos réplicas listas y carrera de inicialización documentada. |
-| 3. Orquestación | Completada y verificada | [Informe](03-pruebas-orquestacion.md). Distribución interna, reemplazo y escala 2→3→2. Simulador pendiente de autorización. |
-| 4. Reproducibilidad | Preparación y dry-run verificados | [Informe](04-reproducibilidad-kubernetes.md). Aplicación en entorno nuevo y persistencia pendientes de autorización. |
+| 3. Orquestación | Completada y verificada | [Informe](03-pruebas-orquestacion.md). Distribución interna, reemplazo y escala 2→3→2. Simulador documentado y probado en la fase 8. |
+| 4. Reproducibilidad | Preparación y dry-run verificados | [Informe](04-reproducibilidad-kubernetes.md). Aplicación en entorno nuevo y persistencia verificadas en la fase 8. |
 | 5. Terraform e IAM | Auditoría y validaciones completadas | [Informe](05-revision-terraform.md). Floci verificado, EC2 validado estáticamente y mínimo privilegio pendiente. |
 | 6. CI/CD | Validación local completada | [Informe](06-revision-cicd.md). 19 pruebas Maven, build y smoke aislado. Publicación y ejecución remota pendientes. |
 | 7. Preparación EC2 | Preparación local completada | [Informe](07-preparacion-ec2.md). Respaldo/restauración y diagnóstico probados localmente. Acceso y pruebas reales pendientes. |
@@ -16,9 +16,9 @@ Registro del 2026-12-04T22:06:10-05:00, hora de Bogotá. Rama `avance-3-infraest
 
 PostgreSQL responde por Service con SCRAM y la contraseña efectiva sincronizada con el Secret. Se preservó el pod existente. Quedan abiertos el origen del fallo DNS temporal, la falta de almacenamiento persistente, la carrera de inicialización del esquema y la evaluación de IAM efectivo.
 
-Los cambios de las fases 0 y 1 incluyen el Secret del namespace, el archivo privado fuera del repositorio y los informes y registros enlazados de las fases 0 y 1. Los cambios rastreados previos se conservaron. La fase 2 creó el Deployment y Service de la API y añadió su informe y evidencias. Persona 1 debe coordinar la estrategia de inicialización del esquema, el commit, la imagen final y los contratos de integración. El compañero responsable de AWS debe habilitar acceso autorizado para verificar EC2. El consumo real necesita además las URLs autorizadas de los equipos 4 y 6.
+Los cambios de las fases 0 y 1 incluyen el Secret del namespace, el archivo privado fuera del repositorio y los informes y registros enlazados de las fases 0 y 1. Los cambios rastreados previos se conservaron. La fase 2 creó el Deployment y Service de la API y añadió su informe y evidencias. Persona 1 debe coordinar la estrategia de inicialización del esquema, el commit, la imagen final y los contratos de integración. El compañero responsable de AWS debe habilitar el acceso para verificar EC2. El consumo real necesita además las URLs de los equipos 4 y 6.
 
-**Próxima actividad autorizada.** Ninguna fuera de las fases cerradas. Esperar revisión y autorización antes de una fase posterior. EC2 sigue pendiente de autorización del responsable. La aplicación real de la fase 4 y la persistencia requieren autorización adicional. El despliegue del simulador requiere autorización adicional.
+**Estado final.** Todas las fases quedaron cerradas. Los pendientes que registran los informes se resolvieron después: la carrera de inicialización del esquema con Flyway (versión 1.2.0, [prueba](../backend/carrera-esquema-reproduccion.txt)), la persistencia operativa con PV/PVC ([cierre](../cierre-infra/persistencia.txt)), la integración real desde EC2 y Floci ([EC2](../ec2/integracion-real-resumen.md), [Floci](../integracion-floci/recuperacion-e-integracion.md)) con el log del Equipo 4 ([log](../backend/logs-proveedor-eq4.txt)) y el 503 por escrituras concurrentes (versión 1.2.1, [corrección](../cierre-infra/causa-503.md)).
 
 Última actualización en hora de Bogotá: 2026-12-04T22:13:50-05:00.
 

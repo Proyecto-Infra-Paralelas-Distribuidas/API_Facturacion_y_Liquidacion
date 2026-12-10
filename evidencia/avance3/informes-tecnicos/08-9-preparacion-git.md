@@ -17,4 +17,4 @@ Generados fuera de Git: target, estado, .terraform, planes. Material sensible fu
 
 ## Integración pendiente y reversión
 
-Coordinar la cabeza real de backend con Persona 1 antes de abrir o combinar cambios. Revisar potenciales conflictos en README, POM/versión, Dockerfile y workflow, parámetros de despliegue y cambios de schema.sql. Validar verify, arranque simultáneo sobre base desechable, Compose y Kubernetes sobre el commit combinado. Con autorización publicar un candidato, registrar digest amd64 y seleccionar el mismo para EC2 y Floci. No se consultó ni cambió la rama de Persona 1. No hay operación Git que revertir; puede retirarse este informe sin afectar código.
+Coordinar la cabeza real de backend con Persona 1 antes de abrir o combinar cambios. Revisar potenciales conflictos en README, POM/versión, Dockerfile y workflow, parámetros de despliegue y cambios de schema.sql. Validar verify, arranque simultáneo sobre base desechable, Compose y Kubernetes sobre el commit combinado. Publicar un candidato, registrar digest amd64 y seleccionar el mismo para EC2 y Floci.

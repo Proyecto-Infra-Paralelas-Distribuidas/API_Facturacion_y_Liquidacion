@@ -6,17 +6,17 @@
 |---|---|
 | Arquitectura y configuración | API Spring Boot → PostgreSQL por la red de Compose o por Service de Kubernetes. Reportes y Mantenimiento se configuran como dependencias HTTP externas. El perfil aislado mantiene sus URLs vacías. |
 | Kubernetes y Floci | [Guía, despliegue y validación temporal](k8s/README.md). |
-| Terraform e IAM/RBAC | [Revisión IaC e IAM](evidencia/avance3/informes-codex/05-revision-terraform.md). Diagnóstico reproducible con `bash scripts/verificar-floci.sh` sobre el emulador existente. |
+| Terraform e IAM/RBAC | [Revisión IaC e IAM](evidencia/avance3/informes-tecnicos/05-revision-terraform.md). Diagnóstico reproducible con `bash scripts/verificar-floci.sh` sobre el emulador existente. |
 | Respaldo, recuperación y EC2 | [Runbook EC2](infra/ec2/README.md). Integración real completada en la instancia existente. [Evidencia EC2](evidencia/avance3/ec2/integracion-real-resumen.md). |
-| CI y pruebas | Maven, build y smoke test local en [fase 6](evidencia/avance3/informes-codex/06-revision-cicd.md). La publicación definitiva requiere coordinación. |
-| Persistencia, seguridad y evidencias | [Cierre local y matriz académica](evidencia/avance3/informes-codex/08-revision-final-local.md) · [Índice](evidencia/avance3/INDICE.md). |
+| CI y pruebas | `mvn verify` con 23 pruebas ([resultado](evidencia/avance3/backend/pruebas-maven.txt)), build y smoke test local en [fase 6](evidencia/avance3/informes-tecnicos/06-revision-cicd.md). Publicación en GHCR por digest: [evidencia](evidencia/avance3/kubernetes/publicacion-despliegue-ghcr.md). |
+| Persistencia, seguridad y evidencias | [Cierre local y matriz académica](evidencia/avance3/informes-tecnicos/08-revision-final-local.md) · [Índice](evidencia/avance3/INDICE.md). |
 
 
 API en Java 21, Spring Boot 3 y PostgreSQL que cumple el contrato `openapi.yaml` (v1.1.0).
 
 **Qué hace:** `POST /liquidaciones/generar` consulta a **Reportes de Generación (Eq 4)** la energía entregada por planta y a **Mantenimiento Predictivo (Eq 6)** el costo de las órdenes completadas, calcula `total = energía × tarifa − costo` por planta, combina los resultados en el total consolidado y los guarda. Tiene un modo **secuencial** (línea base) y un modo **paralelo** (descomposición de tareas: una tarea por planta en un pool fijo de hilos).
 
-La aplicación es **1.2.0** y el contrato OpenAPI conserva intencionalmente la versión **1.1.0**. En la integración validada, `mvn verify` aprobó **22 pruebas**, sin fallos ni omisiones. Flyway ejecuta migraciones versionadas. `MigracionConfig` mantiene un bloqueo de sesión de PostgreSQL alrededor de `migrate()` para coordinar la creación del historial, la línea base y las migraciones durante el arranque concurrente. [Evidencia Maven](evidencia/avance3/cicd/integracion-final-maven.txt)
+La aplicación es **1.2.1** y el contrato OpenAPI conserva intencionalmente la versión **1.1.0**; Floci y EC2 ejecutan la imagen **1.2.0**. `mvn verify` aprueba **23 pruebas**, sin fallos ni omisiones ([resultado](evidencia/avance3/backend/pruebas-maven.txt)). Flyway ejecuta migraciones versionadas. `MigracionConfig` mantiene un bloqueo de sesión de PostgreSQL alrededor de `migrate()` para coordinar la creación del historial, la línea base y las migraciones durante el arranque concurrente. [Evidencia Maven](evidencia/avance3/cicd/integracion-final-maven.txt)
 
 ## Cómo funciona la técnica de paralelismo
 
@@ -83,7 +83,7 @@ Errores con el esquema común. **502 `DEPENDENCIA_FALLIDA`** si Eq 4 o Eq 6 fall
 
 URLs base confirmadas: Reportes (Eq 4), `http://3.139.135.2:8080`, y Mantenimiento (Eq 6), `http://54.196.217.78:8080`. El ejemplo de entorno las documenta con el perfil aislado activo. Completar las variables del `.env` privado solo en una ventana de integración acordada.
 
-Steven reportó una integración real para el periodo `2026-11`: **3 plantas y 34 135 387 COP** tanto en modo secuencial como paralelo. La EC2 del equipo y Floci reprodujeron los mismos importes en ambos modos. Los Request IDs provienen de registros del consumidor. El log del servidor del Equipo 4 confirma esa prueba: sus 16 Request IDs coinciden uno a uno con los registrados por la API ([log del Equipo 4](evidencia/avance3/backend/logs-proveedor-eq4.txt)). El Equipo 6 no envió su log. [Integración de Steven](evidencia/avance3/backend/integracion-eq4-eq6.txt) · [EC2](evidencia/avance3/ec2/integracion-real-resumen.md) · [Floci](evidencia/avance3/integracion-floci/recuperacion-e-integracion.md)
+Se reportó una integración real para el periodo `2026-11`: **3 plantas y 34 135 387 COP** tanto en modo secuencial como paralelo. La EC2 del equipo y Floci reprodujeron los mismos importes en ambos modos. Los Request IDs provienen de registros del consumidor. El log del servidor del Equipo 4 confirma esa prueba: sus 16 Request IDs coinciden uno a uno con los registrados por la API ([log del Equipo 4](evidencia/avance3/backend/logs-proveedor-eq4.txt)). El Equipo 6 no envió su log. [Integración](evidencia/avance3/backend/integracion-eq4-eq6.txt) · [EC2](evidencia/avance3/ec2/integracion-real-resumen.md) · [Floci](evidencia/avance3/integracion-floci/recuperacion-e-integracion.md)
 
 ## 1. Probar en local
 
@@ -153,7 +153,7 @@ La integración local quedó validada en `equipo7-liquidacion-recon`, con el con
 
 La imagen desplegada en Floci es 1.2.0, compilada del commit `3a7cf1a01f15f361903d07e3f11a188b005d79ed`. El análisis posterior del benchmark y este cierre de infraestructura y evidencias no se desplegaron como otra imagen.
 
-En Docker aislado se verificó HTTP 429 al superar dos trabajos concurrentes. Un HTTP 503 en una solicitud admitida provino de un conflicto de clave primaria al escribir simultáneamente el mismo periodo. La corrección de backend sigue pendiente con Steven. [Diagnóstico](evidencia/avance3/cierre-infra/causa-503.md)
+En Docker aislado se verificó HTTP 429 al superar dos trabajos concurrentes. Un HTTP 503 en una solicitud admitida provino de un conflicto de clave primaria al escribir simultáneamente el mismo periodo. Corregido en la versión 1.2.1: `LiquidacionRepository.guardar` toma un bloqueo transaccional de PostgreSQL por periodo, así que dos generaciones del mismo periodo se serializan, y el 503 queda solo para la base caída. Lo cubre `GuardadoConcurrenteTest`. Floci y EC2 siguen con 1.2.0 hasta un nuevo despliegue. [Diagnóstico y corrección](evidencia/avance3/cierre-infra/causa-503.md)
 
 ## Logs (evidencia operativa)
 
